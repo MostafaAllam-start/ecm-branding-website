@@ -5,7 +5,10 @@
 
 export const MODULES = ["documents", "correspondence", "processes", "meetings"];
 
-export type Lang = "en" | "ar";
+import { bi, localize, withLangs } from "@/i18n";
+import type { Lang } from "@/lib/site";
+
+export type { Lang };
 export type PairList = [string, string][];
 export interface PageCopy {
   name?: string; short: string; verb?: string; line?: string; metaTitle: string; description: string;
@@ -16,8 +19,9 @@ export interface PageCopy {
   valuesLabel?: string; valuesTitle?: string; values?: PairList; partnerLabel?: string; partnerTitle?: string; partner?: string;
   supportLabel?: string; supportTitle?: string; support?: string; supportLinks?: [string, string][];
 }
-export interface PageDef { code?: string; photo?: string; services?: string[]; en: PageCopy; ar: PageCopy }
-export interface ServiceDef { name: string | { en: string; ar: string }; logo?: string; ecm?: boolean; glyph?: string; wide?: boolean }
+export type PageDef = { code?: string; photo?: string; services?: string[] } & Record<Lang, PageCopy>;
+type PageSource = { code?: string; photo?: string; services?: string[]; en: PageCopy; ar: PageCopy };
+export interface ServiceDef { name: string | Record<Lang, string>; logo?: string; ecm?: boolean; glyph?: string; wide?: boolean }
 export interface CtaApp { nav: string[]; rows: [string, string, string][] }
 export interface UiStrings {
   home: string; suite: string; crumbsLabel: string; overview: string; capabilities: string; capabilitiesTitle: string;
@@ -51,15 +55,15 @@ export const SERVICES: Record<string, ServiceDef> = {
   powerpoint: { name: "PowerPoint", logo: "brands/microsoft-powerpoint.svg" },
   sap: { name: "SAP", logo: "brands/sap.svg", wide: true },
   odoo: { name: "Odoo", logo: "brands/odoo.svg", wide: true },
-  whatsapp: { name: { en: "WhatsApp", ar: "واتساب" }, logo: "brands/whatsapp.svg" },
-  sms: { name: { en: "SMS", ar: "الرسائل النصية" }, glyph: '<path d="M12 4.5c4.7 0 8.5 3 8.5 6.7S16.7 18 12 18c-1 0-2-.1-2.9-.4L5 19.5l1-3.5c-1.6-1.2-2.5-2.9-2.5-4.8C3.5 7.5 7.3 4.5 12 4.5z"/><path d="M8.5 11.3h.01M12 11.3h.01M15.5 11.3h.01" stroke-width="2.6"/>' },
-  email: { name: { en: "Email", ar: "البريد الإلكتروني" }, glyph: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>' },
-  nafath: { name: { en: "Nafath", ar: "نفاذ" }, logo: "brands/nafath.png", wide: true },
-  systems: { name: { en: "Your business systems", ar: "أنظمة مؤسستكم" }, glyph: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/><path d="M10.5 6.75h3.75a3 3 0 0 1 3 3v3.75M13.5 17.25H9.75a3 3 0 0 1-3-3V10.5"/>' },
-  databases: { name: { en: "Your existing databases", ar: "قواعد بياناتكم القائمة" }, glyph: '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/>' },
+  whatsapp: { name: bi("WhatsApp", "واتساب"), logo: "brands/whatsapp.svg" },
+  sms: { name: bi("SMS", "الرسائل النصية"), glyph: '<path d="M12 4.5c4.7 0 8.5 3 8.5 6.7S16.7 18 12 18c-1 0-2-.1-2.9-.4L5 19.5l1-3.5c-1.6-1.2-2.5-2.9-2.5-4.8C3.5 7.5 7.3 4.5 12 4.5z"/><path d="M8.5 11.3h.01M12 11.3h.01M15.5 11.3h.01" stroke-width="2.6"/>' },
+  email: { name: bi("Email", "البريد الإلكتروني"), glyph: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>' },
+  nafath: { name: bi("Nafath", "نفاذ"), logo: "brands/nafath.png", wide: true },
+  systems: { name: bi("Your business systems", "أنظمة مؤسستكم"), glyph: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/><path d="M10.5 6.75h3.75a3 3 0 0 1 3 3v3.75M13.5 17.25H9.75a3 3 0 0 1-3-3V10.5"/>' },
+  databases: { name: bi("Your existing databases", "قواعد بياناتكم القائمة"), glyph: '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/>' },
 };
 
-export const UI: Record<Lang, UiStrings> = {
+export const UI: Record<Lang, UiStrings> = withLangs({
   en: {
     home: "Home",
     suite: "Suite",
@@ -116,9 +120,9 @@ export const UI: Record<Lang, UiStrings> = {
     },
     details: "تفاصيل النظام",
   },
-};
+});
 
-export const PAGES: Record<string, PageDef> = {
+const PAGE_SOURCES: Record<string, PageSource> = {
   documents: {
     code: "DMS",
     photo: "p02-archive",
@@ -488,9 +492,13 @@ export const PAGES: Record<string, PageDef> = {
   },
 };
 
+export const PAGES: Record<string, PageDef> = Object.fromEntries(
+  Object.entries(PAGE_SOURCES).map(([slug, p]) => [slug, { ...p, fr: localize(p.en, "fr"), de: localize(p.en, "de") }]),
+);
+
 // What each connection does in its module, shown on the "Works with" cards of templates
 // that use them (Portico). Keyed by module, language and service.
-export const WORKS: Record<string, Record<Lang, Record<string, string>>> = {
+const WORK_SOURCES: Record<string, Record<"en" | "ar", Record<string, string>>> = {
   documents: {
     en: {
       drive: "Capture files from Google Drive straight into the archive.",
@@ -561,8 +569,12 @@ export const WORKS: Record<string, Record<Lang, Record<string, string>>> = {
   },
 };
 
+export const WORKS: Record<string, Record<Lang, Record<string, string>>> = Object.fromEntries(
+  Object.entries(WORK_SOURCES).map(([slug, w]) => [slug, withLangs(w)]),
+);
+
 // Portico's own module names; the other templates keep the names in PAGES.
-export const PORTICO_NAMES: Record<Lang, Record<string, Partial<PageCopy>>> = {
+export const PORTICO_NAMES: Record<Lang, Record<string, Partial<PageCopy>>> = withLangs({
   en: {
     documents: { name: "Document Management and E-Archiving", short: "Document Management", metaTitle: "Document Management and E-Archiving (DMS) — ECM Plus" },
     correspondence: { name: "Administrative Communications: Incoming and Outgoing", short: "Administrative Communications", metaTitle: "Administrative Communications: Incoming and Outgoing (CMS) — ECM Plus" },
@@ -575,9 +587,9 @@ export const PORTICO_NAMES: Record<Lang, Record<string, Partial<PageCopy>>> = {
     processes: { name: "أتمتة الإجراءات وسير العمل", short: "أتمتة الإجراءات", metaTitle: "أتمتة الإجراءات وسير العمل (BPM) — ECM Plus" },
     meetings: { name: "إدارة المجالس واللجان", short: "إدارة المجالس واللجان", metaTitle: "إدارة المجالس واللجان (MMS) — ECM Plus" },
   },
-};
+});
 // The app window in Portico's closing panel keeps short labels, as in the design demo.
-export const PORTICO_UI: Record<Lang, { ctaNav: string[] }> = {
+export const PORTICO_UI: Record<Lang, { ctaNav: string[] }> = withLangs({
   en: { ctaNav: ["Correspondence", "Documents", "Boards", "Processes"] },
   ar: { ctaNav: ["المراسلات", "الوثائق", "المجالس", "الإجراءات"] },
-};
+});

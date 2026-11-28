@@ -1,3 +1,4 @@
+import { localize, type Extra } from "@/i18n";
 import type { Lang } from "@/lib/site";
 
 /**
@@ -18,7 +19,6 @@ export interface ShellDict {
   notice: { badge: string; text: string; link: string };
   header: {
     homeAria: string;
-    switchTo: { label: string; lang: Lang };
     darkMode: string;
     menu: string;
     navAria: string;
@@ -52,8 +52,10 @@ export interface ShellDict {
 
 /** Where the partner portal lives; deployments can point this at their own address. */
 const PARTNER_PORTAL = process.env.NEXT_PUBLIC_PARTNER_PORTAL_URL || "";
+/** Same for the customer portal. When either is unset, the link opens this site's own sign-in screen. */
+const CUSTOMER_PORTAL = process.env.NEXT_PUBLIC_CUSTOMER_PORTAL_URL || "";
 
-export const SHELL: Record<Lang, ShellDict> = {
+const SOURCE: Record<"en" | "ar", ShellDict> = {
   en: {
     lang: "en",
     dir: "ltr",
@@ -65,7 +67,6 @@ export const SHELL: Record<Lang, ShellDict> = {
     },
     header: {
       homeAria: "ECM+ Business Suite, home page",
-      switchTo: { label: "العربية", lang: "ar" },
       darkMode: "Dark mode",
       menu: "Menu",
       navAria: "Main navigation",
@@ -89,8 +90,8 @@ export const SHELL: Record<Lang, ShellDict> = {
       partnersAll: "All partners",
       news: "News",
       supportPortal: "Support Portal",
-      partnerPortal: { label: "Partner Portal", href: PARTNER_PORTAL || "/support/" },
-      customerPortal: { label: "Customer Portal", href: "/support/login" },
+      partnerPortal: { label: "Partner Portal", href: PARTNER_PORTAL || "/support/partner-login" },
+      customerPortal: { label: "Customer Portal", href: CUSTOMER_PORTAL || "/support/login" },
       cta: "Request a demo",
     },
     footer: {
@@ -171,7 +172,6 @@ export const SHELL: Record<Lang, ShellDict> = {
     },
     header: {
       homeAria: "ECM+ Business Suite — الصفحة الرئيسية",
-      switchTo: { label: "English", lang: "en" },
       darkMode: "الوضع الداكن",
       menu: "القائمة",
       navAria: "التنقل الرئيسي",
@@ -195,8 +195,8 @@ export const SHELL: Record<Lang, ShellDict> = {
       partnersAll: "جميع الشركاء",
       news: "الأخبار",
       supportPortal: "بوابة الدعم",
-      partnerPortal: { label: "بوابة الشركاء", href: PARTNER_PORTAL ? `${PARTNER_PORTAL}${PARTNER_PORTAL.includes("?") ? "&" : "?"}lang=ar` : "/ar/support/" },
-      customerPortal: { label: "بوابة العملاء", href: "/support/login?lang=ar" },
+      partnerPortal: { label: "بوابة الشركاء", href: PARTNER_PORTAL ? `${PARTNER_PORTAL}${PARTNER_PORTAL.includes("?") ? "&" : "?"}lang=ar` : "/ar/support/partner-login" },
+      customerPortal: { label: "بوابة العملاء", href: CUSTOMER_PORTAL ? `${CUSTOMER_PORTAL}${CUSTOMER_PORTAL.includes("?") ? "&" : "?"}lang=ar` : "/ar/support/login" },
       cta: "اطلب عرضًا تجريبيًا",
     },
     footer: {
@@ -267,3 +267,31 @@ export const SHELL: Record<Lang, ShellDict> = {
     },
   },
 };
+
+/** An external portal address, asking it for `lang`. */
+const inLang = (url: string, lang: Lang) => `${url}${url.includes("?") ? "&" : "?"}lang=${lang}`;
+
+/** French and German: the English shell translated, with links pointing at that language's pages. */
+function translated(lang: Extra): ShellDict {
+  const d = localize(SOURCE.en, lang);
+  // Pages this site has in every language; the rest of /support belongs to the support app.
+  const OWN = new Set(["/support", "/support/login"]);
+  const link = (href: string) => (OWN.has(href) ? `/${lang}${href}` : href.startsWith("/") ? inLang(href, lang) : href);
+  return {
+    ...d,
+    lang,
+    header: {
+      ...d.header,
+      support: { ...d.header.support, href: `/${lang}/support` },
+      partnerPortal: { ...d.header.partnerPortal, href: PARTNER_PORTAL ? inLang(PARTNER_PORTAL, lang) : `/${lang}/support/partner-login` },
+      customerPortal: { ...d.header.customerPortal, href: CUSTOMER_PORTAL ? inLang(CUSTOMER_PORTAL, lang) : `/${lang}/support/login` },
+    },
+    footer: {
+      ...d.footer,
+      columns: d.footer.columns.map((c) => ({ ...c, links: c.links.map((l) => ({ ...l, href: link(l.href) })) })),
+      legal: d.footer.legal.map((l) => ({ ...l, href: link(l.href) })),
+    },
+  };
+}
+
+export const SHELL: Record<Lang, ShellDict> = { ...SOURCE, fr: translated("fr"), de: translated("de") };

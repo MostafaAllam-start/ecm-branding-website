@@ -1,9 +1,10 @@
+import { withLangs } from "@/i18n";
 import { homePath, withBase, type Lang } from "@/lib/site";
 import { uiFor } from "./ModulePage";
 import Shell from "./shell/Shell";
 import { SHELL } from "./shell/dict";
 
-const COPY = {
+const COPY = withLangs({
   en: {
     name: "Support Portal",
     title: "Support Portal",
@@ -13,10 +14,10 @@ const COPY = {
   ar: {
     name: "بوابة الدعم",
     title: "بوابة الدعم",
-    lead: "يدخل العملاء والشركاء إلى بوابة دعم ECM+ لفتح التذاكر ومتابعتها. وإن لم تكن البوابة متاحة من هذا العنوان بعد، يسعد فريق ECM+ بمساعدتكم مباشرة.",
-    contact: "تواصلوا مع فريق ECM+",
+    lead: "يدخل العملاء والشركاء إلى بوابة دعم ECM+‎ لفتح التذاكر ومتابعتها. وإن لم تكن البوابة متاحة من هذا العنوان بعد، يسعد فريق ECM+‎ بمساعدتكم مباشرة.",
+    contact: "تواصلوا مع فريق ECM+‎",
   },
-};
+});
 
 /** Landing for /support: the two portals, and a way to reach the team. The portals themselves live in the support app. */
 export default function SupportPage({ lang }: { lang: Lang }) {

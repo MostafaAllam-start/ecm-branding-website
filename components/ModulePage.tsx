@@ -1,3 +1,4 @@
+import { CAPTURE_META } from "@/data/capture-meta";
 import type { CSSProperties, ReactNode } from "react";
 import ReactDOM from "react-dom";
 import { GLYPHS, MODULES, PAGES, PORTICO_NAMES, PORTICO_UI, SERVICES, UI, WORKS, type PageCopy, type UiStrings } from "@/data/content";
@@ -28,7 +29,7 @@ export const uiFor = (lang: Lang): UiStrings => ({ ...UI[lang], ...PORTICO_UI[la
 
 const reveal = (i: number) => ({ "data-reveal": "", style: { "--i": i } as CSSProperties });
 const html = (h: string) => ({ __html: h });
-const name = (s: { name: string | { en: string; ar: string } }, lang: Lang) => (typeof s.name === "string" ? s.name : s.name[lang]);
+const name = (s: { name: string | Record<Lang, string> }, lang: Lang) => (typeof s.name === "string" ? s.name : s.name[lang]);
 const label = (n: string, lang: Lang) => (lang === "ar" && /^[\x00-\x7F+]+$/.test(n) ? <bdi>{n}</bdi> : n);
 
 function Glyph({ slug, cls = "sp-glyph" }: { slug: string; cls?: string }) {
@@ -89,6 +90,8 @@ export function CtaWindow({ ui }: { ui: UiStrings }) {
 
 function CaptureLink({ lang }: { lang: Lang }) {
   const href = withBase(pagePath(lang, "capture"));
+  if (lang === "fr") return <p>Nouveau : la page <a href={href}>{CAPTURE_META.fr.name}</a> montre comment le papier, les fichiers et les e-mails deviennent des documents indexés et consultables.</p>;
+  if (lang === "de") return <p>Neu: Die Seite <a href={href}>{CAPTURE_META.de.name}</a> zeigt, wie aus Papier, Dateien und E-Mails indexierte, durchsuchbare Dokumente werden.</p>;
   return lang === "en" ? (
     <p>New: <a href={href}>Document Capture</a> shows how paper, files and email become indexed, searchable documents.</p>
   ) : (
@@ -288,7 +291,7 @@ export default function ModulePage({ lang, slug }: { lang: Lang; slug: string })
   }
 
   const ctaSecond = isAbout ? (
-    <a className={`${BTN2} sp-cta__ghost`} href={`/support${lang === "ar" ? "?lang=ar" : ""}`}>{ui.supportCentre}</a>
+    <a className={`${BTN2} sp-cta__ghost`} href={`/support${lang === "en" ? "" : `?lang=${lang}`}`}>{ui.supportCentre}</a>
   ) : (
     <a className={`${BTN2} sp-cta__ghost`} href={`${home}#suite`}>{ui.explore}</a>
   );

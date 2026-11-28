@@ -6,15 +6,16 @@
 // device / templates / Google Drive / OneDrive, mail filing, OCR, AI-filled index fields reviewed
 // by staff, generated barcode/QR stamps, REST API, migration). Anything else is tagged
 // "Demonstration" or "Potential integration", and the interactive part says it is a demonstration.
+import { bi } from "@/i18n";
 import type { Lang } from "@/lib/site";
 
-export type Bi = { en: string; ar: string };
-const b = (en: string, ar: string): Bi => ({ en, ar });
+export type Bi = Record<Lang, string>;
+const b = bi;
 
 /** Pick a language and turn ‹x› markers into <bdi>x</bdi> (the form `rich()` renders). */
-export const fmt = (s: Bi, lang: Lang): string => (lang === "ar" ? s.ar.replace(/‹([^›]*)›/g, "<bdi>$1</bdi>") : s.en);
+export const fmt = (s: Bi, lang: Lang): string => (lang === "ar" ? s.ar.replace(/‹([^›]*)›/g, "<bdi>$1</bdi>") : s[lang].replace(/[‹›]/g, ""));
 /** Plain text of a string (for attributes). */
-export const plain = (s: Bi, lang: Lang): string => (lang === "ar" ? s.ar.replace(/[‹›]/g, "") : s.en);
+export const plain = (s: Bi, lang: Lang): string => s[lang].replace(/[‹›]/g, "");
 
 export type ZoneKey = "head" | "ref" | "body" | "total" | "sign" | "code";
 export const ZONE_KEYS: ZoneKey[] = ["head", "ref", "body", "total", "sign", "code"];
@@ -37,7 +38,10 @@ export interface FieldDef {
   v: string;
   en: string;
   ar: string;
+  fr: string;
+  de: string;
 }
+type SampleSource = Omit<SampleDef, "fields"> & { fields: Omit<FieldDef, "fr" | "de">[] };
 export interface SampleDef {
   code: string;
   seed: number;
@@ -54,7 +58,7 @@ export interface SampleDef {
 
 // The five fictional sample documents. `z` is the document zone a field is read from; an empty zone
 // means staff enter the value.
-export const SAMPLES: Record<SampleKey, SampleDef> = {
+const SAMPLE_SOURCES: Record<SampleKey, SampleSource> = {
   invoice: {
     code: "DOC-2026-00418", seed: 418, pages: 1, color: "#A87B0E",
     langs: b("Arabic and English", "العربية والإنجليزية"),
@@ -145,6 +149,11 @@ export const SAMPLES: Record<SampleKey, SampleDef> = {
     excerpt: [["مكتب التراخيص في المنطقة الشمالية", "rtl"], ["الموضوع: تجديد الرخصة التجارية", "rtl"], ["رقم الصادر NRL/OUT/2026/1184 · 2026-05-06", "rtl"]],
   },
 };
+
+/** The samples with their field labels in all four languages. */
+export const SAMPLES = Object.fromEntries(
+  Object.entries(SAMPLE_SOURCES).map(([key, s]) => [key, { ...s, fields: s.fields.map((f) => ({ ...f, ...bi(f.en, f.ar) })) }]),
+) as Record<SampleKey, SampleDef>;
 
 /** Section 03 demo strings. */
 export const DEMO = {

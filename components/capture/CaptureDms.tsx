@@ -1,5 +1,6 @@
 "use client";
 
+import type { Bi } from "@/data/capture";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { SAMPLES, SAMPLE_KEYS, factoryNames, fmt, plain } from "@/data/capture";
 import { DMS, DMS_CODES2 } from "@/data/capture-tools";
@@ -11,8 +12,8 @@ interface FileRow { id: string; cat: number; n: number; name: string; code: stri
 
 /** "ECM+ Documents · Archive": a mock of the Documents module's folder explorer showing the documents the factory filed. */
 export default function CaptureDms({ lang, start, fid: startFid, onOpen }: { lang: Lang; start: number; code?: CodeMode; fid?: string; onOpen: (cat: number, folder: number, fid: string) => void }) {
-  const t = (b: { en: string; ar: string }) => fmt(b, lang);
-  const p = (b: { en: string; ar: string }) => plain(b, lang);
+  const t = (b: Bi) => fmt(b, lang);
+  const p = (b: Bi) => plain(b, lang);
   const cats = factoryNames(lang);
   const files = useMemo<FileRow[]>(() => SAMPLE_KEYS.flatMap((k, c) => [0, 1].map((n) => ({
     id: `${c}-${n}`, cat: c, n, name: `${p(SAMPLES[k].name)} ${n + 1}`, code: n ? DMS_CODES2[c] : SAMPLES[k].code, type: p(SAMPLES[k].types[0]),

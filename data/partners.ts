@@ -1,9 +1,10 @@
 // Partners shown in the header menu and on /partners. Logos are the ones published on ecmpluss.com/partners
 // (public/assets/partners); SAP and Odoo have no logo file here, so they render as name tiles.
+import { bi, withLangs } from "@/i18n";
 import type { Lang } from "@/lib/site";
 
-export type Bi = { en: string; ar: string };
-const b = (en: string, ar: string): Bi => ({ en, ar });
+export type Bi = Record<Lang, string>;
+const b = bi;
 
 export interface Partner {
   slug: string;
@@ -23,7 +24,7 @@ export const PARTNERS: Partner[] = [
   { slug: "odoo", name: b("Odoo", "‹Odoo›"), short: b("Odoo", "‹Odoo›"), role: b("ERP partner", "شريك أنظمة تخطيط الموارد"), logo: "/assets/partners/odoo.svg" },
 ];
 
-export const PARTNERS_PAGE = {
+export const PARTNERS_PAGE = withLangs({
   en: {
     name: "Partners",
     metaTitle: "Partners — ECM Plus",
@@ -42,10 +43,10 @@ export const PARTNERS_PAGE = {
     lead: "تُقدَّم ‹ECM+› وتُعرَّب وتُربط بأنظمة الأعمال الأخرى بمساعدة هؤلاء الشركاء.",
     visit: "زيارة الموقع",
   },
-};
+});
 
-export const fmt = (s: Bi, lang: Lang): string => (lang === "ar" ? s.ar.replace(/‹([^›]*)›/g, "<bdi>$1</bdi>") : s.en);
-export const plain = (s: Bi | string, lang: Lang): string => (typeof s === "string" ? s : (lang === "ar" ? s.ar : s.en).replace(/[‹›]/g, ""));
+export const fmt = (s: Bi, lang: Lang): string => (lang === "ar" ? s.ar.replace(/‹([^›]*)›/g, "<bdi>$1</bdi>") : s[lang].replace(/[‹›]/g, ""));
+export const plain = (s: Bi | string, lang: Lang): string => (typeof s === "string" ? s : s[lang].replace(/[‹›]/g, ""));
 
 /** A partner as the header menu and the partners page show it (strings already in the page language). */
 export interface PartnerView {

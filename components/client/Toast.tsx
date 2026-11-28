@@ -1,5 +1,7 @@
 "use client";
 
+import type { Lang } from "@/lib/site";
+import { withLangs } from "@/i18n";
 import { useEffect, useRef, useState } from "react";
 
 export type Outcome = "sent" | "invalid" | "failed";
@@ -21,7 +23,7 @@ const ICON_ERROR = (
   </>
 );
 
-export const TOAST_COPY = {
+export const TOAST_COPY = withLangs({
   en: {
     label: "Notifications",
     sent: "Thank you. Your request has been received, and our team will contact you shortly.",
@@ -34,7 +36,7 @@ export const TOAST_COPY = {
     invalid: "تعذّر إرسال الطلب. يرجى التحقق من الحقول المطلوبة والمحاولة مرة أخرى.",
     failed: "تعذّر إرسال الطلب حالياً. يرجى المحاولة لاحقاً.",
   },
-} as const;
+});
 
 const motionOK = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -87,7 +89,7 @@ function Toast({ item, text, onGone }: { item: ToastItem; text: string; onGone: 
 }
 
 /** The toast list; nothing is rendered until the first toast. */
-export default function Toaster({ lang, items, onGone }: { lang: "en" | "ar"; items: ToastItem[]; onGone: (id: number) => void }) {
+export default function Toaster({ lang, items, onGone }: { lang: Lang; items: ToastItem[]; onGone: (id: number) => void }) {
   if (!items.length) return null;
   const copy = TOAST_COPY[lang];
   return (

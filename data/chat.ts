@@ -2,14 +2,15 @@
 // Strings are { en, ar } pairs; Latin names inside Arabic strings are wrapped in ‹…› (turned into <bdi> by `fmt`).
 // Honesty rule: the sample collection, answers and page numbers are invented for demonstration, and no
 // performance figures are claimed.
+import { bi, withLangs } from "@/i18n";
 import type { Lang } from "@/lib/site";
 import type { Bi } from "@/data/capture";
 
 export type { Bi };
 export { fmt, plain } from "@/data/capture";
-const b = (en: string, ar: string): Bi => ({ en, ar });
+const b = bi;
 
-export const META = {
+export const META = withLangs({
   en: {
     name: "Chat with Your Documents",
     metaTitle: "Chat with Your Documents — AI Document Intelligence — ECM Plus",
@@ -20,7 +21,7 @@ export const META = {
     metaTitle: "الدردشة مع وثائقكم — ذكاء الوثائق بالذكاء الاصطناعي — ECM Plus",
     description: "اطرحوا أسئلتكم بلغتكم الطبيعية على وثائق مؤسستكم، واحصلوا على إجابات تشير إلى المصادر الأصلية. تعرّف ضوئي على النصوص وفهرسة دلالية وتوليد معزّز بالاسترجاع، مع شرح ثلاثي الأبعاد تفاعلي.",
   },
-};
+});
 
 /* ---------- 1. Hero ---------- */
 export const HERO = {
@@ -55,8 +56,8 @@ export const PROBLEM = {
     { icon: "i-archive", t: b("Information is spread out", "المعلومات موزعة"), d: b("Documents sit across departments and repositories, with no single view.", "تتوزع الوثائق بين الإدارات والمستودعات دون رؤية موحدة.") },
     { icon: "i-link", t: b("Relationships stay hidden", "العلاقات خفية"), d: b("It is hard to see how a contract, its invoices and its appendices connect.", "يصعب إدراك الصلة بين العقد وفواتيره وملاحقه.") },
   ],
-  before: { title: b("Before ECM+", "قبل ECM+"), items: [b("Manual searching", "بحث يدوي"), b("Opening multiple documents", "فتح وثائق متعددة"), b("Reading lengthy files", "قراءة ملفات طويلة"), b("Comparing information by hand", "مقارنة المعلومات يدويًا")] },
-  after: { title: b("With ECM+", "مع ECM+"), items: [b("Ask a question", "اطرحوا سؤالًا"), b("Relevant information is retrieved", "تُسترجع المعلومات ذات الصلة"), b("Receive an intelligent answer", "احصلوا على إجابة ذكية"), b("Open the original sources", "افتحوا المصادر الأصلية")] },
+  before: { title: b("Before ECM+", "قبل ECM+‎"), items: [b("Manual searching", "بحث يدوي"), b("Opening multiple documents", "فتح وثائق متعددة"), b("Reading lengthy files", "قراءة ملفات طويلة"), b("Comparing information by hand", "مقارنة المعلومات يدويًا")] },
+  after: { title: b("With ECM+", "مع ECM+‎"), items: [b("Ask a question", "اطرحوا سؤالًا"), b("Relevant information is retrieved", "تُسترجع المعلومات ذات الصلة"), b("Receive an intelligent answer", "احصلوا على إجابة ذكية"), b("Open the original sources", "افتحوا المصادر الأصلية")] },
 };
 
 /* ---------- 3. How it works (the 3D scene owns its own copy: data/chat-scene.ts) ---------- */
@@ -436,4 +437,4 @@ export const CTA = {
   prefill: b("Chat with Your Documents", "الدردشة مع وثائقكم"),
 };
 
-export const pick = (s: Bi, lang: Lang): string => (lang === "ar" ? s.ar : s.en);
+export const pick = (s: Bi, lang: Lang): string => s[lang];

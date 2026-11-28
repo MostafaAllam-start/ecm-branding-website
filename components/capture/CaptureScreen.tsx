@@ -1,5 +1,6 @@
 "use client";
 
+import type { Bi } from "@/data/capture";
 import { useEffect, useRef, useState } from "react";
 import { SAMPLES, SAMPLE_KEYS, fmt, plain } from "@/data/capture";
 import { BAD_SHEET, RESCAN_DONE_T, SCAN, type ScanStatus } from "@/data/capture-tools";
@@ -20,8 +21,8 @@ export default function CaptureScreen({
   const timer = useRef(0);
   useEffect(() => { setSel(start); }, [start]);
   useEffect(() => () => window.clearTimeout(timer.current), []);
-  const t = (b: { en: string; ar: string }) => fmt(b, lang);
-  const p = (b: { en: string; ar: string }) => plain(b, lang);
+  const t = (b: Bi) => fmt(b, lang);
+  const p = (b: Bi) => plain(b, lang);
   const name = (i: number) => `${t(SAMPLES[SAMPLE_KEYS[i % 5]].name)} ${i >= 5 ? 2 : 1}`;
 
   const rescan = (i: number) => {

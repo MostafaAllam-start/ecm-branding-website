@@ -144,16 +144,15 @@ export default function Header({ lang, current, links }: { lang: Lang; current: 
                   </a>
                 </div>
               </li>
-              <li className="nav__item">{item("#news", h.news)}</li>
               <li className="nav__item" data-menu="">
                 <a className="nav__link nojs-only" href={h.support.href}>{h.supportPortal}</a>
                 <button className="nav__link nav__trigger js-only" type="button" aria-expanded="false" aria-controls="menu-support">
                   {h.supportPortal}<Icon id="i-chev" cls="icon nav__chev" />
                 </button>
-                <div className="menu-panel dropdown dropdown--partners" id="menu-support">
+                <div className="menu-panel dropdown dropdown--partners dropdown--icons" id="menu-support">
                   <ul className="dropdown__list dropdown__list--plain">
-                    <li><a href={h.partnerPortal.href}><span className="dropdown__t">{h.partnerPortal.label}</span></a></li>
-                    <li><a href={h.customerPortal.href}><span className="dropdown__t">{h.customerPortal.label}</span></a></li>
+                    <li><a href={h.partnerPortal.href}><Icon id="i-handshake" cls="icon dropdown__icon" /><span className="dropdown__t">{h.partnerPortal.label}</span></a></li>
+                    <li><a href={h.customerPortal.href}><Icon id="i-people" cls="icon dropdown__icon" /><span className="dropdown__t">{h.customerPortal.label}</span></a></li>
                   </ul>
                 </div>
               </li>

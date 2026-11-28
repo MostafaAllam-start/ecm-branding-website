@@ -1,9 +1,10 @@
 // Copy and data for the three factory dialogs: Document check (stage 1), Scanning screen (stage 3-4)
 // and ECM+ Documents archive (stage 7). Everything here is a demonstration on fictional sample documents.
 // Terminology follows the Documents module page (Documents, Document type, Folder, Version history, Audit trail).
+import { bi, withLangs } from "@/i18n";
 import type { Bi } from "./capture";
 
-const b = (en: string, ar: string): Bi => ({ en, ar });
+const b = bi;
 
 export type CondKind = "clean" | "staple" | "clip" | "fold" | "torn" | "missing" | "faded";
 /** Condition of each of the 10 factory sheets (index = sheet; category = index % 5). Sheet 6 is the folded contract on the manual table,

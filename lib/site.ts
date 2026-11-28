@@ -1,4 +1,7 @@
-export type Lang = "en" | "ar";
+export type Lang = "en" | "ar" | "fr" | "de";
+export const LANGS: Lang[] = ["en", "ar", "fr", "de"];
+/** Each language's own name, for the language menu. */
+export const LANG_NAMES: Record<Lang, string> = { en: "English", ar: "العربية", fr: "Français", de: "Deutsch" };
 
 /** GitHub Pages serves the site under /<repo>; empty when served from a domain root. */
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -21,9 +24,8 @@ export function srcSetWithBase(srcSet: string): string {
     .join(", ");
 }
 
-export const other = (lang: Lang): Lang => (lang === "en" ? "ar" : "en");
 /** Site path of a language's home page (trailing slash). */
-export const homePath = (lang: Lang): string => (lang === "en" ? "/" : "/ar/");
+export const homePath = (lang: Lang): string => (lang === "en" ? "/" : `/${lang}/`);
 export const pagePath = (lang: Lang, slug: string): string => `${homePath(lang)}${slug}/`;
 /** Canonical absolute URL of a page ("" slug is the home page). */
 export const absUrl = (lang: Lang, slug = ""): string => `${SITE}${homePath(lang)}${slug ? `${slug}/` : ""}`;

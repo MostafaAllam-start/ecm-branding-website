@@ -62,10 +62,6 @@ export default function Hero({ t, links }: SectionProps<"hero">) {
       </div>
       <div className="wrap hero__grid">
         <div className="hero__copy hero__plate">
-          <span className="brand ecmlogo ecmlogo--on-dark hero__logo" role="img" aria-label="ECM+ Business Suite, AI Powered" data-reveal="">
-            <img className="ecmlogo__img ecmlogo__img--light" src={withBase("/assets/brand/ecmplus-ai-logo-272.webp")} srcSet={srcSetWithBase("/assets/brand/ecmplus-ai-logo-272.webp 272w, /assets/brand/ecmplus-ai-logo-545.webp 545w")} sizes="166px" width="545" height="302" alt="" loading="lazy" />
-            <img className="ecmlogo__img ecmlogo__img--dark" src={withBase("/assets/brand/ecmplus-ai-logo-dark-272.webp")} srcSet={srcSetWithBase("/assets/brand/ecmplus-ai-logo-dark-272.webp 272w, /assets/brand/ecmplus-ai-logo-dark-545.webp 545w")} sizes="166px" width="545" height="302" alt="" />
-          </span>
           <h1 id="hero-title" data-reveal="">{t.k01}</h1>
           <p className="hero__lead" data-reveal="">{R(t.k02)}</p>
           <div className="hero__ctas" data-reveal="">

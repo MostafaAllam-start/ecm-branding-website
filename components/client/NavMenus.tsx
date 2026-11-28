@@ -105,6 +105,13 @@ export default function NavMenus() {
       if (navOpen && header && !header.contains(target)) setNav(false, false);
     });
 
+    // The language menus are <details>: close them on an outside click and on Escape.
+    const closeLangMenus = (keep?: Node) => doc.querySelectorAll<HTMLDetailsElement>(".lang-menu[open]").forEach((m) => {
+      if (!keep || !m.contains(keep)) m.open = false;
+    });
+    on(doc, "click", (event: MouseEvent) => closeLangMenus(event.target as Node));
+    on(doc, "keydown", (event: KeyboardEvent) => { if (event.key === "Escape") closeLangMenus(); });
+
     on(desktop, "change", () => {
       setNav(false, false);
       if (openItem) closeMenu(openItem, false);

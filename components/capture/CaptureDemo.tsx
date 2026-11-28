@@ -1,5 +1,6 @@
 "use client";
 
+import { bi } from "@/i18n";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import {
   DEMO, SAMPLES, SAMPLE_KEYS, ZONE_KEYS, ZONE_NAMES, fmt, plain,
@@ -513,7 +514,7 @@ const CaptureDemo = forwardRef<CaptureDemoHandle, Props>(function CaptureDemo({ 
                     <div><dt>{t(DEMO.docType, lang)}</dt><dd>{t(sel, lang)}</dd></div>
                     <div><dt>{t(DEMO.folder, lang)}</dt><dd>{t(d.folder, lang)}</dd></div>
                     {d.fields.map((f) => <div key={f.key}><dt>{label(f, lang)}</dt><dd>{s.vals[k]?.[f.key] || DEMO.none}</dd></div>)}
-                    <div><dt>{t(DEMO.code, lang)} <small>({lang === "ar" ? "بيانات وصفية" : "metadata"})</small></dt><dd><bdi>{d.code}</bdi><Stamp seed={d.seed} code="" mode={code} /></dd></div>
+                    <div><dt>{t(DEMO.code, lang)} <small>({bi("metadata", "بيانات وصفية")[lang]})</small></dt><dd><bdi>{d.code}</bdi><Stamp seed={d.seed} code="" mode={code} /></dd></div>
                     <div><dt>{t(DEMO.codeType, lang)}</dt><dd>{t(code === "qr" ? DEMO.codeQr : DEMO.codeBarcode, lang)}</dd></div>
                     <div><dt>{t(DEMO.paper, lang)}</dt><dd>{plain(DEMO.paperFiled, lang).replace("{c}", plain(d.name, lang))}</dd></div>
                     <div><dt>{t(DEMO.capturedVia, lang)}</dt><dd>{t(d.via, lang)}</dd></div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { bi } from "@/i18n";
 import { useEffect, useRef, useState } from "react";
 import CaptureDialog from "../capture/CaptureDialog";
 import DocView from "./DocView";
@@ -132,7 +133,7 @@ export default function ChatAssistant({ lang }: { lang: Lang }) {
 
       <CaptureDialog
         open={open !== null} onClose={() => setOpen(null)}
-        title={open ? DOCS[open.doc].file : ""} titleId="ch-doc-title" closeLabel={lang === "ar" ? "إغلاق" : "Close"} className="ch-dialog"
+        title={open ? DOCS[open.doc].file : ""} titleId="ch-doc-title" closeLabel={bi("Close", "إغلاق")[lang]} className="ch-dialog"
       >
         {open ? <DocView doc={open.doc} page={open.page} lang={lang} pageLabel={pageLabel} /> : null}
       </CaptureDialog>

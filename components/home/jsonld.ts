@@ -1,10 +1,10 @@
-import { SITE, absUrl, type Lang } from "@/lib/site";
+import { bi } from "@/i18n";
+import { LANGS, SITE, absUrl, type Lang } from "@/lib/site";
 
 const LOGO = `${SITE}/assets/brand/ecmplus-ai-logo.png`;
 
 /** Organization, CTC MENA and SoftwareApplication graph of the home page (from the home <head>). */
 export function homeJsonLd(lang: Lang) {
-  const ar = lang === "ar";
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -21,9 +21,7 @@ export function homeJsonLd(lang: Lang) {
         "@id": "https://ctcmena.com/#organization",
         name: "CTC MENA",
         url: "https://ctcmena.com",
-        description: ar
-          ? "الوكيل الحصري لشركة ECM Plus والمسؤول عن تعريب المنتج."
-          : "Exclusive agent for ECM Plus, responsible for its Arabization.",
+        description: bi("Exclusive agent for ECM Plus, responsible for its Arabization.", "الوكيل الحصري لشركة ECM Plus والمسؤول عن تعريب المنتج.")[lang],
       },
       {
         "@type": "SoftwareApplication",
@@ -31,12 +29,10 @@ export function homeJsonLd(lang: Lang) {
         alternateName: "ECM Plus",
         url: absUrl(lang),
         image: LOGO,
-        description: ar
-          ? "إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات وإدارة الاجتماعات في منظومة واحدة ثنائية اللغة تعمل على خوادم المؤسسة."
-          : "Document management, official correspondence, process automation and meeting management in one bilingual suite, hosted on the organization's own servers.",
+        description: bi("Document management, official correspondence, process automation and meeting management in one bilingual suite, hosted on the organization's own servers.", "إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات وإدارة الاجتماعات في منظومة واحدة ثنائية اللغة تعمل على خوادم المؤسسة.")[lang],
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web browser",
-        inLanguage: ar ? ["ar", "en"] : ["en", "ar"],
+        inLanguage: [lang, ...LANGS.filter((l) => l !== lang)],
         publisher: { "@id": `${SITE}/#organization` },
       },
     ],

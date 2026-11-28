@@ -1,5 +1,6 @@
 "use client";
 
+import type { Bi } from "@/data/capture";
 import { useEffect, useRef, useState } from "react";
 import { SAMPLES, SAMPLE_KEYS, fmt, plain } from "@/data/capture";
 import { CHECK, COND, SHEET_CONDS } from "@/data/capture-tools";
@@ -29,8 +30,8 @@ export default function CaptureCheck({ lang, start }: { lang: Lang; start: numbe
   const working = st > 0 && st < 4;
   const isFixed = !!fixed[i];
   const manual = !!sent[i] || (cond.status === "manual" && !isFixed);
-  const t = (b: { en: string; ar: string }) => fmt(b, lang);
-  const p = (b: { en: string; ar: string }) => plain(b, lang);
+  const t = (b: Bi) => fmt(b, lang);
+  const p = (b: Bi) => plain(b, lang);
 
   const act = () => {
     if (working || isFixed) return;

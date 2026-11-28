@@ -2,10 +2,11 @@
 // Strings are { en, ar } pairs; Latin names inside Arabic strings are wrapped in ‹…› and turned
 // into <bdi> at render time (see `fmt` in data/capture.ts). Everything here is fictional sample
 // data: no real company, contract or statistic.
+import { bi, withLangs } from "@/i18n";
 import { fmt, type Bi } from "@/data/capture";
 import type { Lang } from "@/lib/site";
 
-const b = (en: string, ar: string): Bi => ({ en, ar });
+const b = bi;
 
 export interface StageCopy { t: string; biz: string; tech: string; hint: string }
 export interface SourceCopy { file: string; page: number; ref: string; kind: string; passage: string; before: string; after: string }

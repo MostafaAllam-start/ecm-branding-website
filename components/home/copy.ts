@@ -1,3 +1,4 @@
+import { withLangs } from "@/i18n";
 import type { Lang } from "@/lib/site";
 
 // Copy of the home page by section, aligned from templates/portico/index.html and ar/index.html.
@@ -554,4 +555,4 @@ const AR: HomeCopy = {
   }
 };
 
-export const COPY: Record<Lang, HomeCopy> = { en: EN, ar: AR };
+export const COPY: Record<Lang, HomeCopy> = withLangs<HomeCopy, HomeCopy>({ en: EN, ar: AR });

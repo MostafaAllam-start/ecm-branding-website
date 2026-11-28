@@ -1,5 +1,6 @@
 "use client";
 
+import type { Lang } from "@/lib/site";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Toaster, { type Outcome, type ToastItem } from "./Toast";
 
@@ -10,7 +11,7 @@ import Toaster, { type Outcome, type ToastItem } from "./Toast";
  * form posts normally; a handler that then redirects back with ?request=sent|invalid still gets its
  * toast here. The <form id="demo-form"> itself is rendered by the Contact section.
  */
-export default function DemoForm({ lang }: { lang: "en" | "ar" }) {
+export default function DemoForm({ lang }: { lang: Lang }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const nextId = useRef(0);
 

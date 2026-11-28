@@ -1,7 +1,8 @@
+import { withLangs } from "@/i18n";
 // Page metadata for the Document Capture page, copied from scripts/capture-page.mjs (original untouched).
 export interface CaptureMeta { name: string; short: string; metaTitle: string; description: string }
 
-export const CAPTURE_META: { code: string; en: CaptureMeta; ar: CaptureMeta } = {
+const SOURCE: { code: string; en: CaptureMeta; ar: CaptureMeta } = {
   code: "DMS",
   en: {
     name: "Document Capture",
@@ -16,3 +17,5 @@ export const CAPTURE_META: { code: string; en: CaptureMeta; ar: CaptureMeta } = 
     description: "اجمعوا الورق والملفات والبريد في أرشيف واحد، واقرؤوا نصوصها بالعربية والإنجليزية، ودعوا الذكاء الاصطناعي يقترح حقول الفهرسة ليراجعها فريقكم. يتضمن عرضًا توضيحيًا تفاعليًا.",
   },
 };
+
+export const CAPTURE_META = { code: SOURCE.code, ...withLangs({ en: SOURCE.en, ar: SOURCE.ar }) };

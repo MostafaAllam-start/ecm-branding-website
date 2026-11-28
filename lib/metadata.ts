@@ -1,13 +1,14 @@
+import { withLangs } from "@/i18n";
 import type { Metadata, Viewport } from "next";
 import { CAPTURE_META } from "@/data/capture-meta";
 import { META as CHAT_META } from "@/data/chat";
 import { PARTNERS_PAGE } from "@/data/partners";
 import { PAGES, PORTICO_NAMES, type Lang } from "@/data/content";
 import { strip } from "./rich";
-import { SITE, absUrl, other, withBase } from "./site";
+import { LANGS, SITE, absUrl, withBase } from "./site";
 
 const OG_IMAGE = `${SITE}/assets/brand/ecmplus-ai-logo.png`;
-const LOCALE: Record<Lang, string> = { en: "en_US", ar: "ar_SA" };
+const LOCALE: Record<Lang, string> = { en: "en_US", ar: "ar_SA", fr: "fr_FR", de: "de_DE" };
 
 // <meta name="theme-color"> and color-scheme (ThemeToggle keeps theme-color in step with the theme).
 export const viewport: Viewport = {
@@ -16,7 +17,7 @@ export const viewport: Viewport = {
 };
 
 /** The home pages' own title, description and share copy (templates/portico/index.html, ar/index.html). */
-const HOME = {
+const HOME = withLangs({
   en: {
     title: "ECM Plus — Documents, correspondence, processes, meetings",
     description:
@@ -37,7 +38,7 @@ const HOME = {
     twDescription:
       "إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات والاجتماعات في منظومة واحدة ثنائية اللغة تعمل على خوادم مؤسستكم.",
   },
-} as const;
+});
 
 function build(
   lang: Lang,
@@ -52,13 +53,13 @@ function build(
     description: t.description,
     alternates: {
       canonical: url,
-      languages: { en: absUrl("en", slug), ar: absUrl("ar", slug), "x-default": absUrl("en", slug) },
+      languages: { ...Object.fromEntries(LANGS.map((l) => [l, absUrl(l, slug)])), "x-default": absUrl("en", slug) },
     },
     openGraph: {
       type: "website",
       siteName: "ECM Plus",
       locale: LOCALE[lang],
-      alternateLocale: [LOCALE[other(lang)]],
+      alternateLocale: LANGS.filter((l) => l !== lang).map((l) => LOCALE[l]),
       url,
       title: ogTitle,
       description: ogDescription,
