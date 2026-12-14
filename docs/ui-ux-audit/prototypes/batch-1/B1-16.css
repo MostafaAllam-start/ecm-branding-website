@@ -1,0 +1,20 @@
+/* B1-16 Arabic one tap away on English pages (and English on Arabic pages); a globe on the
+   language menu; a quieter theme toggle that no longer looks like a second button. */
+.lang-direct {
+  display: inline-flex; align-items: center;
+  min-block-size: var(--header-hit); padding-inline: 10px;
+  border-radius: var(--r-btn);
+  color: var(--ink); font-weight: 500; text-decoration: none; white-space: nowrap;
+}
+.lang-direct:hover { background: var(--surface-2); }
+.lang-direct:lang(ar) { font-family: var(--font-ar); }
+.lang-direct:lang(en) { font-family: var(--font-latin); }
+.lang-switch .lang-globe { inline-size: 16px; block-size: 16px; color: var(--muted); margin-inline-end: 6px; }
+.header__utility .theme-toggle { border-color: transparent; }
+.header__utility .theme-toggle:hover { border-color: var(--line); }
+.panel-lang { display: none; }
+@media (max-width: 1099.98px) {
+  .header__utility .lang-direct { display: none; }
+  .panel-lang { display: flex; padding-block: 12px 4px; }
+  .panel-lang .lang-direct { padding-inline: 0; min-block-size: 44px; }
+}

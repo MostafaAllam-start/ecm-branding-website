@@ -20,7 +20,7 @@ const COPY = withLangs({
   en: {
     crumb: "Support Portal",
     customer: {
-      title: "Customer Portal",
+      title: "Client Portal",
       lead: "Sign in to open and follow your support tickets.",
       panelTitle: "Support, in one place",
       points: ["Open and track tickets", "Share suggestions and feedback", "Reach the ECM+ team directly"],

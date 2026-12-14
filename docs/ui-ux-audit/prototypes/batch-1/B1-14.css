@@ -1,0 +1,23 @@
+/* B1-14 "Request a demo" stays in the bar on tablets and phones, not only inside the
+   closed menu. On phones the theme toggle moves into the menu and the language
+   trigger shows a short code, so the row still fits at 360 px. */
+.header__cta-bar { display: none; }
+@media (max-width: 1099.98px) {
+  .header__cta-bar {
+    display: inline-flex;
+    flex: none;
+    min-block-size: 40px;
+    padding: 6px 14px;
+    font-size: .875rem;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 479.98px) {
+  .header__quick .lang-switch > span[data-short] { font-size: 0; }
+  .header__quick .lang-switch > span[data-short]::before { content: attr(data-short); font-size: .875rem; font-weight: 600; }
+  .panel-theme { display: flex; align-items: center; gap: 12px; margin-block-start: 16px; color: var(--muted); font-size: .875rem; }
+}
+@media (max-width: 479.98px) {
+  .header__cta-bar { padding-inline: 12px; }
+  .header__quick .lang-globe { display: none; }  /* if B1-16 is also approved: the globe stays on wider screens */
+}

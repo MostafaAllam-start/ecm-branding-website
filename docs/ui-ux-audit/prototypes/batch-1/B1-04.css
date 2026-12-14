@@ -1,0 +1,6 @@
+/* B1-04 The top-level menu that contains the current page shows the same gold
+   hairline the site already uses for the current page. */
+@media (min-width: 1100px) {
+  .nav__trigger.is-current { color: var(--ink); }
+  .nav__trigger.is-current::before { transform: scaleX(1); }
+}

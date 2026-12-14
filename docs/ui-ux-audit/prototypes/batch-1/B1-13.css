@@ -1,0 +1,3 @@
+/* B1-13 The company statement balances its lines (no single word left on the last line,
+   which the detector flagged in Arabic at 1440 px: "المنتج." alone). */
+.footer__ctc p { text-wrap: pretty; }

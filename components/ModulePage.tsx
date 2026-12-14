@@ -7,6 +7,9 @@ import { rich, strip } from "@/lib/rich";
 import { absUrl, homePath, pagePath, withBase, type Lang } from "@/lib/site";
 import Shell from "./shell/Shell";
 
+/** Sprite icon per Support Portal capability, in the order of that list in data/content.ts. */
+const PORTAL_ICONS = ["i-ticket", "i-spark", "i-suite", "i-search", "i-key", "i-building", "i-archive", "i-link", "i-idea", "i-mail"];
+
 /** Slugs rendered by ModulePage (capture is its own page). */
 export const MODULE_SLUGS = [...MODULES, "about"] as const;
 
@@ -17,6 +20,7 @@ const PHOTO_HEIGHT: Record<string, number> = {
   "p04-process": 1067,
   "p05-boardroom": 1067,
   "p07-headquarters": 973,
+  "p09-support": 1067,
 };
 
 // Portico: gold primary button, ghost-gold secondary, photographic heroes, integration cards.
@@ -56,14 +60,14 @@ export function Section({
   );
 }
 
-export function CtaWindow({ ui }: { ui: UiStrings }) {
+export function CtaWindow({ ui, brand = "ECM+" }: { ui: UiStrings; brand?: string }) {
   const nav = ui.ctaNav ?? ui.ctaApp.nav;
   return (
     <div className="sp-cta__app" aria-hidden="true">
       <div className="sp-cta__win">
         <div className="sp-cta__bar">
           <span className="sp-cta__dots"><span></span><span></span><span></span></span>
-          <bdi className="sp-cta__brand">ECM+</bdi>
+          <bdi className="sp-cta__brand">{brand}</bdi>
         </div>
         <div className="sp-cta__body">
           <ul className="sp-cta__nav">
@@ -98,6 +102,26 @@ function CaptureLink({ lang }: { lang: Lang }) {
     <p>جديد: تعرضُ صفحة <a href={href}>التقاط الوثائق</a> كيف تتحول الورقيات والملفات والرسائل إلى وثائق مفهرسة وقابلة للبحث.</p>
   );
 }
+
+/** Support Portal overview: where existing accounts sign in (the /support page of each language). */
+function SignInLink({ lang }: { lang: Lang }) {
+  const href = withBase(pagePath(lang, "support"));
+  if (lang === "fr") return <p>Vous avez déjà un compte ? <a href={href}>Connectez-vous au portail d’assistance</a>.</p>;
+  if (lang === "de") return <p>Sie haben bereits ein Konto? <a href={href}>Melden Sie sich im Supportportal an</a>.</p>;
+  return lang === "en" ? (
+    <p>Already have an account? <a href={href}>Sign in to the Support Portal</a>.</p>
+  ) : (
+    <p>لديكم حساب؟ <a href={href}>الدخول إلى بوابة الدعم</a>.</p>
+  );
+}
+
+/** The Support Portal is offered on its own, so its closing call names the portal and not the suite. */
+const PORTAL_CTA: Record<Lang, { title: string; text: string }> = {
+  en: { title: "See the Support Portal with your organization’s own scenarios.", text: "Our team arranges a demo, focused on how your organization handles support." },
+  ar: { title: "شاهدوا بوابة الدعم وفق سيناريوهات المؤسسة الخاصة بكم.", text: "يرتّب فريقنا عرضًا تجريبيًا، يركّز على طريقة تقديم الدعم في مؤسستكم." },
+  fr: { title: "Découvrez le portail d’assistance à travers les scénarios de votre organisation.", text: "Notre équipe organise une démo, centrée sur la façon dont votre organisation gère l’assistance." },
+  de: { title: "Erleben Sie das Supportportal anhand der Szenarien Ihrer Organisation.", text: "Unser Team organisiert eine Demo, ausgerichtet darauf, wie Ihre Organisation Support leistet." },
+};
 
 /** JSON-LD for the breadcrumb trail (Home > Suite > page, or Home > page for About). */
 export function breadcrumbJsonLd(lang: Lang, slug: string) {
@@ -147,7 +171,7 @@ export default function ModulePage({ lang, slug }: { lang: Lang; slug: string })
   const eyebrow = isAbout ? (
     <p className="sp-eyebrow"><span>{rich(c.eyebrow as string)}</span></p>
   ) : (
-    <p className="sp-eyebrow"><Glyph slug={slug} /><span><bdi>{page.code}</bdi> · {rich(c.name as string)}</span></p>
+    <p className="sp-eyebrow"><Glyph slug={slug} /><span>{page.code ? <><bdi>{page.code}</bdi> · </> : null}{rich(c.name as string)}</span></p>
   );
 
   const hero = (
@@ -182,10 +206,16 @@ export default function ModulePage({ lang, slug }: { lang: Lang; slug: string })
   const prose = (paras: ReactNode[]) => (
     <div className="sp-prose">{paras.map((p, i) => (typeof p === "string" ? <p key={i}>{rich(p)}</p> : p))}</div>
   );
-  const grid = (items: [string, string][]) => (
+  const grid = (items: [string, string][], icons?: string[]) => (
     <ul className="sp-grid">
       {items.map(([h, p], i) => (
-        <li className="sp-card" key={h} {...reveal(i)}><h3 className="sp-card__title">{rich(h)}</h3><p>{rich(p)}</p></li>
+        <li className="sp-card" key={h} {...reveal(i)}>
+          <h3 className="sp-card__title">
+            {icons?.[i] ? <span className="sp-card__icon" aria-hidden="true"><svg className="icon" focusable="false"><use href={`#${icons[i]}`} /></svg></span> : null}
+            <span>{rich(h)}</span>
+          </h3>
+          <p>{rich(p)}</p>
+        </li>
       ))}
     </ul>
   );
@@ -243,7 +273,7 @@ export default function ModulePage({ lang, slug }: { lang: Lang; slug: string })
           <li key={k} {...reveal(i)}>
             <a className="sp-related__link" href={sib(k)}>
               <Glyph slug={k} cls="sp-glyph sp-related__icon" />
-              <span className="sp-related__code"><bdi>{PAGES[k].code}</bdi></span>
+              {PAGES[k].code ? <span className="sp-related__code"><bdi>{PAGES[k].code}</bdi></span> : null}
               <span className="sp-related__name">{rich(m.name as string)}</span>
               <span className="sp-related__line">{rich(m.line as string)}</span>
             </a>
@@ -279,13 +309,16 @@ export default function ModulePage({ lang, slug }: { lang: Lang; slug: string })
   } else {
     const overview: ReactNode[] = [...c.overview!];
     if (slug === "documents") overview.push(<CaptureLink key="capture" lang={lang} />);
+    if (slug === "support-portal") overview.push(<SignInLink key="sign-in" lang={lang} />);
+    // "Works with" only where the module connects to named services.
+    const works = page.services?.length ? page.services : null;
     sections = (
       <>
         <Section no="01" label={ui.overview} id="overview-title" title={c.overviewTitle!}>{prose(overview)}</Section>
-        <Section no="02" label={ui.capabilities} id="capabilities-title" title={ui.capabilitiesTitle} alt>{grid(c.capabilities!)}</Section>
+        <Section no="02" label={ui.capabilities} id="capabilities-title" title={ui.capabilitiesTitle} alt>{grid(c.capabilities!, slug === "support-portal" ? PORTAL_ICONS : undefined)}</Section>
         <Section no="03" label={ui.how} id="how-title" title={c.howTitle!}>{steps(c.steps!)}</Section>
-        <Section no="04" label={ui.worksWith} id="works-title" title={ui.worksWithTitle} alt mod="works">{cards(page.services!)}</Section>
-        <Section no="05" label={ui.related} id="related-title" title={ui.relatedTitle}>{related(MODULES.filter((m) => m !== slug))}</Section>
+        {works ? <Section no="04" label={ui.worksWith} id="works-title" title={ui.worksWithTitle} alt mod="works">{cards(works)}</Section> : null}
+        <Section no={works ? "05" : "04"} label={ui.related} id="related-title" title={ui.relatedTitle} alt={!works}>{related(MODULES.filter((m) => m !== slug))}</Section>
       </>
     );
   }
@@ -307,14 +340,14 @@ export default function ModulePage({ lang, slug }: { lang: Lang; slug: string })
             <div className="sp-cta__inner">
               <div className="sp-cta__copy">
                 <p className="sp-cta__eyebrow"><span className="sp-cta__mark" aria-hidden="true"></span><span>{ui.ctaEyebrow}</span></p>
-                <h2 id="cta-title">{rich(ui.ctaTitle)}</h2>
-                <p className="sp-cta__text">{ui.ctaText}</p>
+                <h2 id="cta-title">{rich(slug === "support-portal" ? PORTAL_CTA[lang].title : ui.ctaTitle)}</h2>
+                <p className="sp-cta__text">{slug === "support-portal" ? PORTAL_CTA[lang].text : ui.ctaText}</p>
                 <div className="sp-actions sp-cta__actions">
                   <a className={BTN1} href={`${home}#contact`}>{ui.demo}</a>
                   {ctaSecond}
                 </div>
               </div>
-              <CtaWindow ui={ui} />
+              <CtaWindow ui={ui} brand={slug === "support-portal" ? strip(c.short) : undefined} />
             </div>
           </div>
         </section>

@@ -1,0 +1,160 @@
+{
+  "B1-01": {
+    "title": "Logo presence in the header",
+    "shots": [
+      "en-desktop-header-detail",
+      "en-mobile-header-detail",
+      "en-tablet-top",
+      "ar-desktop-top"
+    ]
+  },
+  "B1-02": {
+    "title": "Customer and partner sign-in moves to the utility area",
+    "shots": [
+      "en-desktop-header-detail",
+      "en-desktop-menu-support",
+      "ar-desktop-menu-support",
+      "en-mobile-menu-open"
+    ]
+  },
+  "B1-03": {
+    "title": "Primary navigation in buyer order, with Sectors",
+    "shots": [
+      "en-desktop-header-detail",
+      "en-desktop-menu-sectors",
+      "ar-desktop-menu-sectors"
+    ]
+  },
+  "B1-04": {
+    "title": "Current section shown in the top navigation",
+    "shots": [
+      "en-desktop-inner-documents"
+    ]
+  },
+  "B1-05": {
+    "title": "Products menu in two columns, one name for the suite",
+    "shots": [
+      "en-desktop-menu-products",
+      "ar-desktop-menu-products",
+      "en-laptop-menu-products"
+    ]
+  },
+  "B1-06": {
+    "title": "Opaque, full-height phone and tablet menu",
+    "shots": [
+      "en-mobile-menu-open",
+      "ar-mobile-menu-open",
+      "en-tablet-menu-open",
+      "en-tabletL-menu-open"
+    ]
+  },
+  "B1-07": {
+    "title": "Announcement bar: link next to its sentence, shorter on phones",
+    "shots": [
+      "en-desktop-header-detail",
+      "en-mobile-header-detail",
+      "ar-mobile-top"
+    ]
+  },
+  "B1-08": {
+    "title": "Phone header control sizes and spacing",
+    "shots": [
+      "en-mobile-header-detail",
+      "ar-mobile-top",
+      "en-mobile-footer"
+    ]
+  },
+  "B1-09": {
+    "title": "Footer: closing call to action and five clear columns",
+    "shots": [
+      "en-desktop-footer",
+      "ar-desktop-footer",
+      "en-tablet-footer",
+      "en-mobile-footer"
+    ]
+  },
+  "B1-10": {
+    "title": "Footer links to pages that do not exist",
+    "shots": [
+      "en-desktop-footer",
+      "en-mobile-footer"
+    ]
+  },
+  "B1-11": {
+    "title": "Arabic footer support links open English pages",
+    "shots": [
+      "ar-footer-support-click"
+    ]
+  },
+  "B1-12": {
+    "title": "No company contact details in the footer",
+    "shots": [
+      "en-desktop-footer",
+      "ar-desktop-footer"
+    ]
+  },
+  "B1-13": {
+    "title": "Company statement differs between English and Arabic",
+    "shots": [
+      "en-desktop-footer",
+      "ar-desktop-footer"
+    ]
+  },
+  "B1-14": {
+    "title": "Request a demo stays visible on tablets and phones",
+    "shots": [
+      "en-mobile-top",
+      "en-mobile-scrolled",
+      "ar-mobile-top",
+      "en-tablet-top",
+      "en-tabletL-top"
+    ]
+  },
+  "B1-15": {
+    "title": "Phone menu button always reachable",
+    "shots": [
+      "en-mobile-menu-products"
+    ]
+  },
+  "B1-16": {
+    "title": "Arabic one tap away; quieter utility controls",
+    "shots": [
+      "en-desktop-header-detail",
+      "ar-desktop-top",
+      "en-mobile-menu-open"
+    ]
+  },
+  "B1-17": {
+    "title": "Page-not-found screen inside the site shell",
+    "shots": [
+      "en-404-desktop",
+      "en-404-mobile",
+      "ar-404-desktop"
+    ]
+  },
+  "B1-18": {
+    "title": "Escape in the language menu keeps keyboard focus",
+    "shots": [
+      "en-desktop-lang-escape"
+    ]
+  },
+  "B1-ALL": {
+    "title": "All Batch 1 proposals together",
+    "shots": [
+      "en-desktop-top",
+      "en-desktop-header-detail",
+      "en-desktop-menu-products",
+      "en-desktop-menu-support",
+      "en-desktop-footer",
+      "ar-desktop-top",
+      "ar-desktop-footer",
+      "en-mobile-top",
+      "en-mobile-menu-open",
+      "en-mobile-scrolled",
+      "en-tablet-top",
+      "en-desktop-inner-documents",
+      "ar-mobile-menu-open",
+      "ar-mobile-top"
+    ]
+  }
+}

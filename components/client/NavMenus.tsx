@@ -18,9 +18,15 @@ export default function NavMenus() {
     let openItem: HTMLElement | null = null;
     const cleanups: Array<() => void> = [];
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const on = (t: EventTarget, type: string, fn: (e: any) => void) => {
-      t.addEventListener(type, fn);
-      cleanups.push(() => t.removeEventListener(type, fn));
+    const on = (t: EventTarget, type: string, fn: (e: any) => void, opts?: AddEventListenerOptions) => {
+      t.addEventListener(type, fn, opts);
+      cleanups.push(() => t.removeEventListener(type, fn, opts));
+    };
+
+    // Below 1100px the menu panel starts under the bar, which sits lower while the announcement
+    // is in view. The panel's height and the dimmed page are measured from that edge.
+    const syncPanelTop = () => {
+      if (header) header.style.setProperty("--panel-top", `${Math.max(0, Math.round(header.getBoundingClientRect().bottom))}px`);
     };
 
     const triggerOf = (item: HTMLElement) => item.querySelector<HTMLElement>(".nav__trigger");
@@ -48,6 +54,8 @@ export default function NavMenus() {
       navOpen = open;
       navToggle.setAttribute("aria-expanded", String(open));
       navPanel.classList.toggle("is-open", open);
+      header?.classList.toggle("nav-open", open);
+      if (open) syncPanelTop();
       if (!open) {
         if (openItem) closeMenu(openItem, false);
         if (returnFocus) navToggle.focus();
@@ -102,15 +110,27 @@ export default function NavMenus() {
     on(doc, "click", (event: MouseEvent) => {
       const target = event.target as Node;
       if (openItem && !openItem.contains(target)) closeMenu(openItem, false);
-      if (navOpen && header && !header.contains(target)) setNav(false, false);
+      // A tap outside the header, or on the dimmed page under the open menu, closes the menu.
+      const onScrim = target instanceof Element && target.classList.contains("nav-scrim");
+      if (navOpen && header && (onScrim || !header.contains(target))) setNav(false, false);
     });
+
+    const resync = () => { if (navOpen) syncPanelTop(); };
+    on(window, "scroll", resync, { passive: true });
+    on(window, "resize", resync);
 
     // The language menus are <details>: close them on an outside click and on Escape.
     const closeLangMenus = (keep?: Node) => doc.querySelectorAll<HTMLDetailsElement>(".lang-menu[open]").forEach((m) => {
       if (!keep || !m.contains(keep)) m.open = false;
     });
     on(doc, "click", (event: MouseEvent) => closeLangMenus(event.target as Node));
-    on(doc, "keydown", (event: KeyboardEvent) => { if (event.key === "Escape") closeLangMenus(); });
+    on(doc, "keydown", (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      // Escape from inside a menu puts focus back on its button, not on a link that is now hidden.
+      const from = doc.activeElement?.closest<HTMLDetailsElement>(".lang-menu[open]");
+      closeLangMenus();
+      from?.querySelector<HTMLElement>("summary")?.focus();
+    });
 
     on(desktop, "change", () => {
       setNav(false, false);

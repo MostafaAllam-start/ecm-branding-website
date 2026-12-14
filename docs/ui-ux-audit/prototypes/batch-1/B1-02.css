@@ -1,0 +1,24 @@
+/* B1-02 Sign-in for existing customers and partners moves out of the primary
+   navigation into the utility area, under a label that says what it is. */
+.signin-list { list-style: none; margin: 0; padding: 0; display: flex; }
+.signin-list .nav__link { font-size: .9375rem; color: var(--ink-2); gap: 8px; }
+.signin-list .signin__icon { inline-size: 16px; block-size: 16px; color: var(--gold-text); }
+.signin-list .dropdown { inset-inline-start: auto; inset-inline-end: 0; }
+
+/* Phones and tablets: a quiet group under the demo button, outside the sales path. */
+.mobile-signin { display: none; }
+@media (max-width: 1099.98px) {
+  .mobile-signin {
+    display: block;
+    margin-block-start: 20px;
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--line);
+  }
+  .mobile-signin__h { margin: 0 0 8px; font: 600 .875rem/1.3 var(--font-body); color: var(--muted); }
+  .mobile-signin ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .mobile-signin a {
+    display: flex; align-items: center; gap: 10px; min-block-size: 44px;
+    color: var(--ink); text-decoration: none; font-weight: 500;
+  }
+  .mobile-signin .icon { inline-size: 18px; block-size: 18px; color: var(--gold-text); }
+}

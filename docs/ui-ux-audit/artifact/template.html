@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECM+ Batch 1 review</title>
+<meta name="claude:search" content="A review page for proposed changes to a bilingual English and Arabic product website's header, navigation, menus and footer. Each proposal shows before and after screenshots, with the problem, the recommended fix, its priority and effort, and a control to approve, hold or reject it, then copy the decisions. It works like a design review board or a visual diff gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Readex+Pro:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F2EE,#0F131A);--card:light-dark(#FFFFFF,#171C25);--ink:light-dark(#151A22,#ECE9E3);--mut:light-dark(#545C69,#A9B0BC);--line:light-dark(#DCD7CE,#2C333F);--soft:light-dark(#ECE8E1,#1E242E);--gold:#D9A21B;--gt:light-dark(#894B00,#F0B100);--red:light-dark(#B42318,#FF8F80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"Readex Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 18px}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.01em;font-weight:800;margin:0 0 14px}
+h3{font-size:clamp(20px,2.2vw,25px);line-height:1.25;font-weight:700;margin:0}
+h4{font-size:15px;font-weight:700;margin:18px 0 6px}
+p{margin:0 0 10px}ul{margin:0 0 10px;padding-inline-start:20px}li{margin-block:3px}
+a{color:var(--gt);text-underline-offset:3px}
+code{font:13.5px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gt);outline-offset:2px}
+img{max-width:100%;height:auto;display:block}
+.lead{font-size:clamp(17px,1.6vw,19px);max-width:60ch}
+.mut{color:var(--mut)}
+
+/* first screen */
+.hero{display:grid;gap:clamp(24px,4vw,48px);align-items:center}
+@media(min-width:1000px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.todo{border-inline-start:3px solid var(--gold);padding:4px 0 4px 16px;margin:20px 0}
+.todo p{margin:0}
+.mix{margin-top:22px}
+.mixbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.mixbar span{display:block}.mixbar .p1{background:var(--red)}.mixbar .p2{background:var(--gold)}.mixbar .p3{background:var(--mut)}
+.mixkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:14px;color:var(--mut)}
+.mixkey b{color:var(--ink);font-size:18px;margin-inline-end:4px}
+.cmp{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -20px rgba(21,26,34,.55);--x:50%;background:#151A22}
+.cmp .aft{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--x))}
+.cmp .rule{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--gold);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--gold);color:#151A22;display:grid;place-items:center;font-weight:800;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp:focus-within{outline:2px solid var(--gt);outline-offset:3px}
+.cmp .tag{position:absolute;bottom:12px;padding:4px 10px;border-radius:6px;background:rgba(21,26,34,.82);color:#fff;font-size:13px;font-weight:600;pointer-events:none}
+.cmp .tag.l{left:12px}.cmp .tag.r{right:12px;background:var(--gold);color:#151A22}
+.cap{font-size:14px;color:var(--mut);margin-top:10px}
+
+/* section links */
+.links{display:flex;gap:6px 22px;overflow-x:auto;padding-block:14px;border-block:1px solid var(--line);font-weight:600;font-size:15px}
+.links a{flex:none;color:var(--ink);text-decoration:none;padding-block:6px}
+.links a:hover{color:var(--gt)}
+
+/* filter and tally */
+.bar{position:sticky;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 24px -16px rgba(21,26,34,.5)}
+.bar .in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-block:10px}
+.tally{font-size:15px;flex:1 1 260px}.tally b{font-size:17px}
+.btn{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#151A22}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.filters button{min-height:44px;padding:6px 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* proposal cards */
+.issue{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px);margin-bottom:22px}
+.issue[hidden]{display:none}
+.issue .id{color:var(--gt);margin-inline-end:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:12px 0 0}
+.tags li{margin:0;padding:3px 10px;border-radius:6px;background:var(--soft);font-size:13.5px;font-weight:600}
+.tags .pri{color:#fff}.tags .p1{background:var(--red);color:light-dark(#fff,#2a0b07)}.tags .p2{background:var(--gold);color:#151A22}.tags .p3{background:var(--mut);color:var(--bg)}
+.where{font-size:14.5px;color:var(--mut);margin-top:10px}.where p{margin:0}
+.viewer{margin-top:18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.tab{flex:none;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px;font-weight:600}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.one{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:10px}
+.pair{display:grid;gap:14px}
+.pair.tall{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}
+figure{margin:0}
+figcaption{font-size:13.5px;font-weight:700;margin-bottom:6px;color:var(--mut)}
+figure:last-child figcaption{color:var(--gt)}
+.zoom{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--soft);cursor:zoom-in}
+.pair.wide .zoom{max-height:560px;overflow:auto}
+.none{display:grid;place-items:center;min-height:120px;padding:16px;border:1px dashed var(--line);border-radius:8px;color:var(--mut);font-size:14px;text-align:center}
+.cols{display:grid;gap:4px 36px;margin-top:8px}
+@media(min-width:820px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cols p,.cols li{max-width:68ch}
+.proto{font-size:14px;color:var(--mut);margin-top:14px}
+.decide{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:0;border-top:1px solid var(--line);margin:20px 0 0;padding:16px 0 0}
+.decide legend{float:left;width:100%;font-weight:700;font-size:15px;margin-bottom:10px;padding:0}
+.decide input{position:absolute;opacity:0;width:1px;height:1px}
+.decide label{min-height:44px;min-width:96px;display:inline-grid;place-items:center;padding:6px 18px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:600}
+.decide input:focus-visible+label{outline:2px solid var(--gt);outline-offset:2px}
+.decide input[value=approve]:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.decide input[value=hold]:checked+label{background:var(--gold);color:#151A22;border-color:var(--gold)}
+.decide input[value=reject]:checked+label{background:var(--red);color:light-dark(#fff,#2a0b07);border-color:var(--red)}
+.decide .note{flex:1 1 100%;font-size:14.5px;margin-top:6px;color:var(--mut)}.decide .note p{margin:0}
+
+/* critique */
+.grid2{display:grid;gap:12px 48px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hrow{display:grid;grid-template-columns:minmax(0,13em) minmax(60px,1fr) 3em;gap:4px 12px;align-items:center;padding-block:8px;border-bottom:1px solid var(--line);font-size:15px}
+.hrow .hby{grid-column:1/-1;font-size:13.5px;color:var(--mut)}
+.hbar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
+.hbar span{display:block;height:100%;background:var(--gold)}
+.hbar .na{background:none;font-size:12px;color:var(--mut);line-height:12px}
+.hs{font-weight:700;text-align:end}
+.total{display:flex;align-items:baseline;gap:12px;margin:18px 0 8px}.total b{font-size:44px;line-height:1;font-weight:800}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:start;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);background:var(--soft)}
+td:first-child{font-weight:700;white-space:nowrap}
+
+/* closing band */
+.foot{background:#151A22;color:#E9E6E0}
+.foot a{color:#F0B100}.foot code{background:#232A35}
+.foot h2{color:#fff}
+
+dialog{border:0;border-radius:12px;padding:0;max-width:min(96vw,1500px);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(15,19,26,.75)}
+.lbh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.lbh p{margin:0;flex:1 1 200px;font-weight:700}
+.lbb{max-height:80vh;overflow:auto;background:var(--soft)}
+.lbb img{max-width:none;margin-inline:auto}
+textarea{width:100%;min-height:220px;font:15px/1.5 ui-monospace,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-6.5em;font-weight:600;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band">
+  <div class="in hero">
+    <div>
+      <h1>{{COUNT}} changes for the ECM+ header, menus and footer</h1>
+      <p class="lead">Batch 1 of the website audit covers the parts every page shares, in English and Arabic, on desktop, tablet and phone. Nothing on the live site has changed: every "after" image is a prototype layered onto the running site.</p>
+      <div class="todo"><p><strong>What to do:</strong> mark each proposal Approve, Hold or Reject below, then press Copy decisions and paste the result into the chat. Only approved items will be built.</p></div>
+      <div class="mix" aria-label="Proposals by priority">
+        <div class="mixbar"><span class="p1" style="width:{{P1W}}%"></span><span class="p2" style="width:{{P2W}}%"></span><span class="p3" style="width:{{P3W}}%"></span></div>
+        <div class="mixkey"><span><b>{{P1}}</b>P1, blocks a visitor or loses a lead</span><span><b>{{P2}}</b>P2, weakens trust or wayfinding</span><span><b>{{P3}}</b>P3, polish and accessibility</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="cmp" id="cmpbox">
+        {{HERO}}
+        <span class="rule"></span><span class="knob" aria-hidden="true">⇆</span>
+        <span class="tag l">Now</span><span class="tag r">All proposals</span>
+        <input type="range" id="cmp" min="0" max="100" value="50" aria-label="Compare the current home page with all proposals applied">
+      </div>
+      <p class="cap">Drag across the picture, or use the arrow keys, to compare the current home page with every proposal applied together.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="band" style="padding-block:0" aria-label="Sections">
+  <div class="in links scroll">
+    <a href="#proposals">Proposals</a><a href="#combined">All together</a><a href="#critique">Critique</a><a href="#gaps">Content needed</a><a href="#later">Later batches</a><a href="#about">How this was made</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="proposals">
+  <div class="in">
+    <h2>The proposals, most urgent first</h2>
+    <p class="mut" style="max-width:70ch">Each one says where the problem is, what it costs a visitor, and what would change. Click any screenshot to see it full size.</p>
+    <div class="filters" role="group" aria-label="Filter proposals">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="P1" aria-pressed="false">P1 only</button>
+      <button type="button" data-f="P2" aria-pressed="false">P2 only</button>
+      <button type="button" data-f="P3" aria-pressed="false">P3 only</button>
+      <button type="button" data-f="open" aria-pressed="false">Not decided yet</button>
+    </div>
+    {{ISSUES}}
+  </div>
+</section>
+
+<div class="bar" role="region" aria-label="Your decisions">
+  <div class="in band" style="padding-block:10px">
+    <p class="tally" id="tally" aria-live="polite">No decisions yet.</p>
+    <button type="button" class="btn" id="clear">Clear all</button>
+    <button type="button" class="btn gold" id="copy">Copy decisions</button>
+  </div>
+</div>
+
+<section class="band" id="combined">
+  <div class="in">
+    <h2>Everything applied together</h2>
+    <p class="mut" style="max-width:70ch">Every proposal except the "page not found" screen, which only appears on missing pages. Use this to judge the whole header and footer at once; decisions are still made one by one above.</p>
+    {{COMBINED}}
+  </div>
+</section>
+
+<section class="band" id="critique" style="background:var(--card);border-block:1px solid var(--line)">
+  <div class="in">
+    <h2>Well engineered, but it could be any software company</h2>
+    <div class="grid2">
+      <div>{{VERDICT}}
+        <h3 style="margin-top:28px">Automated checks</h3>{{DETECTOR}}
+      </div>
+      <div>
+        <div class="total"><b>20/36</b><span>usability heuristics, acceptable</span></div>
+        {{HEUR}}
+        <div style="margin-top:16px">{{LOAD}}</div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:28px">
+      <div><h3>Strengths to keep</h3>{{STRENGTHS}}</div>
+      <div><h3>Checked and not counted</h3>{{NOTCOUNTED}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gaps">
+  <div class="in">
+    <h2>Content only ECM+ can supply</h2>
+    <p class="mut" style="max-width:70ch">Nothing here was invented in the prototypes. Where a proposal needs real information, it shows a clearly marked placeholder.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>What is needed</th><th>For</th></tr></thead><tbody>{{GAPS}}</tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="later">
+  <div class="in"><h2>Found now, handled in later batches</h2>{{DEFERRED}}</div>
+</section>
+</main>
+
+<footer class="band foot" id="about">
+  <div class="in grid2">
+    <div><h2>How this was made</h2>
+      <p>Screenshots come from a separate headless Chrome (Playwright) driving the site's development build. Each "after" image is the live page with one proposal's small stylesheet or script added in that browser only. No file under <code>app/</code>, <code>components/</code>, <code>lib/</code> or <code>public/</code> was changed.</p>
+      <p>Critique: Impeccable's design review and automated detector. Guidance: UI UX Pro Max on navigation state, touch targets and trust for government buyers.</p></div>
+    <div><h2>Files</h2>
+      <p>Full report: <code>docs/ui-ux-audit/batch-1-global.md</code></p>
+      <p>Prototypes: <code>docs/ui-ux-audit/prototypes/batch-1/</code></p>
+      <p>Original screenshots: <code>docs/ui-ux-audit/screenshots/batch-1/</code></p>
+      <p>Decisions you mark here stay in this browser until you copy them.</p></div>
+  </div>
+</footer>
+
+<dialog id="lb" aria-labelledby="lbt">
+  <div class="lbh"><p id="lbt"></p>
+    <button type="button" class="btn" id="lbBefore">Before</button><button type="button" class="btn" id="lbAfter">After</button><button type="button" class="btn gold" id="lbClose">Close</button></div>
+  <div class="lbb"><img id="lbImg" alt=""></div>
+</dialog>
+
+<dialog id="cp" aria-labelledby="cpt">
+  <div class="lbh"><p id="cpt">Copy your decisions</p><button type="button" class="btn gold" id="cpClose">Close</button></div>
+  <div style="padding:16px"><p class="mut">Copying isn't allowed here, so select the text and copy it yourself.</p><textarea id="cpText" readonly></textarea></div>
+</dialog>
+
+<script type="application/json" id="shots">{{SHOTS}}</script>
+<script>
+{
+  const SHOTS = JSON.parse(document.getElementById("shots").textContent);
+  const KEY = "ecm-b1-decisions";
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const save = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} };
+  let dec = load();
+  const ids = [...document.querySelectorAll(".issue")].map((a) => a.id.toUpperCase());
+
+  // comparison slider
+  const box = document.getElementById("cmpbox"), rng = document.getElementById("cmp");
+  rng.addEventListener("input", () => box.style.setProperty("--x", rng.value + "%"));
+
+  // screen tabs: swap the before/after pair
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const fig = (rel, size, which, label) => rel
+    ? `<figure><figcaption>${which}</figcaption><button class="zoom" type="button" data-src="img/${esc(rel)}" data-which="${which}" aria-label="${which}: open full size"><img src="img/${esc(rel)}" width="${size[0]}" height="${size[1]}" alt="${which}: ${esc(label)}" decoding="async"></button></figure>`
+    : `<figure><figcaption>${which}</figcaption><div class="none">Not on the current site: this is new.</div></figure>`;
+  document.querySelectorAll(".viewer").forEach((v) => {
+    const list = SHOTS[v.dataset.id];
+    v.addEventListener("click", (e) => {
+      const t = e.target.closest(".tab");
+      if (!t) return;
+      v.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-pressed", String(b === t)));
+      const s = list[+t.dataset.i];
+      const shape = s.ws[0] / s.ws[1] > 1.25 ? "wide" : "tall";
+      v.querySelector(".stage").innerHTML = `<div class="pair ${shape}">${fig(s.before, s.bs, "Before", s.label)}${fig(s.after, s.ws, "After", s.label)}</div>`;
+    });
+  });
+
+  // full-size view
+  const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbt = document.getElementById("lbt");
+  const bB = document.getElementById("lbBefore"), bA = document.getElementById("lbAfter");
+  let pairSrc = {};
+  const show = (which) => {
+    lbImg.src = pairSrc[which]; lbImg.alt = which + ": " + pairSrc.label;
+    lbt.textContent = which + ": " + pairSrc.label;
+    bB.setAttribute("aria-pressed", String(which === "Before")); bA.setAttribute("aria-pressed", String(which === "After"));
+    bB.disabled = !pairSrc.Before;
+  };
+  document.addEventListener("click", (e) => {
+    const z = e.target.closest(".zoom");
+    if (!z) return;
+    const p = z.closest(".pair");
+    const get = (w) => p.querySelector(`.zoom[data-which="${w}"]`)?.dataset.src || null;
+    pairSrc = { Before: get("Before"), After: get("After"), label: z.querySelector("img").alt.replace(/^(Before|After): /, "") };
+    show(z.dataset.which);
+    lb.showModal();
+  });
+  bB.addEventListener("click", () => show("Before"));
+  bA.addEventListener("click", () => show("After"));
+  document.getElementById("lbClose").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+  lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft" && pairSrc.Before) show("Before"); if (e.key === "ArrowRight") show("After"); });
+
+  // decisions
+  const tally = document.getElementById("tally");
+  const word = { approve: "Approve", hold: "Hold", reject: "Reject" };
+  const render = () => {
+    for (const id of ids) for (const v of ["approve", "hold", "reject"]) { const r = document.getElementById(`d-${id}-${v}`); if (r) r.checked = dec[id] === v; }
+    const n = (v) => ids.filter((id) => dec[id] === v).length;
+    const done = n("approve") + n("hold") + n("reject");
+    tally.innerHTML = done ? `<b>${n("approve")}</b> approved, <b>${n("hold")}</b> on hold, <b>${n("reject")}</b> rejected, ${ids.length - done} not decided` : `No decisions yet: ${ids.length} proposals to review.`;
+    filter(current);
+  };
+  document.addEventListener("change", (e) => {
+    const r = e.target;
+    if (!r.name?.startsWith("d-")) return;
+    dec[r.name.slice(2)] = r.value; save(dec); render();
+  });
+  document.getElementById("clear").addEventListener("click", () => { dec = {}; save(dec); render(); });
+  const text = () => {
+    const pick = (v) => ids.filter((id) => dec[id] === v).join(", ") || "none";
+    return `ECM+ Batch 1 decisions\nApprove: ${pick("approve")}\nHold: ${pick("hold")}\nReject: ${pick("reject")}\nNot decided: ${ids.filter((id) => !dec[id]).join(", ") || "none"}`;
+  };
+  const cp = document.getElementById("cp");
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(text()); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy decisions"), 1800); }
+    catch { const t = document.getElementById("cpText"); t.value = text(); cp.showModal(); t.select(); }
+  });
+  document.getElementById("cpClose").addEventListener("click", () => cp.close());
+
+  // filters
+  let current = "all";
+  const filter = (f) => {
+    current = f;
+    document.querySelectorAll(".filters button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+    document.querySelectorAll(".issue").forEach((a) => { a.hidden = f === "all" ? false : f === "open" ? !!dec[a.id.toUpperCase()] : a.dataset.p !== f; });
+  };
+  document.querySelector(".filters").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) filter(b.dataset.f); });
+  render();
+}
+</script>
+</body>
+</html>

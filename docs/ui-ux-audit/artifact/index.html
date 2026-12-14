@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECM+ Batch 1 review</title>
+<meta name="claude:search" content="A review page for proposed changes to a bilingual English and Arabic product website's header, navigation, menus and footer. Each proposal shows before and after screenshots, with the problem, the recommended fix, its priority and effort, and a control to approve, hold or reject it, then copy the decisions. It works like a design review board or a visual diff gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Readex+Pro:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F2EE,#0F131A);--card:light-dark(#FFFFFF,#171C25);--ink:light-dark(#151A22,#ECE9E3);--mut:light-dark(#545C69,#A9B0BC);--line:light-dark(#DCD7CE,#2C333F);--soft:light-dark(#ECE8E1,#1E242E);--gold:#D9A21B;--gt:light-dark(#894B00,#F0B100);--red:light-dark(#B42318,#FF8F80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"Readex Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 18px}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.01em;font-weight:800;margin:0 0 14px}
+h3{font-size:clamp(20px,2.2vw,25px);line-height:1.25;font-weight:700;margin:0}
+h4{font-size:15px;font-weight:700;margin:18px 0 6px}
+p{margin:0 0 10px}ul{margin:0 0 10px;padding-inline-start:20px}li{margin-block:3px}
+a{color:var(--gt);text-underline-offset:3px}
+code{font:13.5px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gt);outline-offset:2px}
+img{max-width:100%;height:auto;display:block}
+.lead{font-size:clamp(17px,1.6vw,19px);max-width:60ch}
+.mut{color:var(--mut)}
+
+/* first screen */
+.hero{display:grid;gap:clamp(24px,4vw,48px);align-items:center}
+@media(min-width:1000px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.todo{border-inline-start:3px solid var(--gold);padding:4px 0 4px 16px;margin:20px 0}
+.todo p{margin:0}
+.mix{margin-top:22px}
+.mixbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.mixbar span{display:block}.mixbar .p1{background:var(--red)}.mixbar .p2{background:var(--gold)}.mixbar .p3{background:var(--mut)}
+.mixkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:14px;color:var(--mut)}
+.mixkey b{color:var(--ink);font-size:18px;margin-inline-end:4px}
+.cmp{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -20px rgba(21,26,34,.55);--x:50%;background:#151A22}
+.cmp .aft{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--x))}
+.cmp .rule{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--gold);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--gold);color:#151A22;display:grid;place-items:center;font-weight:800;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp:focus-within{outline:2px solid var(--gt);outline-offset:3px}
+.cmp .tag{position:absolute;bottom:12px;padding:4px 10px;border-radius:6px;background:rgba(21,26,34,.82);color:#fff;font-size:13px;font-weight:600;pointer-events:none}
+.cmp .tag.l{left:12px}.cmp .tag.r{right:12px;background:var(--gold);color:#151A22}
+.cap{font-size:14px;color:var(--mut);margin-top:10px}
+
+/* section links */
+.links{display:flex;gap:6px 22px;overflow-x:auto;padding-block:14px;border-block:1px solid var(--line);font-weight:600;font-size:15px}
+.links a{flex:none;color:var(--ink);text-decoration:none;padding-block:6px}
+.links a:hover{color:var(--gt)}
+
+/* filter and tally */
+.bar{position:sticky;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 24px -16px rgba(21,26,34,.5)}
+.bar .in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-block:10px}
+.tally{font-size:15px;flex:1 1 260px}.tally b{font-size:17px}
+.btn{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#151A22}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.filters button{min-height:44px;padding:6px 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* proposal cards */
+.issue{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px);margin-bottom:22px}
+.issue[hidden]{display:none}
+.issue .id{color:var(--gt);margin-inline-end:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:12px 0 0}
+.tags li{margin:0;padding:3px 10px;border-radius:6px;background:var(--soft);font-size:13.5px;font-weight:600}
+.tags .pri{color:#fff}.tags .p1{background:var(--red);color:light-dark(#fff,#2a0b07)}.tags .p2{background:var(--gold);color:#151A22}.tags .p3{background:var(--mut);color:var(--bg)}
+.where{font-size:14.5px;color:var(--mut);margin-top:10px}.where p{margin:0}
+.viewer{margin-top:18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.tab{flex:none;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px;font-weight:600}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.one{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:10px}
+.pair{display:grid;gap:14px}
+.pair.tall{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}
+figure{margin:0}
+figcaption{font-size:13.5px;font-weight:700;margin-bottom:6px;color:var(--mut)}
+figure:last-child figcaption{color:var(--gt)}
+.zoom{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--soft);cursor:zoom-in}
+.pair.wide .zoom{max-height:560px;overflow:auto}
+.none{display:grid;place-items:center;min-height:120px;padding:16px;border:1px dashed var(--line);border-radius:8px;color:var(--mut);font-size:14px;text-align:center}
+.cols{display:grid;gap:4px 36px;margin-top:8px}
+@media(min-width:820px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cols p,.cols li{max-width:68ch}
+.proto{font-size:14px;color:var(--mut);margin-top:14px}
+.decide{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:0;border-top:1px solid var(--line);margin:20px 0 0;padding:16px 0 0}
+.decide legend{float:left;width:100%;font-weight:700;font-size:15px;margin-bottom:10px;padding:0}
+.decide input{position:absolute;opacity:0;width:1px;height:1px}
+.decide label{min-height:44px;min-width:96px;display:inline-grid;place-items:center;padding:6px 18px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:600}
+.decide input:focus-visible+label{outline:2px solid var(--gt);outline-offset:2px}
+.decide input[value=approve]:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.decide input[value=hold]:checked+label{background:var(--gold);color:#151A22;border-color:var(--gold)}
+.decide input[value=reject]:checked+label{background:var(--red);color:light-dark(#fff,#2a0b07);border-color:var(--red)}
+.decide .note{flex:1 1 100%;font-size:14.5px;margin-top:6px;color:var(--mut)}.decide .note p{margin:0}
+
+/* critique */
+.grid2{display:grid;gap:12px 48px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hrow{display:grid;grid-template-columns:minmax(0,13em) minmax(60px,1fr) 3em;gap:4px 12px;align-items:center;padding-block:8px;border-bottom:1px solid var(--line);font-size:15px}
+.hrow .hby{grid-column:1/-1;font-size:13.5px;color:var(--mut)}
+.hbar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
+.hbar span{display:block;height:100%;background:var(--gold)}
+.hbar .na{background:none;font-size:12px;color:var(--mut);line-height:12px}
+.hs{font-weight:700;text-align:end}
+.total{display:flex;align-items:baseline;gap:12px;margin:18px 0 8px}.total b{font-size:44px;line-height:1;font-weight:800}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:start;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);background:var(--soft)}
+td:first-child{font-weight:700;white-space:nowrap}
+
+/* closing band */
+.foot{background:#151A22;color:#E9E6E0}
+.foot a{color:#F0B100}.foot code{background:#232A35}
+.foot h2{color:#fff}
+
+dialog{border:0;border-radius:12px;padding:0;max-width:min(96vw,1500px);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(15,19,26,.75)}
+.lbh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.lbh p{margin:0;flex:1 1 200px;font-weight:700}
+.lbb{max-height:80vh;overflow:auto;background:var(--soft)}
+.lbb img{max-width:none;margin-inline:auto}
+textarea{width:100%;min-height:220px;font:15px/1.5 ui-monospace,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-6.5em;font-weight:600;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band">
+  <div class="in hero">
+    <div>
+      <h1>18 changes for the ECM+ header, menus and footer</h1>
+      <p class="lead">Batch 1 of the website audit covers the parts every page shares, in English and Arabic, on desktop, tablet and phone. Nothing on the live site has changed: every "after" image is a prototype layered onto the running site.</p>
+      <div class="todo"><p><strong>What to do:</strong> mark each proposal Approve, Hold or Reject below, then press Copy decisions and paste the result into the chat. Only approved items will be built.</p></div>
+      <div class="mix" aria-label="Proposals by priority">
+        <div class="mixbar"><span class="p1" style="width:27.77777777777778%"></span><span class="p2" style="width:55.55555555555556%"></span><span class="p3" style="width:16.666666666666664%"></span></div>
+        <div class="mixkey"><span><b>5</b>P1, blocks a visitor or loses a lead</span><span><b>10</b>P2, weakens trust or wayfinding</span><span><b>3</b>P3, polish and accessibility</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="cmp" id="cmpbox">
+        <img src="img/b/en-desktop-top.webp" width="1440" height="900" alt="Current site: top of the English home page at 1440 px" loading="lazy" decoding="async"><img class="aft" src="img/a/B1-ALL/en-desktop-top.webp" width="1440" height="900" alt="The same page with all proposals applied" loading="lazy" decoding="async">
+        <span class="rule"></span><span class="knob" aria-hidden="true">⇆</span>
+        <span class="tag l">Now</span><span class="tag r">All proposals</span>
+        <input type="range" id="cmp" min="0" max="100" value="50" aria-label="Compare the current home page with all proposals applied">
+      </div>
+      <p class="cap">Drag across the picture, or use the arrow keys, to compare the current home page with every proposal applied together.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="band" style="padding-block:0" aria-label="Sections">
+  <div class="in links scroll">
+    <a href="#proposals">Proposals</a><a href="#combined">All together</a><a href="#critique">Critique</a><a href="#gaps">Content needed</a><a href="#later">Later batches</a><a href="#about">How this was made</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="proposals">
+  <div class="in">
+    <h2>The proposals, most urgent first</h2>
+    <p class="mut" style="max-width:70ch">Each one says where the problem is, what it costs a visitor, and what would change. Click any screenshot to see it full size.</p>
+    <div class="filters" role="group" aria-label="Filter proposals">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="P1" aria-pressed="false">P1 only</button>
+      <button type="button" data-f="P2" aria-pressed="false">P2 only</button>
+      <button type="button" data-f="P3" aria-pressed="false">P3 only</button>
+      <button type="button" data-f="open" aria-pressed="false">Not decided yet</button>
+    </div>
+    <article class="issue" id="b1-14" data-p="P1">
+<header><h3><span class="id">B1-14</span> "Request a demo" disappears below 1100 px</h3>
+<ul class="tags"><li class="pri p1" title="Blocks a visitor or loses a lead">P1</li><li>Header</li><li>Impact: high</li><li>Complexity: medium</li></ul>
+<div class="where"><p>All pages: header, at tablet and phone widths (1024 px and below).</p></div></header>
+<div class="viewer" data-id="B1-14"><div class="tabs" role="group" aria-label="Screens for B1-14"><button type="button" class="tab" aria-pressed="true" data-i="0">English, phone 390, top of page</button><button type="button" class="tab" aria-pressed="false" data-i="1">English, phone 390, after scrolling</button><button type="button" class="tab" aria-pressed="false" data-i="2">Arabic, phone 390, top of page</button><button type="button" class="tab" aria-pressed="false" data-i="3">English, tablet 768, top of page</button><button type="button" class="tab" aria-pressed="false" data-i="4">English, tablet landscape 1024, top of page</button></div><div class="stage"><div class="pair tall"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-mobile-top.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-mobile-top.webp" width="390" height="844" alt="Before: English, phone 390, top of page" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-14/en-mobile-top.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-14/en-mobile-top.webp" width="390" height="844" alt="After: English, phone 390, top of page" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><p>below 1100 px the header's utility area is hidden (<code>app/styles.css:936</code>), and the demo button exists only inside the closed menu. So on every tablet, including 1024 px landscape, and every phone:</p><ul><li>there is no visible way to ask for a demo once the hero has scrolled away;</li><li>inner pages never show one.</li></ul><h4>Why it matters</h4><ul><li>The demo request is the site's only conversion.</li><li>Phones and tablets are where government buyers first open a link that was forwarded to them.</li><li>A primary action hidden behind a menu is found far less often.</li></ul></div><div><h4>Recommended improvement</h4><ul><li>Keep a compact gold "Request a demo" in the bar at every width.</li><li>Make room on phones:<ul><li>the theme toggle moves into the menu;</li><li>the language trigger shows "EN" or "ع".</li></ul></li><li>The label and target are the same as the menu's button.</li></ul><h4>Expected impact</h4><p>high. The main conversion becomes visible on every page at every width.</p><h4>Implementation complexity</h4><p>medium. Files: <code>Header.tsx</code> (render the button in <code>.header__quick</code>), <code>LangSwitch.tsx</code> (short code under 480 px), and <code>styles.css</code> (bar layout under 1100 px and under 480 px). Test at 360 px in all four languages, because German labels are longest.</p><p class="proto">Prototype files: <code>prototypes/batch-1/B1-14.css</code>, <code>B1-14.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-14</legend>
+<input type="radio" name="d-B1-14" id="d-B1-14-approve" value="approve"><label for="d-B1-14-approve">Approve</label><input type="radio" name="d-B1-14" id="d-B1-14-hold" value="hold"><label for="d-B1-14-hold">Hold</label><input type="radio" name="d-B1-14" id="d-B1-14-reject" value="reject"><label for="d-B1-14-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-15" data-p="P1">
+<header><h3><span class="id">B1-15</span> Phone menu: the demo button can't be reached when a menu is expanded</h3>
+<ul class="tags"><li class="pri p1" title="Blocks a visitor or loses a lead">P1</li><li>Phone menu</li><li>Impact: high</li><li>Complexity: low</li></ul>
+<div class="where"><p>All pages: phone menu (390 × 844).</p></div></header>
+<div class="viewer" data-id="B1-15"><p class="one">English, phone 390, menu, Products expanded</p><div class="stage"><div class="pair tall"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-mobile-menu-products.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-mobile-menu-products.webp" width="390" height="844" alt="Before: English, phone 390, menu, Products expanded" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-15/en-mobile-menu-products.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-15/en-mobile-menu-products.webp" width="390" height="844" alt="After: English, phone 390, menu, Products expanded" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><ul><li>The menu's maximum height is <code>100dvh - header height</code> (<code>app/styles.css:853</code>). It ignores the announcement bar above the header, which is 75 px on phones.</li><li>With Products expanded, the panel runs from 131 px to 919 px in an 844 px screen. The last ~75 px can never scroll into view, and that is exactly where "Request a demo" sits (measured at y = 846–894).</li><li><code>overscroll-behavior: contain</code> also stops the page itself from scrolling.</li></ul><h4>Why it matters</h4><p>a visitor who explores Products on a phone, which is the most interested visitor, loses the button that converts them.</p></div><div><h4>Recommended improvement</h4><ul><li>Size the panel from where it really starts on screen.</li><li>Pin the demo button to the panel's bottom edge, so it is visible at any scroll position.</li></ul><h4>Expected impact</h4><p>high on phones.</p><h4>Implementation complexity</h4><p>low. Files: <code>styles.css</code> (panel height from a <code>--panel-top</code> value, sticky button) and <code>NavMenus.tsx</code> (set <code>--panel-top</code> when the menu opens and on scroll).</p><p class="proto">Prototype files: <code>B1-15.css</code>, <code>B1-15.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-15</legend>
+<input type="radio" name="d-B1-15" id="d-B1-15-approve" value="approve"><label for="d-B1-15-approve">Approve</label><input type="radio" name="d-B1-15" id="d-B1-15-hold" value="hold"><label for="d-B1-15-hold">Hold</label><input type="radio" name="d-B1-15" id="d-B1-15-reject" value="reject"><label for="d-B1-15-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-10" data-p="P1">
+<header><h3><span class="id">B1-10</span> Five footer links lead to "404"</h3>
+<ul class="tags"><li class="pri p1" title="Blocks a visitor or loses a lead">P1</li><li>Footer</li><li>Impact: high</li><li>Complexity: low</li></ul>
+<div class="where"><p>All pages: footer (Resources, Client portal and Company columns, and the bottom bar).</p></div></header>
+<div class="viewer" data-id="B1-10"><div class="tabs" role="group" aria-label="Screens for B1-10"><button type="button" class="tab" aria-pressed="true" data-i="0">English, desktop 1440, footer</button><button type="button" class="tab" aria-pressed="false" data-i="1">English, phone 390, footer</button></div><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-desktop-footer.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-desktop-footer.webp" width="1440" height="525" alt="Before: English, desktop 1440, footer" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-10/en-desktop-footer.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-10/en-desktop-footer.webp" width="1440" height="516" alt="After: English, desktop 1440, footer" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><p>these targets return 404 on this site:</p><ul><li><code>/privacy/</code> and <code>/terms/</code>, each linked twice;</li><li><code>/support/tickets/new/</code>, <code>/support/tickets/</code> and <code>/support/suggestions/</code>.</li></ul><p>Sources: <code>components/shell/dict.ts:140-142, 152-153, 159-160</code>, and the Arabic copies at <code>:245-247, 257-258, 264-265</code>. The dictionary notes that the support links belong to a separate support application, which this standalone site does not include.</p><h4>Why it matters</h4><ul><li>A government buyer who checks the privacy policy before filling in the demo form, which asks for name, organisation and work email, reaches a bare error page. That is a trust failure at the moment of conversion.</li><li>It may also be a compliance gap.</li></ul></div><div><h4>Recommended improvement</h4><ul><li><strong>Now:</strong> remove links to pages that don't exist on this site.</li><li><strong>When the content exists:</strong> add <code>/privacy/</code> and <code>/terms/</code> in all four languages, under language prefixes (<code>/ar/privacy/</code>). Keep them in the bottom bar only.</li><li><strong>If the support application is served on the same domain in production:</strong> point those links at it, the way the header already does with <code>NEXT_PUBLIC_CUSTOMER_PORTAL_URL</code>, instead of removing them.</li></ul><h4>Expected impact</h4><p>high. It removes five dead ends from every page.</p><h4>Implementation complexity</h4><p>low (edit <code>dict.ts</code>). Adding legal pages is medium and depends on content gap CG-1.</p><p class="proto">Prototype files: <code>B1-10.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-10</legend>
+<input type="radio" name="d-B1-10" id="d-B1-10-approve" value="approve"><label for="d-B1-10-approve">Approve</label><input type="radio" name="d-B1-10" id="d-B1-10-hold" value="hold"><label for="d-B1-10-hold">Hold</label><input type="radio" name="d-B1-10" id="d-B1-10-reject" value="reject"><label for="d-B1-10-reject">Reject</label>
+<div class="note"><p><strong>Decision needed:</strong> remove the links now, or keep them until legal pages and the support application are confirmed.</p></div></fieldset>
+</article>
+<article class="issue" id="b1-11" data-p="P1">
+<header><h3><span class="id">B1-11</span> Arabic footer support links open English pages</h3>
+<ul class="tags"><li class="pri p1" title="Blocks a visitor or loses a lead">P1</li><li>Footer (Arabic)</li><li>Impact: high</li><li>Complexity: low</li></ul>
+<div class="where"><p>Arabic pages: footer, "Client portal" column.</p></div></header>
+<div class="viewer" data-id="B1-11"><p class="one">Arabic, footer link clicked</p><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/ar-footer-support-click.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/ar-footer-support-click.webp" width="1440" height="900" alt="Before: Arabic, footer link clicked" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-11/ar-footer-support-click.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-11/ar-footer-support-click.webp" width="1440" height="900" alt="After: Arabic, footer link clicked" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><ul><li>The Arabic footer links to <code>/support?lang=ar</code> and <code>/support/login?lang=ar</code> (<code>dict.ts:243-244</code>). This static site ignores <code>?lang=</code>, so both render in English, left to right (<code>&lt;html lang="en" dir="ltr"&gt;</code>).</li><li>The Arabic header links to the same pages at <code>/ar/support/</code> and <code>/ar/support/login/</code>, which render in Arabic.</li></ul><h4>Why it matters</h4><ul><li>An Arabic-speaking customer is switched to English with no warning.</li><li>The same destination has two addresses, and one of them is wrong.</li></ul></div><div><h4>Recommended improvement</h4><p>build the footer's portal links from the same values the header uses, so they always match. Never use <code>?lang=</code>.</p><h4>Expected impact</h4><p>high for Arabic customers.</p><h4>Implementation complexity</h4><p>low. Edit <code>dict.ts</code>; ideally the footer reads <code>header.support.href</code> and <code>header.customerPortal.href</code>.</p><p class="proto">Prototype files: <code>B1-11.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-11</legend>
+<input type="radio" name="d-B1-11" id="d-B1-11-approve" value="approve"><label for="d-B1-11-approve">Approve</label><input type="radio" name="d-B1-11" id="d-B1-11-hold" value="hold"><label for="d-B1-11-hold">Hold</label><input type="radio" name="d-B1-11" id="d-B1-11-reject" value="reject"><label for="d-B1-11-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-12" data-p="P1">
+<header><h3><span class="id">B1-12</span> No company address, phone or email anywhere</h3>
+<ul class="tags"><li class="pri p1" title="Blocks a visitor or loses a lead">P1</li><li>Footer</li><li>Impact: high</li><li>Complexity: low (content needed)</li></ul>
+<div class="where"><p>All pages: footer, brand column.</p></div></header>
+<div class="viewer" data-id="B1-12"><div class="tabs" role="group" aria-label="Screens for B1-12"><button type="button" class="tab" aria-pressed="true" data-i="0">English, desktop 1440, footer</button><button type="button" class="tab" aria-pressed="false" data-i="1">Arabic, desktop 1440, footer</button></div><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-desktop-footer.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-desktop-footer.webp" width="1440" height="525" alt="Before: English, desktop 1440, footer" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-12/en-desktop-footer.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-12/en-desktop-footer.webp" width="1440" height="613" alt="After: English, desktop 1440, footer" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><p>the footer, and the whole shell, has none of:</p><ul><li>an address or office location;</li><li>a phone number or sales email;</li><li>social profiles.</li></ul><p>The only contact path is the demo form.</p><h4>Why it matters</h4><p>in MENA government procurement, a vendor that can't be located or called reads as unverifiable. UI UX Pro Max's guidance for government and B2B buyers marks credibility as essential.</p></div><div><h4>Recommended improvement</h4><p>add an <code>&lt;address&gt;</code> block under the company statement, with real details for ECM Plus and CTC MENA.</p><ul><li>The prototype shows <strong>placeholders, clearly marked</strong>, for example "[Phone: content needed]". No details were invented.</li><li>Add certifications or compliance marks only if they exist (CG-3).</li></ul><h4>Expected impact</h4><p>high for trust, once real details are supplied.</p><h4>Implementation complexity</h4><p>low (<code>Footer.tsx</code>, <code>dict.ts</code>, a few lines of CSS). Blocked on content gap CG-2.</p><p class="proto">Prototype files: <code>B1-12.css</code>, <code>B1-12.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-12</legend>
+<input type="radio" name="d-B1-12" id="d-B1-12-approve" value="approve"><label for="d-B1-12-approve">Approve</label><input type="radio" name="d-B1-12" id="d-B1-12-hold" value="hold"><label for="d-B1-12-hold">Hold</label><input type="radio" name="d-B1-12" id="d-B1-12-reject" value="reject"><label for="d-B1-12-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-06" data-p="P2">
+<header><h3><span class="id">B1-06</span> Phone and tablet menu is see-through</h3>
+<ul class="tags"><li class="pri p2" title="Weakens trust or wayfinding">P2</li><li>Phone/tablet menu</li><li>Impact: medium</li><li>Complexity: low</li></ul>
+<div class="where"><p>All pages: menu panel below 1100 px.</p></div></header>
+<div class="viewer" data-id="B1-06"><div class="tabs" role="group" aria-label="Screens for B1-06"><button type="button" class="tab" aria-pressed="true" data-i="0">English, phone 390, menu open</button><button type="button" class="tab" aria-pressed="false" data-i="1">Arabic, phone 390, menu open</button><button type="button" class="tab" aria-pressed="false" data-i="2">English, tablet 768, menu open</button><button type="button" class="tab" aria-pressed="false" data-i="3">English, tablet landscape 1024, menu open</button></div><div class="stage"><div class="pair tall"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-mobile-menu-open.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-mobile-menu-open.webp" width="390" height="844" alt="Before: English, phone 390, menu open" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-06/en-mobile-menu-open.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-06/en-mobile-menu-open.webp" width="390" height="844" alt="After: English, phone 390, menu open" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><ul><li>The open panel uses the frosted "glass" background (<code>app/styles.css:863-871</code>).</li><li>The hero headline reads straight through the menu items.</li><li>The hero's own gold "Request a demo" sits right under the panel's, so two demo buttons appear stacked.</li><li>Nothing dims the page below, so the menu doesn't read as a separate layer.</li><li>Confirmed in a real browser, not only in test screenshots.</li></ul><h4>Why it matters</h4><ul><li>Menu labels compete with body copy.</li><li>The doubled button looks like a rendering fault, on the screen where the visitor is deciding where to go.</li></ul></div><div><h4>Recommended improvement</h4><p>an opaque panel in the header colour, with a dark scrim over the page below it.</p><h4>Expected impact</h4><p>medium. Clearer navigation on every phone visit.</p><h4>Implementation complexity</h4><p>low (<code>styles.css</code> only). A real build could add a click-to-close scrim element. The prototype's scrim is visual only.</p><p class="proto">Prototype files: <code>B1-06.css</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-06</legend>
+<input type="radio" name="d-B1-06" id="d-B1-06-approve" value="approve"><label for="d-B1-06-approve">Approve</label><input type="radio" name="d-B1-06" id="d-B1-06-hold" value="hold"><label for="d-B1-06-hold">Hold</label><input type="radio" name="d-B1-06" id="d-B1-06-reject" value="reject"><label for="d-B1-06-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-02" data-p="P2">
+<header><h3><span class="id">B1-02</span> Customer and partner sign-in takes a primary nav slot, under the name "Support Portal"</h3>
+<ul class="tags"><li class="pri p2" title="Weakens trust or wayfinding">P2</li><li>Header</li><li>Impact: medium</li><li>Complexity: medium</li></ul>
+<div class="where"><p>All pages: header, fourth nav item and its menu.</p></div></header>
+<div class="viewer" data-id="B1-02"><div class="tabs" role="group" aria-label="Screens for B1-02"><button type="button" class="tab" aria-pressed="true" data-i="0">English, desktop 1440, header close-up</button><button type="button" class="tab" aria-pressed="false" data-i="1">English, desktop 1440, Support menu</button><button type="button" class="tab" aria-pressed="false" data-i="2">Arabic, desktop 1440, Support menu</button><button type="button" class="tab" aria-pressed="false" data-i="3">English, phone 390, menu open</button></div><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-desktop-header-detail.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-desktop-header-detail.webp" width="1440" height="110" alt="Before: English, desktop 1440, header close-up" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-02/en-desktop-header-detail.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-02/en-desktop-header-detail.webp" width="1440" height="110" alt="After: English, desktop 1440, header close-up" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><ul><li>"Support Portal" opens two sign-ins: "Partner Portal" and "Customer Portal". A partner signing in isn't looking for support.</li><li>Customers meet four names for one place:<ul><li>"Support Portal" and "Customer Portal" in the header;</li><li>"Client portal" and "Sign in to the client portal" in the footer.</li></ul></li><li>On a sales site, a quarter of the primary nav serves people who have already bought.</li><li>The menu items have no descriptions, while the other menus do.</li></ul><h4>Why it matters</h4><p>it splits attention away from the buying path, and it leaves returning customers guessing which link is theirs.</p></div><div><h4>Recommended improvement</h4><ul><li>Move sign-in to the utility area as a quiet "Sign in" (Arabic "تسجيل الدخول"). It opens Customer Portal, Partner Portal and Support centre.</li><li>On phones, the same three links appear as a "Customers and partners" group below the demo button.</li><li>Use "Customer portal" as the one name everywhere.</li></ul><h4>Expected impact</h4><p>medium. A cleaner buying path, and a predictable sign-in for customers.</p><h4>Implementation complexity</h4><p>medium (<code>Header.tsx</code>, <code>dict.ts</code> labels in four languages, <code>styles.css</code>, plus a check of <code>NavMenus.tsx</code> for the moved menu).</p><h4>Open content question</h4><p>a one-line description per portal (who it is for). This needs ECM+ wording (CG-9).</p><p class="proto">Prototype files: <code>B1-02.css</code>, <code>B1-02.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-02</legend>
+<input type="radio" name="d-B1-02" id="d-B1-02-approve" value="approve"><label for="d-B1-02-approve">Approve</label><input type="radio" name="d-B1-02" id="d-B1-02-hold" value="hold"><label for="d-B1-02-hold">Hold</label><input type="radio" name="d-B1-02" id="d-B1-02-reject" value="reject"><label for="d-B1-02-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-03" data-p="P2">
+<header><h3><span class="id">B1-03</span> Nav starts with "About us" and has no way in by sector</h3>
+<ul class="tags"><li class="pri p2" title="Weakens trust or wayfinding">P2</li><li>Header</li><li>Impact: medium</li><li>Complexity: medium</li></ul>
+<div class="where"><p>All pages: header, primary navigation.</p></div></header>
+<div class="viewer" data-id="B1-03"><div class="tabs" role="group" aria-label="Screens for B1-03"><button type="button" class="tab" aria-pressed="true" data-i="0">English, desktop 1440, header close-up</button><button type="button" class="tab" aria-pressed="false" data-i="1">English, desktop 1440, Sectors menu</button><button type="button" class="tab" aria-pressed="false" data-i="2">Arabic, desktop 1440, Sectors menu</button></div><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-desktop-header-detail.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-desktop-header-detail.webp" width="1440" height="110" alt="Before: English, desktop 1440, header close-up" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-03/en-desktop-header-detail.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-03/en-desktop-header-detail.webp" width="1440" height="110" alt="After: English, desktop 1440, header close-up" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><ul><li>The order is About us, Products, Partners, Support Portal.</li><li>The site has sector content (government, finance and three more, at <code>#sector-…</code>), but only the footer links to it.</li></ul><h4>Why it matters</h4><p>government and finance buyers identify themselves by sector first, and the first nav item is the one most often read.</p></div><div><h4>Recommended improvement</h4><ul><li>Reorder to Products, Sectors, Partners, About us.</li><li>Add a "Sectors" (Arabic "القطاعات") menu, built from the five sector links that already exist.</li><li>No new sector claims are made.</li></ul><h4>Expected impact</h4><p>medium. A direct route to the buyer's own context.</p><h4>Implementation complexity</h4><p>medium (<code>Header.tsx</code> new menu, <code>dict.ts</code> four languages, <code>NavMenus.tsx</code> already handles any <code>.nav__trigger</code>). Sector descriptions can come later.</p><h4>Note</h4><p>sector pages are covered in Batch 4. For now the menu links to the home-page sector anchors.</p><p class="proto">Prototype files: <code>B1-03.css</code>, <code>B1-03.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-03</legend>
+<input type="radio" name="d-B1-03" id="d-B1-03-approve" value="approve"><label for="d-B1-03-approve">Approve</label><input type="radio" name="d-B1-03" id="d-B1-03-hold" value="hold"><label for="d-B1-03-hold">Hold</label><input type="radio" name="d-B1-03" id="d-B1-03-reject" value="reject"><label for="d-B1-03-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-04" data-p="P2">
+<header><h3><span class="id">B1-04</span> Nav never shows which section you're in (except About)</h3>
+<ul class="tags"><li class="pri p2" title="Weakens trust or wayfinding">P2</li><li>Header</li><li>Impact: medium</li><li>Complexity: low</li></ul>
+<div class="where"><p>All inner pages: header.</p></div></header>
+<div class="viewer" data-id="B1-04"><p class="one">English, desktop 1440, Documents page</p><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-desktop-inner-documents.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-desktop-inner-documents.webp" width="1440" height="900" alt="Before: English, desktop 1440, Documents page" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-04/en-desktop-inner-documents.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-04/en-desktop-inner-documents.webp" width="1440" height="900" alt="After: English, desktop 1440, Documents page" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><p>Products and Partners are buttons that open menus. They never get a "current" state, so on <code>/documents/</code>, <code>/capture/</code> or <code>/partners/</code> nothing in the nav is marked. Only a plain link like About us gets the gold underline (<code>aria-current</code>).</p><h4>Why it matters</h4><p>visitors lose their place, especially after following a link from search.</p></div><div><h4>Recommended improvement</h4><p>mark the menu button whose menu contains the current page, with the same gold underline and darker text.</p><h4>Expected impact</h4><p>medium.</p><h4>Implementation complexity</h4><p>low (<code>Header.tsx</code>: a <code>data-current</code> attribute on the trigger, and 2 CSS rules).</p><p class="proto">Prototype files: <code>B1-04.css</code>, <code>B1-04.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-04</legend>
+<input type="radio" name="d-B1-04" id="d-B1-04-approve" value="approve"><label for="d-B1-04-approve">Approve</label><input type="radio" name="d-B1-04" id="d-B1-04-hold" value="hold"><label for="d-B1-04-hold">Hold</label><input type="radio" name="d-B1-04" id="d-B1-04-reject" value="reject"><label for="d-B1-04-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-16" data-p="P2">
+<header><h3><span class="id">B1-16</span> Arabic hidden behind a menu labelled "English"; theme toggle looks like a button</h3>
+<ul class="tags"><li class="pri p2" title="Weakens trust or wayfinding">P2</li><li>Header</li><li>Impact: medium</li><li>Complexity: low</li></ul>
+<div class="where"><p>All pages: header utility area and phone menu.</p></div></header>
+<div class="viewer" data-id="B1-16"><div class="tabs" role="group" aria-label="Screens for B1-16"><button type="button" class="tab" aria-pressed="true" data-i="0">English, desktop 1440, header close-up</button><button type="button" class="tab" aria-pressed="false" data-i="1">Arabic, desktop 1440, top of page</button><button type="button" class="tab" aria-pressed="false" data-i="2">English, phone 390, menu open</button></div><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-desktop-header-detail.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-desktop-header-detail.webp" width="1440" height="110" alt="Before: English, desktop 1440, header close-up" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-16/en-desktop-header-detail.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-16/en-desktop-header-detail.webp" width="1440" height="110" alt="After: English, desktop 1440, header close-up" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><ul><li>An Arabic-speaking visitor who lands on an English page sees "English ⌄". There is no globe, and no Arabic script until they open the menu.</li><li>The theme toggle is a bordered 40 px box between the language menu and the demo button, so it reads as a second button. It isn't a buyer action.</li></ul><h4>Why it matters</h4><p>bilingual Arabic/English support is the product's core promise, yet the site makes Arabic speakers hunt for it.</p></div><div><h4>Recommended improvement</h4><ul><li>Add a direct "العربية" link next to the language menu on English, French and German pages, and "English" on Arabic pages. Each keeps you on the same page.</li><li>Add a globe to the menu trigger.</li><li>Make the theme toggle borderless.</li><li>On phones and tablets the direct link is the first row of the menu.</li></ul><h4>Expected impact</h4><p>medium for Arabic-first visitors.</p><h4>Implementation complexity</h4><p>low (<code>LangSwitch.tsx</code>, <code>styles.css</code>; the globe icon <code>#i-globe</code> already exists in the sprite).</p><p class="proto">Prototype files: <code>B1-16.css</code>, <code>B1-16.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-16</legend>
+<input type="radio" name="d-B1-16" id="d-B1-16-approve" value="approve"><label for="d-B1-16-approve">Approve</label><input type="radio" name="d-B1-16" id="d-B1-16-hold" value="hold"><label for="d-B1-16-hold">Hold</label><input type="radio" name="d-B1-16" id="d-B1-16-reject" value="reject"><label for="d-B1-16-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-01" data-p="P2">
+<header><h3><span class="id">B1-01</span> Header logo too small to read</h3>
+<ul class="tags"><li class="pri p2" title="Weakens trust or wayfinding">P2</li><li>Header (brand)</li><li>Impact: medium</li><li>Complexity: low</li></ul>
+<div class="where"><p>All pages: header, brand.</p></div></header>
+<div class="viewer" data-id="B1-01"><div class="tabs" role="group" aria-label="Screens for B1-01"><button type="button" class="tab" aria-pressed="true" data-i="0">English, desktop 1440, header close-up</button><button type="button" class="tab" aria-pressed="false" data-i="1">English, phone 390, header close-up</button><button type="button" class="tab" aria-pressed="false" data-i="2">English, tablet 768, top of page</button><button type="button" class="tab" aria-pressed="false" data-i="3">Arabic, desktop 1440, top of page</button></div><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-desktop-header-detail.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-desktop-header-detail.webp" width="1440" height="110" alt="Before: English, desktop 1440, header close-up" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-01/en-desktop-header-detail.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-01/en-desktop-header-detail.webp" width="1440" height="110" alt="After: English, desktop 1440, header close-up" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><ul><li>The header uses the full lockup, with ring, "ECM+", "Business Suite" and "AI Powered" (<code>Header.tsx:20</code>), at 79 × 44 px (68 × 38 on phones).</li><li>The two sub-lines come out about 4–5 px tall and read as a smudge.</li><li>The brand is the weakest element in the bar.</li></ul><h4>Why it matters</h4><p>the logo is the brand's main carrier, and a blurred mark undermines the "premium, trustworthy" impression the gold palette is built for.</p></div><div><h4>Recommended improvement</h4><ul><li>In the header, use the existing mark: ring and "ECM+" without sub-lines (<code>public/assets/brand/ecmplus-mark.png</code>), at 56 px tall (48 on tablets, 44 on phones).</li><li>The bar grows from 60 to 72 px.</li><li>Keep the full lockup in the footer at 96 px, where its lines can be read.</li></ul><h4>Expected impact</h4><p>medium for brand recognition.</p><h4>Implementation complexity</h4><p>low (<code>Header.tsx</code> image source, <code>styles.css</code> sizes), plus assets:</p><ul><li>a 2× WebP export of the mark;</li><li>a <strong>dark-theme version of the mark</strong>, which doesn't exist yet. The prototype keeps the current dark lockup in dark mode (CG-5).</li></ul><p class="proto">Prototype files: <code>B1-01.css</code>, <code>B1-01.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-01</legend>
+<input type="radio" name="d-B1-01" id="d-B1-01-approve" value="approve"><label for="d-B1-01-approve">Approve</label><input type="radio" name="d-B1-01" id="d-B1-01-hold" value="hold"><label for="d-B1-01-hold">Hold</label><input type="radio" name="d-B1-01" id="d-B1-01-reject" value="reject"><label for="d-B1-01-reject">Reject</label>
+<div class="note"><p>Please confirm with the brand owner that the mark may be used without the sub-lines.</p></div></fieldset>
+</article>
+<article class="issue" id="b1-07" data-p="P2">
+<header><h3><span class="id">B1-07</span> Announcement bar: link far from its sentence, 3 lines on phones, can't be dismissed</h3>
+<ul class="tags"><li class="pri p2" title="Weakens trust or wayfinding">P2</li><li>Announcement bar</li><li>Impact: medium</li><li>Complexity: low</li></ul>
+<div class="where"><p>All pages: announcement bar above the header.</p></div></header>
+<div class="viewer" data-id="B1-07"><div class="tabs" role="group" aria-label="Screens for B1-07"><button type="button" class="tab" aria-pressed="true" data-i="0">English, desktop 1440, header close-up</button><button type="button" class="tab" aria-pressed="false" data-i="1">English, phone 390, header close-up</button><button type="button" class="tab" aria-pressed="false" data-i="2">Arabic, phone 390, top of page</button></div><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-desktop-header-detail.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-desktop-header-detail.webp" width="1440" height="110" alt="Before: English, desktop 1440, header close-up" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-07/en-desktop-header-detail.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-07/en-desktop-header-detail.webp" width="1440" height="110" alt="After: English, desktop 1440, header close-up" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><ul><li>On desktop, "Details →" sits at the far edge of the screen, about 700 px from the sentence it belongs to.</li><li>On phones the bar takes 3 lines (75 px). Together with the header, it uses 131 px before any content.</li><li>It can't be dismissed.</li><li>It sits outside any landmark, so screen-reader users get no name for it.</li><li>Its link is 20 px tall.</li><li>The news itself is about an event that took place 30 Sep–3 Oct 2026, yet it is still marked "NEW" (content gap CG-4).</li></ul><h4>Why it matters</h4><p>it costs space on every page, and a dated "NEW" badge undermines the freshness it is meant to signal.</p></div><div><h4>Recommended improvement</h4><ul><li>Put the link straight after the sentence.</li><li>Phones: 2 lines.</li><li>Add a dismiss button (remembered for the visit).</li><li>Wrap the bar in <code>&lt;aside aria-label="Announcement"&gt;</code>.</li><li>Make the link 24 px tall.</li><li>Drive the notice from dated content with an end date, so it retires itself.</li></ul><h4>Expected impact</h4><p>medium.</p><h4>Implementation complexity</h4><p>low (<code>Notice.tsx</code>, <code>styles.css</code>; a small client script for dismissal). The end-date logic is low to medium.</p><p class="proto">Prototype files: <code>B1-07.css</code>, <code>B1-07.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-07</legend>
+<input type="radio" name="d-B1-07" id="d-B1-07-approve" value="approve"><label for="d-B1-07-approve">Approve</label><input type="radio" name="d-B1-07" id="d-B1-07-hold" value="hold"><label for="d-B1-07-hold">Hold</label><input type="radio" name="d-B1-07" id="d-B1-07-reject" value="reject"><label for="d-B1-07-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-09" data-p="P2">
+<header><h3><span class="id">B1-09</span> Footer is a 32-link wall with no closing call to action</h3>
+<ul class="tags"><li class="pri p2" title="Weakens trust or wayfinding">P2</li><li>Footer</li><li>Impact: medium</li><li>Complexity: medium</li></ul>
+<div class="where"><p>All pages: footer.</p></div></header>
+<div class="viewer" data-id="B1-09"><div class="tabs" role="group" aria-label="Screens for B1-09"><button type="button" class="tab" aria-pressed="true" data-i="0">English, desktop 1440, footer</button><button type="button" class="tab" aria-pressed="false" data-i="1">Arabic, desktop 1440, footer</button><button type="button" class="tab" aria-pressed="false" data-i="2">English, tablet 768, footer</button><button type="button" class="tab" aria-pressed="false" data-i="3">English, phone 390, footer</button></div><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-desktop-footer.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-desktop-footer.webp" width="1440" height="525" alt="Before: English, desktop 1440, footer" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-09/en-desktop-footer.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-09/en-desktop-footer.webp" width="1440" height="723" alt="After: English, desktop 1440, footer" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><ul><li>There are six equal columns of about 125 px, which forces 2–3-line wraps such as "Board and / Committee / Management".</li><li>32 links all have the same weight, and 4 of them open the same contact form.</li><li>"Product overview" and "Integration guide" sit under Resources and read as downloads, but they open the demo form.</li><li>On inner pages they open it with an empty message, so the request is lost (the pre-fill only works when the form is on the same page).</li><li>The footer's "Sign in to the client portal" is hard-coded to <code>/support/login</code>, while the header follows the configured portal address (<code>dict.ts:139</code> vs <code>:94</code>).</li></ul><h4>Why it matters</h4><p>the footer is where undecided visitors look for "what next". A wall of equal links offers no next step, and mislabelled links break trust.</p></div><div><h4>Recommended improvement</h4><ul><li>Add a closing band, "Talk to the ECM+ team", with three buttons:<ul><li>"Request a demo" (gold);</li><li>"Ask for the overview";</li><li>"Ask for the integration guide".</li></ul></li><li>Rebuild the links into five columns: Products, Sectors, Resources, Company, Customers and partners.</li><li>Every column is built from existing links. Portal links reuse the header's configured addresses.</li><li>5 columns on desktop, 3 on tablet, 2 on phones.</li></ul><h4>Expected impact</h4><p>medium. One clear next step at the end of every page.</p><h4>Implementation complexity</h4><p>medium (<code>Footer.tsx</code>, <code>dict.ts</code> in four languages, <code>styles.css</code>).</p><h4>Follow-up (Batch 5)</h4><p>carry the request type in the link, such as <code>/#contact?topic=overview</code>, so it survives the move from inner pages.</p><h4>Content gap</h4><p>if downloadable documents exist, link them directly instead (CG-6).</p><p class="proto">Prototype files: <code>B1-09.css</code>, <code>B1-09.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-09</legend>
+<input type="radio" name="d-B1-09" id="d-B1-09-approve" value="approve"><label for="d-B1-09-approve">Approve</label><input type="radio" name="d-B1-09" id="d-B1-09-hold" value="hold"><label for="d-B1-09-hold">Hold</label><input type="radio" name="d-B1-09" id="d-B1-09-reject" value="reject"><label for="d-B1-09-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-13" data-p="P2">
+<header><h3><span class="id">B1-13</span> Company statement says different things in English and Arabic</h3>
+<ul class="tags"><li class="pri p2" title="Weakens trust or wayfinding">P2</li><li>Footer</li><li>Impact: medium</li><li>Complexity: low</li></ul>
+<div class="where"><p>All pages: footer, brand column.</p></div></header>
+<div class="viewer" data-id="B1-13"><div class="tabs" role="group" aria-label="Screens for B1-13"><button type="button" class="tab" aria-pressed="true" data-i="0">English, desktop 1440, footer</button><button type="button" class="tab" aria-pressed="false" data-i="1">Arabic, desktop 1440, footer</button></div><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-desktop-footer.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-desktop-footer.webp" width="1440" height="525" alt="Before: English, desktop 1440, footer" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-13/en-desktop-footer.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-13/en-desktop-footer.webp" width="1440" height="525" alt="After: English, desktop 1440, footer" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><ul><li>English (<code>dict.ts:99</code>): "ECM Plus is a Canadian company. CTC MENA is its exclusive agent."</li><li>Arabic (<code>dict.ts:204</code>): "الوكيل الحصري والمسؤولة عن تعريب المنتج." ("The exclusive agent and responsible for localising the product.")</li><li>The Arabic version has no subject, drops the Canadian origin, and names CTC MENA only in the logo's alt text.</li><li>The English version leaves out the localisation role. The English Partners menu does mention it.</li><li>The detector also flagged "المنتج." standing alone on the last line.</li></ul><h4>Why it matters</h4><ul><li>Provenance is a trust signal buyers weigh.</li><li>The two languages should state the same facts.</li></ul></div><div><h4>Recommended improvement</h4><p>one statement, with both facts, in both languages:</p><ul><li>EN: "ECM Plus is a Canadian company. CTC MENA is its exclusive agent and handles the Arabic localization."</li><li>AR: "‏ECM Plus شركة كندية، و‏CTC MENA وكيلها الحصري والمسؤولة عن تعريب المنتج."</li><li>Plus <code>text-wrap: pretty</code>, so no word is left alone on a line.</li></ul><h4>Expected impact</h4><p>medium for trust and consistency.</p><h4>Implementation complexity</h4><p>low (<code>dict.ts</code>, one CSS line).</p><h4>Before shipping</h4><p>a <strong>native Arabic reviewer</strong> should check the wording (CG-7). The facts come from the site's own copy; nothing was added.</p><p class="proto">Prototype files: <code>B1-13.css</code>, <code>B1-13.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-13</legend>
+<input type="radio" name="d-B1-13" id="d-B1-13-approve" value="approve"><label for="d-B1-13-approve">Approve</label><input type="radio" name="d-B1-13" id="d-B1-13-hold" value="hold"><label for="d-B1-13-hold">Hold</label><input type="radio" name="d-B1-13" id="d-B1-13-reject" value="reject"><label for="d-B1-13-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-17" data-p="P2">
+<header><h3><span class="id">B1-17</span> "Page not found" has no header, footer or way back</h3>
+<ul class="tags"><li class="pri p2" title="Weakens trust or wayfinding">P2</li><li>Missing pages</li><li>Impact: medium</li><li>Complexity: medium</li></ul>
+<div class="where"><p>Any missing address (including the links in B1-10).</p></div></header>
+<div class="viewer" data-id="B1-17"><div class="tabs" role="group" aria-label="Screens for B1-17"><button type="button" class="tab" aria-pressed="true" data-i="0">English, desktop 1440, missing page</button><button type="button" class="tab" aria-pressed="false" data-i="1">English, phone 390, missing page</button><button type="button" class="tab" aria-pressed="false" data-i="2">Arabic, desktop 1440, missing page</button></div><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-404-desktop.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-404-desktop.webp" width="1440" height="900" alt="Before: English, desktop 1440, missing page" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-17/en-404-desktop.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-17/en-404-desktop.webp" width="1440" height="900" alt="After: English, desktop 1440, missing page" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><ul><li>Every dead link lands on the default "404 | This page could not be found." screen, in English only.</li><li>It has no logo, navigation, language switch or way home.</li></ul><h4>Why it matters</h4><p>a visitor who hits it is likely to leave, and an English-only system message on an Arabic path breaks the bilingual promise.</p></div><div><h4>Recommended improvement</h4><p>a not-found page inside the normal shell, with:</p><ul><li>a plain heading and one explanatory sentence, in the visitor's language;</li><li>two ways forward: "Go to the home page" and "Request a demo".</li></ul><h4>Expected impact</h4><p>medium.</p><h4>Implementation complexity</h4><p>medium.</p><ul><li><code>app/not-found.tsx</code> wrapped in <code>Shell</code>.</li><li>With <code>output: "export"</code> the build produces a single <code>404.html</code>, so showing the Arabic version on <code>/ar/…</code> paths needs a rule on the hosting side (or a small script that picks the language from the path).</li><li>In development, unknown single-segment paths (such as <code>/privacy/</code>) currently return a 500 error instead of 404, because of <code>generateStaticParams</code>. That is worth fixing at the same time.</li></ul><p class="proto">Prototype files: <code>B1-17.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-17</legend>
+<input type="radio" name="d-B1-17" id="d-B1-17-approve" value="approve"><label for="d-B1-17-approve">Approve</label><input type="radio" name="d-B1-17" id="d-B1-17-hold" value="hold"><label for="d-B1-17-hold">Hold</label><input type="radio" name="d-B1-17" id="d-B1-17-reject" value="reject"><label for="d-B1-17-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-05" data-p="P3">
+<header><h3><span class="id">B1-05</span> Products menu is one tall column with three names for one thing</h3>
+<ul class="tags"><li class="pri p3" title="Polish and accessibility detail">P3</li><li>Products menu</li><li>Impact: low–medium</li><li>Complexity: low</li></ul>
+<div class="where"><p>All pages: Products menu (desktop).</p></div></header>
+<div class="viewer" data-id="B1-05"><div class="tabs" role="group" aria-label="Screens for B1-05"><button type="button" class="tab" aria-pressed="true" data-i="0">English, desktop 1440, Products menu</button><button type="button" class="tab" aria-pressed="false" data-i="1">Arabic, desktop 1440, Products menu</button><button type="button" class="tab" aria-pressed="false" data-i="2">English, laptop 1280, Products menu</button></div><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-desktop-menu-products.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-desktop-menu-products.webp" width="1440" height="720" alt="Before: English, desktop 1440, Products menu" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-05/en-desktop-menu-products.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-05/en-desktop-menu-products.webp" width="1440" height="720" alt="After: English, desktop 1440, Products menu" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><ul><li>The menu is one column, 679 px tall at 1280 × 800 (85% of the screen), so it scrolls on common 1366 × 768 laptops.</li><li>The "MMS" badge wraps onto its own line.</li><li>The same set of modules is called "Products" (nav), "Modules" (menu heading) and "Suite" (breadcrumb and footer).</li></ul><h4>Why it matters</h4><p>a menu that needs scrolling hides its last items, which are "Explore the suite" and the two Solutions. Mixed names make the product structure harder to learn.</p></div><div><h4>Recommended improvement</h4><ul><li>Two columns: "The suite" (the four modules) beside Solutions and "Explore the suite". The menu drops to about 370 px tall.</li><li>Badges stay on one line.</li><li>Use "suite" consistently as the name for the set of modules.</li></ul><h4>Expected impact</h4><p>low to medium.</p><h4>Implementation complexity</h4><p>low (<code>Header.tsx</code> markup wrappers, <code>styles.css</code> grid, <code>dict.ts</code> heading).</p><h4>Open question</h4><p>the two Solutions (Capture, Chat) carry a "DMS" badge, which can make them read as extra modules. Should the badge become a line such as "Part of Document Management"? That needs ECM+ wording.</p><p class="proto">Prototype files: <code>B1-05.css</code>, <code>B1-05.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-05</legend>
+<input type="radio" name="d-B1-05" id="d-B1-05-approve" value="approve"><label for="d-B1-05-approve">Approve</label><input type="radio" name="d-B1-05" id="d-B1-05-hold" value="hold"><label for="d-B1-05-hold">Hold</label><input type="radio" name="d-B1-05" id="d-B1-05-reject" value="reject"><label for="d-B1-05-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-08" data-p="P3">
+<header><h3><span class="id">B1-08</span> Phone header controls and footer links are smaller than a fingertip</h3>
+<ul class="tags"><li class="pri p3" title="Polish and accessibility detail">P3</li><li>Header and footer (phones)</li><li>Impact: low–medium</li><li>Complexity: low</li></ul>
+<div class="where"><p>All pages: header controls and footer links, at phone widths.</p></div></header>
+<div class="viewer" data-id="B1-08"><div class="tabs" role="group" aria-label="Screens for B1-08"><button type="button" class="tab" aria-pressed="true" data-i="0">English, phone 390, header close-up</button><button type="button" class="tab" aria-pressed="false" data-i="1">Arabic, phone 390, top of page</button><button type="button" class="tab" aria-pressed="false" data-i="2">English, phone 390, footer</button></div><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-mobile-header-detail.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-mobile-header-detail.webp" width="390" height="140" alt="Before: English, phone 390, header close-up" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-08/en-mobile-header-detail.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-08/en-mobile-header-detail.webp" width="390" height="140" alt="After: English, phone 390, header close-up" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><ul><li>The language, theme and menu controls are 40 × 40 px with 4 px between them (<code>--header-hit: 40px</code>, <code>app/styles.css:127</code>).</li><li>Footer links are about 32 px tall, with 2 px gaps.</li><li>The guideline is 44 px (Apple) / 48 dp (Android), with at least 8 px between targets.</li></ul><h4>Why it matters</h4><p>mis-taps on the controls used most on phones.</p></div><div><h4>Recommended improvement</h4><ul><li>Under 1100 px, make the controls 44 px with 8 px gaps.</li><li>Give footer links 44 px rows.</li></ul><h4>Expected impact</h4><p>low to medium.</p><h4>Implementation complexity</h4><p>low (<code>styles.css</code> only).</p><p class="proto">Prototype files: <code>B1-08.css</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-08</legend>
+<input type="radio" name="d-B1-08" id="d-B1-08-approve" value="approve"><label for="d-B1-08-approve">Approve</label><input type="radio" name="d-B1-08" id="d-B1-08-hold" value="hold"><label for="d-B1-08-hold">Hold</label><input type="radio" name="d-B1-08" id="d-B1-08-reject" value="reject"><label for="d-B1-08-reject">Reject</label>
+</fieldset>
+</article>
+<article class="issue" id="b1-18" data-p="P3">
+<header><h3><span class="id">B1-18</span> Escape in the language menu drops keyboard focus</h3>
+<ul class="tags"><li class="pri p3" title="Polish and accessibility detail">P3</li><li>Header</li><li>Impact: low</li><li>Complexity: low</li></ul>
+<div class="where"><p>All pages: header language menu (keyboard).</p></div></header>
+<div class="viewer" data-id="B1-18"><p class="one">English, desktop 1440, Escape in language menu</p><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-desktop-lang-escape.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-desktop-lang-escape.webp" width="1440" height="140" alt="Before: English, desktop 1440, Escape in language menu" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-18/en-desktop-lang-escape.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-18/en-desktop-lang-escape.webp" width="1440" height="140" alt="After: English, desktop 1440, Escape in language menu" loading="lazy" decoding="async"></button></figure></div></div></div>
+<div class="cols"><div><h4>Problem</h4><ul><li>The language menu closes on Escape (<code>components/client/NavMenus.tsx:113</code>), but focus isn't moved.</li><li>If a language link had focus, it becomes hidden and focus falls back to the top of the page.</li><li>The other menus already return focus to their trigger.</li></ul><h4>Why it matters</h4><p>keyboard and screen-reader users lose their place (WCAG 2.4.3 Focus order).</p></div><div><h4>Recommended improvement</h4><p>when Escape closes the menu and focus was inside it, move focus to the menu's "English ⌄" trigger.</p><h4>Expected impact</h4><p>low, but it is an accessibility fix.</p><h4>Implementation complexity</h4><p>low (one line in <code>NavMenus.tsx</code>).</p><p class="proto">Prototype files: <code>B1-18.js</code>.</p></div></div>
+<fieldset class="decide"><legend>Your decision on B1-18</legend>
+<input type="radio" name="d-B1-18" id="d-B1-18-approve" value="approve"><label for="d-B1-18-approve">Approve</label><input type="radio" name="d-B1-18" id="d-B1-18-hold" value="hold"><label for="d-B1-18-hold">Hold</label><input type="radio" name="d-B1-18" id="d-B1-18-reject" value="reject"><label for="d-B1-18-reject">Reject</label>
+</fieldset>
+</article>
+  </div>
+</section>
+
+<div class="bar" role="region" aria-label="Your decisions">
+  <div class="in band" style="padding-block:10px">
+    <p class="tally" id="tally" aria-live="polite">No decisions yet.</p>
+    <button type="button" class="btn" id="clear">Clear all</button>
+    <button type="button" class="btn gold" id="copy">Copy decisions</button>
+  </div>
+</div>
+
+<section class="band" id="combined">
+  <div class="in">
+    <h2>Everything applied together</h2>
+    <p class="mut" style="max-width:70ch">Every proposal except the "page not found" screen, which only appears on missing pages. Use this to judge the whole header and footer at once; decisions are still made one by one above.</p>
+    <div class="viewer" data-id="B1-ALL"><div class="tabs" role="group" aria-label="Screens for B1-ALL"><button type="button" class="tab" aria-pressed="true" data-i="0">English, desktop 1440, top of page</button><button type="button" class="tab" aria-pressed="false" data-i="1">English, desktop 1440, header close-up</button><button type="button" class="tab" aria-pressed="false" data-i="2">English, desktop 1440, Products menu</button><button type="button" class="tab" aria-pressed="false" data-i="3">English, desktop 1440, Support menu</button><button type="button" class="tab" aria-pressed="false" data-i="4">English, desktop 1440, footer</button><button type="button" class="tab" aria-pressed="false" data-i="5">Arabic, desktop 1440, top of page</button><button type="button" class="tab" aria-pressed="false" data-i="6">Arabic, desktop 1440, footer</button><button type="button" class="tab" aria-pressed="false" data-i="7">English, phone 390, top of page</button><button type="button" class="tab" aria-pressed="false" data-i="8">English, phone 390, menu open</button><button type="button" class="tab" aria-pressed="false" data-i="9">English, phone 390, after scrolling</button><button type="button" class="tab" aria-pressed="false" data-i="10">English, tablet 768, top of page</button><button type="button" class="tab" aria-pressed="false" data-i="11">English, desktop 1440, Documents page</button><button type="button" class="tab" aria-pressed="false" data-i="12">Arabic, phone 390, menu open</button><button type="button" class="tab" aria-pressed="false" data-i="13">Arabic, phone 390, top of page</button></div><div class="stage"><div class="pair wide"><figure><figcaption>Before</figcaption><button class="zoom" type="button" data-src="img/b/en-desktop-top.webp" data-which="Before" aria-label="Before: open full size"><img src="img/b/en-desktop-top.webp" width="1440" height="900" alt="Before: English, desktop 1440, top of page" loading="lazy" decoding="async"></button></figure><figure><figcaption>After</figcaption><button class="zoom" type="button" data-src="img/a/B1-ALL/en-desktop-top.webp" data-which="After" aria-label="After: open full size"><img src="img/a/B1-ALL/en-desktop-top.webp" width="1440" height="900" alt="After: English, desktop 1440, top of page" loading="lazy" decoding="async"></button></figure></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="critique" style="background:var(--card);border-block:1px solid var(--line)">
+  <div class="in">
+    <h2>Well engineered, but it could be any software company</h2>
+    <div class="grid2">
+      <div><p>The shell is well engineered but generic. What is specific to ECM+ sits inside the dropdowns:</p><ul><li>module badges and verb-led descriptions in the Products menu</li><li>real partner logos in the Partners menu</li><li>the limestone-and-gold palette with its gold hairline</li></ul><p>The composition itself is the standard B2B SaaS template: an announcement strip, logo left, four chevron items, then language, theme and a gold button, and finally a six-column dark footer. Two things weaken it further:</p><ul><li>The logo, the one element that carries the brand, is shrunk until its sub-lines can't be read.</li><li>Bilingualism is the product's headline difference ("one bilingual suite"), but in the chrome it appears only as a dropdown that says "English".</li></ul>
+        <h3 style="margin-top:28px">Automated checks</h3><ul><li><strong>Shell:</strong> the detector found <strong>one</strong> issue, in the shell itself: in the Arabic footer at 1440 px, the word "المنتج." sits alone on the last line of the company statement. It is fixed in <a href="#b1-13">B1-13</a>.</li><li><strong>Coverage:</strong> the header, menus (opened one by one, in both themes) and footer were otherwise clean in both languages at both widths.</li><li><strong>Source scan:</strong> the source-only scan reported 0, but it only uses text patterns. It is an undercount, not a clean bill of health.</li><li><strong>Body sections:</strong> everything else the detector found is in page sections, which belong to Batch 2/3. See <a href="#deferred-to-later-batches">Deferred</a>.</li></ul>
+      </div>
+      <div>
+        <div class="total"><b>20/36</b><span>usability heuristics, acceptable</span></div>
+        <div class="hrow"><span class="hn">Visibility of system status</span><span class="hbar"><span style="width:75%"></span></span><span class="hs">3/4</span><span class="hby">B1-04</span></div><div class="hrow"><span class="hn">Match with the real world</span><span class="hbar"><span style="width:75%"></span></span><span class="hs">3/4</span><span class="hby">B1-03, B1-07, B1-09</span></div><div class="hrow"><span class="hn">User control and freedom</span><span class="hbar"><span style="width:75%"></span></span><span class="hs">3/4</span><span class="hby">B1-15, B1-18</span></div><div class="hrow"><span class="hn">Consistency and standards</span><span class="hbar"><span style="width:50%"></span></span><span class="hs">2/4</span><span class="hby">B1-02, B1-11, B1-13</span></div><div class="hrow"><span class="hn">Error prevention</span><span class="hbar"><span style="width:50%"></span></span><span class="hs">2/4</span><span class="hby">B1-10, B1-09, B1-08</span></div><div class="hrow"><span class="hn">Recognition rather than recall</span><span class="hbar"><span style="width:50%"></span></span><span class="hs">2/4</span><span class="hby">B1-14, B1-16, B1-03</span></div><div class="hrow"><span class="hn">Flexibility and efficiency</span><span class="hbar"><span class="na">n/a</span></span><span class="hs"></span><span class="hby">Marketing shell; keyboard covered by B1-18</span></div><div class="hrow"><span class="hn">Aesthetic and minimalist design</span><span class="hbar"><span style="width:50%"></span></span><span class="hs">2/4</span><span class="hby">B1-01, B1-06, B1-09, B1-05</span></div><div class="hrow"><span class="hn">Error recognition and recovery</span><span class="hbar"><span style="width:25%"></span></span><span class="hs">1/4</span><span class="hby">B1-17, B1-10</span></div><div class="hrow"><span class="hn">Help and documentation</span><span class="hbar"><span style="width:50%"></span></span><span class="hs">2/4</span><span class="hby">B1-12</span></div>
+        <div style="margin-top:16px"><ul><li><strong>Cognitive load:</strong> moderate (3 of 8 checks fail).<ul><li>The desktop bar has 7 controls.</li><li>The footer has 32 links of equal weight, 4 of them going to the same form.</li><li>The phone menu reaches 11 options once Products is expanded.</li></ul></li></ul></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:28px">
+      <div><h3>Strengths to keep</h3><ul><li><strong>RTL craft.</strong> Logical properties mirror the whole shell, arrows flip, and Latin names sit in <code>&lt;bdi&gt;</code>. Arabic uses Readex Pro, and the language links keep you on the same page.</li><li><strong>Products menu content.</strong> It is specific and easy to scan: icon, name, module code and a one-line description.</li><li><strong>Engineered accessibility:</strong><ul><li>a skip link</li><li>click-toggled menus with <code>aria-expanded</code></li><li>Escape returns focus to the trigger</li><li>menus close when you tab out</li><li>no-JavaScript fallbacks</li><li>visible focus rings in both themes</li><li>reduced-motion and reduced-transparency preferences are respected</li></ul></li><li><strong>Contrast:</strong> every measured pair passes WCAG AA. The lowest is the nav link at 4.98:1.</li></ul></div>
+      <div><h3>Checked and not counted</h3><ul><li><strong>Header on desktop:</strong> in the headless test browser, page text seemed to show through the sticky header after scrolling. Measured in that browser, the header's background layer is solid white over the full 60 px. In the real browser pane the bar renders solid. It is a rendering artifact of the test setup, so no change is proposed.</li><li><strong>The phone menu is different:</strong> its see-through panel was confirmed in a real browser, and it is <a href="#b1-06">B1-06</a>.</li><li><strong>Arabic bold weight:</strong> Assessment A noted that Readex Pro is loaded without its 700 weight. Testing showed this is deliberate. Arabic headings are set to 600 on purpose (<code>app/styles.css:2426-2428</code>, with <code>font-synthesis: none</code>), and loading 700 changed nothing visible. Only a few small labels (the "جديد" badge, the current language) ask for 700, so no change is proposed.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gaps">
+  <div class="in">
+    <h2>Content only ECM+ can supply</h2>
+    <p class="mut" style="max-width:70ch">Nothing here was invented in the prototypes. Where a proposal needs real information, it shows a clearly marked placeholder.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>What is needed</th><th>For</th></tr></thead><tbody><tr><td>CG-1</td><td>Privacy policy and terms of use text, in all four languages</td><td>B1-10</td></tr><tr><td>CG-2</td><td>Company contact details: registered address(es) for ECM Plus and CTC MENA, phone, sales email, social profiles</td><td>B1-12</td></tr><tr><td>CG-3</td><td>Certifications or compliance marks, only if they exist</td><td>B1-12</td></tr><tr><td>CG-4</td><td>Current announcement, with an end date. The ITEX Iraq item dates from 30 Sep–3 Oct 2026</td><td>B1-07</td></tr><tr><td>CG-5</td><td>Brand assets: a 2× WebP of the ring-and-wordmark mark, and a dark-theme version of it</td><td>B1-01</td></tr><tr><td>CG-6</td><td>Product overview and integration guide as downloadable documents, if they exist</td><td>B1-09</td></tr><tr><td>CG-7</td><td>Native Arabic review of new wording: the company statement, "تسجيل الدخول", "القطاعات", "العملاء والشركاء", the not-found page, and the footer buttons</td><td>B1-02, B1-03, B1-09, B1-13, B1-17</td></tr><tr><td>CG-8</td><td>Official module name: buyers search for "correspondence management", but the label is "Administrative Communications"</td><td>Batch 3</td></tr><tr><td>CG-9</td><td>One line per portal saying who it is for</td><td>B1-02</td></tr><tr><td>CG-10</td><td>Whether the support application (tickets, suggestions) is served on this domain in production</td><td>B1-10</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="later">
+  <div class="in"><h2>Found now, handled in later batches</h2><ul><li><strong>Batch 5 (responsive):</strong><ul><li><strong>German at 360 px scrolls sideways.</strong> The page is 413 px wide on the live site, with or without these prototypes. The cause is outside the header.</li><li><strong>Header breakpoint.</strong> At 1024 px landscape the bar shows the logo, about 600 px of empty space, and the hamburger. Measured at 1100 px in German (the longest labels), the full nav still had about 170 px to spare. Moving the desktop breakpoint to about 960 px (<code>NavMenus.tsx:16</code>, <code>styles.css:839</code>) belongs with the responsive refinements.</li><li><strong>Module context in the demo button.</strong> On <code>/documents/</code>, "Request a demo" could pre-select "Document Management" in the form.</li></ul></li><li><strong>Batch 2 (homepage):</strong><ul><li><strong>Keyboard.</strong> On phones, the suite cards (tab stops 9, 11, 12 and 13) have no visible focus ring.</li><li><strong>Development console.</strong> It shows a hydration mismatch error, the "1 Issue" badge.</li></ul></li><li><strong>Batch 2/3 (detector, page sections):</strong><ul><li>a gold top border on rounded cards ×9;</li><li>a label above every heading ×11, English only;</li><li>a side-stripe callout;</li><li>a ~110-character line in the capture ledger;</li><li>single words left alone on last lines in card copy.</li></ul></li></ul><p>The detector's "nested cards" on the demo form and the document illustration are likely false positives: the form's inner boxes are its input fields.</p></div>
+</section>
+</main>
+
+<footer class="band foot" id="about">
+  <div class="in grid2">
+    <div><h2>How this was made</h2>
+      <p>Screenshots come from a separate headless Chrome (Playwright) driving the site's development build. Each "after" image is the live page with one proposal's small stylesheet or script added in that browser only. No file under <code>app/</code>, <code>components/</code>, <code>lib/</code> or <code>public/</code> was changed.</p>
+      <p>Critique: Impeccable's design review and automated detector. Guidance: UI UX Pro Max on navigation state, touch targets and trust for government buyers.</p></div>
+    <div><h2>Files</h2>
+      <p>Full report: <code>docs/ui-ux-audit/batch-1-global.md</code></p>
+      <p>Prototypes: <code>docs/ui-ux-audit/prototypes/batch-1/</code></p>
+      <p>Original screenshots: <code>docs/ui-ux-audit/screenshots/batch-1/</code></p>
+      <p>Decisions you mark here stay in this browser until you copy them.</p></div>
+  </div>
+</footer>
+
+<dialog id="lb" aria-labelledby="lbt">
+  <div class="lbh"><p id="lbt"></p>
+    <button type="button" class="btn" id="lbBefore">Before</button><button type="button" class="btn" id="lbAfter">After</button><button type="button" class="btn gold" id="lbClose">Close</button></div>
+  <div class="lbb"><img id="lbImg" alt=""></div>
+</dialog>
+
+<dialog id="cp" aria-labelledby="cpt">
+  <div class="lbh"><p id="cpt">Copy your decisions</p><button type="button" class="btn gold" id="cpClose">Close</button></div>
+  <div style="padding:16px"><p class="mut">Copying isn't allowed here, so select the text and copy it yourself.</p><textarea id="cpText" readonly></textarea></div>
+</dialog>
+
+<script type="application/json" id="shots">{"B1-01":[{"name":"en-desktop-header-detail","label":"English, desktop 1440, header close-up","before":"b/en-desktop-header-detail.webp","after":"a/B1-01/en-desktop-header-detail.webp","ws":[1440,110],"bs":[1440,110]},{"name":"en-mobile-header-detail","label":"English, phone 390, header close-up","before":"b/en-mobile-header-detail.webp","after":"a/B1-01/en-mobile-header-detail.webp","ws":[390,140],"bs":[390,140]},{"name":"en-tablet-top","label":"English, tablet 768, top of page","before":"b/en-tablet-top.webp","after":"a/B1-01/en-tablet-top.webp","ws":[768,1024],"bs":[768,1024]},{"name":"ar-desktop-top","label":"Arabic, desktop 1440, top of page","before":"b/ar-desktop-top.webp","after":"a/B1-01/ar-desktop-top.webp","ws":[1440,900],"bs":[1440,900]}],"B1-02":[{"name":"en-desktop-header-detail","label":"English, desktop 1440, header close-up","before":"b/en-desktop-header-detail.webp","after":"a/B1-02/en-desktop-header-detail.webp","ws":[1440,110],"bs":[1440,110]},{"name":"en-desktop-menu-support","label":"English, desktop 1440, Support menu","before":"b/en-desktop-menu-support.webp","after":"a/B1-02/en-desktop-menu-support.webp","ws":[1440,720],"bs":[1440,720]},{"name":"ar-desktop-menu-support","label":"Arabic, desktop 1440, Support menu","before":"b/ar-desktop-menu-support.webp","after":"a/B1-02/ar-desktop-menu-support.webp","ws":[1440,720],"bs":[1440,720]},{"name":"en-mobile-menu-open","label":"English, phone 390, menu open","before":"b/en-mobile-menu-open.webp","after":"a/B1-02/en-mobile-menu-open.webp","ws":[390,844],"bs":[390,844]}],"B1-03":[{"name":"en-desktop-header-detail","label":"English, desktop 1440, header close-up","before":"b/en-desktop-header-detail.webp","after":"a/B1-03/en-desktop-header-detail.webp","ws":[1440,110],"bs":[1440,110]},{"name":"en-desktop-menu-sectors","label":"English, desktop 1440, Sectors menu","before":null,"after":"a/B1-03/en-desktop-menu-sectors.webp","ws":[1440,520],"bs":null},{"name":"ar-desktop-menu-sectors","label":"Arabic, desktop 1440, Sectors menu","before":null,"after":"a/B1-03/ar-desktop-menu-sectors.webp","ws":[1440,520],"bs":null}],"B1-04":[{"name":"en-desktop-inner-documents","label":"English, desktop 1440, Documents page","before":"b/en-desktop-inner-documents.webp","after":"a/B1-04/en-desktop-inner-documents.webp","ws":[1440,900],"bs":[1440,900]}],"B1-05":[{"name":"en-desktop-menu-products","label":"English, desktop 1440, Products menu","before":"b/en-desktop-menu-products.webp","after":"a/B1-05/en-desktop-menu-products.webp","ws":[1440,720],"bs":[1440,720]},{"name":"ar-desktop-menu-products","label":"Arabic, desktop 1440, Products menu","before":"b/ar-desktop-menu-products.webp","after":"a/B1-05/ar-desktop-menu-products.webp","ws":[1440,720],"bs":[1440,720]},{"name":"en-laptop-menu-products","label":"English, laptop 1280, Products menu","before":"b/en-laptop-menu-products.webp","after":"a/B1-05/en-laptop-menu-products.webp","ws":[1280,800],"bs":[1280,800]}],"B1-06":[{"name":"en-mobile-menu-open","label":"English, phone 390, menu open","before":"b/en-mobile-menu-open.webp","after":"a/B1-06/en-mobile-menu-open.webp","ws":[390,844],"bs":[390,844]},{"name":"ar-mobile-menu-open","label":"Arabic, phone 390, menu open","before":"b/ar-mobile-menu-open.webp","after":"a/B1-06/ar-mobile-menu-open.webp","ws":[390,844],"bs":[390,844]},{"name":"en-tablet-menu-open","label":"English, tablet 768, menu open","before":"b/en-tablet-menu-open.webp","after":"a/B1-06/en-tablet-menu-open.webp","ws":[768,1024],"bs":[768,1024]},{"name":"en-tabletL-menu-open","label":"English, tablet landscape 1024, menu open","before":"b/en-tabletL-menu-open.webp","after":"a/B1-06/en-tabletL-menu-open.webp","ws":[1024,768],"bs":[1024,768]}],"B1-07":[{"name":"en-desktop-header-detail","label":"English, desktop 1440, header close-up","before":"b/en-desktop-header-detail.webp","after":"a/B1-07/en-desktop-header-detail.webp","ws":[1440,110],"bs":[1440,110]},{"name":"en-mobile-header-detail","label":"English, phone 390, header close-up","before":"b/en-mobile-header-detail.webp","after":"a/B1-07/en-mobile-header-detail.webp","ws":[390,140],"bs":[390,140]},{"name":"ar-mobile-top","label":"Arabic, phone 390, top of page","before":"b/ar-mobile-top.webp","after":"a/B1-07/ar-mobile-top.webp","ws":[390,844],"bs":[390,844]}],"B1-08":[{"name":"en-mobile-header-detail","label":"English, phone 390, header close-up","before":"b/en-mobile-header-detail.webp","after":"a/B1-08/en-mobile-header-detail.webp","ws":[390,140],"bs":[390,140]},{"name":"ar-mobile-top","label":"Arabic, phone 390, top of page","before":"b/ar-mobile-top.webp","after":"a/B1-08/ar-mobile-top.webp","ws":[390,844],"bs":[390,844]},{"name":"en-mobile-footer","label":"English, phone 390, footer","before":"b/en-mobile-footer.webp","after":"a/B1-08/en-mobile-footer.webp","ws":[390,1382],"bs":[390,1382]}],"B1-09":[{"name":"en-desktop-footer","label":"English, desktop 1440, footer","before":"b/en-desktop-footer.webp","after":"a/B1-09/en-desktop-footer.webp","ws":[1440,723],"bs":[1440,525]},{"name":"ar-desktop-footer","label":"Arabic, desktop 1440, footer","before":"b/ar-desktop-footer.webp","after":"a/B1-09/ar-desktop-footer.webp","ws":[1440,620],"bs":[1440,542]},{"name":"en-tablet-footer","label":"English, tablet 768, footer","before":"b/en-tablet-footer.webp","after":"a/B1-09/en-tablet-footer.webp","ws":[768,1230],"bs":[768,1042]},{"name":"en-mobile-footer","label":"English, phone 390, footer","before":"b/en-mobile-footer.webp","after":"a/B1-09/en-mobile-footer.webp","ws":[390,1627],"bs":[390,1382]}],"B1-10":[{"name":"en-desktop-footer","label":"English, desktop 1440, footer","before":"b/en-desktop-footer.webp","after":"a/B1-10/en-desktop-footer.webp","ws":[1440,516],"bs":[1440,525]},{"name":"en-mobile-footer","label":"English, phone 390, footer","before":"b/en-mobile-footer.webp","after":"a/B1-10/en-mobile-footer.webp","ws":[390,1275],"bs":[390,1382]}],"B1-11":[{"name":"ar-footer-support-click","label":"Arabic, footer link clicked","before":"b/ar-footer-support-click.webp","after":"a/B1-11/ar-footer-support-click.webp","ws":[1440,900],"bs":[1440,900]}],"B1-12":[{"name":"en-desktop-footer","label":"English, desktop 1440, footer","before":"b/en-desktop-footer.webp","after":"a/B1-12/en-desktop-footer.webp","ws":[1440,613],"bs":[1440,525]},{"name":"ar-desktop-footer","label":"Arabic, desktop 1440, footer","before":"b/ar-desktop-footer.webp","after":"a/B1-12/ar-desktop-footer.webp","ws":[1440,597],"bs":[1440,542]}],"B1-13":[{"name":"en-desktop-footer","label":"English, desktop 1440, footer","before":"b/en-desktop-footer.webp","after":"a/B1-13/en-desktop-footer.webp","ws":[1440,525],"bs":[1440,525]},{"name":"ar-desktop-footer","label":"Arabic, desktop 1440, footer","before":"b/ar-desktop-footer.webp","after":"a/B1-13/ar-desktop-footer.webp","ws":[1440,542],"bs":[1440,542]}],"B1-14":[{"name":"en-mobile-top","label":"English, phone 390, top of page","before":"b/en-mobile-top.webp","after":"a/B1-14/en-mobile-top.webp","ws":[390,844],"bs":[390,844]},{"name":"en-mobile-scrolled","label":"English, phone 390, after scrolling","before":"b/en-mobile-scrolled.webp","after":"a/B1-14/en-mobile-scrolled.webp","ws":[390,844],"bs":[390,844]},{"name":"ar-mobile-top","label":"Arabic, phone 390, top of page","before":"b/ar-mobile-top.webp","after":"a/B1-14/ar-mobile-top.webp","ws":[390,844],"bs":[390,844]},{"name":"en-tablet-top","label":"English, tablet 768, top of page","before":"b/en-tablet-top.webp","after":"a/B1-14/en-tablet-top.webp","ws":[768,1024],"bs":[768,1024]},{"name":"en-tabletL-top","label":"English, tablet landscape 1024, top of page","before":"b/en-tabletL-top.webp","after":"a/B1-14/en-tabletL-top.webp","ws":[1024,768],"bs":[1024,768]}],"B1-15":[{"name":"en-mobile-menu-products","label":"English, phone 390, menu, Products expanded","before":"b/en-mobile-menu-products.webp","after":"a/B1-15/en-mobile-menu-products.webp","ws":[390,844],"bs":[390,844]}],"B1-16":[{"name":"en-desktop-header-detail","label":"English, desktop 1440, header close-up","before":"b/en-desktop-header-detail.webp","after":"a/B1-16/en-desktop-header-detail.webp","ws":[1440,110],"bs":[1440,110]},{"name":"ar-desktop-top","label":"Arabic, desktop 1440, top of page","before":"b/ar-desktop-top.webp","after":"a/B1-16/ar-desktop-top.webp","ws":[1440,900],"bs":[1440,900]},{"name":"en-mobile-menu-open","label":"English, phone 390, menu open","before":"b/en-mobile-menu-open.webp","after":"a/B1-16/en-mobile-menu-open.webp","ws":[390,844],"bs":[390,844]}],"B1-17":[{"name":"en-404-desktop","label":"English, desktop 1440, missing page","before":"b/en-404-desktop.webp","after":"a/B1-17/en-404-desktop.webp","ws":[1440,900],"bs":[1440,900]},{"name":"en-404-mobile","label":"English, phone 390, missing page","before":"b/en-404-mobile.webp","after":"a/B1-17/en-404-mobile.webp","ws":[390,844],"bs":[390,844]},{"name":"ar-404-desktop","label":"Arabic, desktop 1440, missing page","before":"b/ar-404-desktop.webp","after":"a/B1-17/ar-404-desktop.webp","ws":[1440,900],"bs":[1440,900]}],"B1-18":[{"name":"en-desktop-lang-escape","label":"English, desktop 1440, Escape in language menu","before":"b/en-desktop-lang-escape.webp","after":"a/B1-18/en-desktop-lang-escape.webp","ws":[1440,140],"bs":[1440,140]}],"B1-ALL":[{"name":"en-desktop-top","label":"English, desktop 1440, top of page","before":"b/en-desktop-top.webp","after":"a/B1-ALL/en-desktop-top.webp","ws":[1440,900],"bs":[1440,900]},{"name":"en-desktop-header-detail","label":"English, desktop 1440, header close-up","before":"b/en-desktop-header-detail.webp","after":"a/B1-ALL/en-desktop-header-detail.webp","ws":[1440,110],"bs":[1440,110]},{"name":"en-desktop-menu-products","label":"English, desktop 1440, Products menu","before":"b/en-desktop-menu-products.webp","after":"a/B1-ALL/en-desktop-menu-products.webp","ws":[1440,720],"bs":[1440,720]},{"name":"en-desktop-menu-support","label":"English, desktop 1440, Support menu","before":"b/en-desktop-menu-support.webp","after":"a/B1-ALL/en-desktop-menu-support.webp","ws":[1440,720],"bs":[1440,720]},{"name":"en-desktop-footer","label":"English, desktop 1440, footer","before":"b/en-desktop-footer.webp","after":"a/B1-ALL/en-desktop-footer.webp","ws":[1440,810],"bs":[1440,525]},{"name":"ar-desktop-top","label":"Arabic, desktop 1440, top of page","before":"b/ar-desktop-top.webp","after":"a/B1-ALL/ar-desktop-top.webp","ws":[1440,900],"bs":[1440,900]},{"name":"ar-desktop-footer","label":"Arabic, desktop 1440, footer","before":"b/ar-desktop-footer.webp","after":"a/B1-ALL/ar-desktop-footer.webp","ws":[1440,781],"bs":[1440,542]},{"name":"en-mobile-top","label":"English, phone 390, top of page","before":"b/en-mobile-top.webp","after":"a/B1-ALL/en-mobile-top.webp","ws":[390,844],"bs":[390,844]},{"name":"en-mobile-menu-open","label":"English, phone 390, menu open","before":"b/en-mobile-menu-open.webp","after":"a/B1-ALL/en-mobile-menu-open.webp","ws":[390,844],"bs":[390,844]},{"name":"en-mobile-scrolled","label":"English, phone 390, after scrolling","before":"b/en-mobile-scrolled.webp","after":"a/B1-ALL/en-mobile-scrolled.webp","ws":[390,844],"bs":[390,844]},{"name":"en-tablet-top","label":"English, tablet 768, top of page","before":"b/en-tablet-top.webp","after":"a/B1-ALL/en-tablet-top.webp","ws":[768,1024],"bs":[768,1024]},{"name":"en-desktop-inner-documents","label":"English, desktop 1440, Documents page","before":"b/en-desktop-inner-documents.webp","after":"a/B1-ALL/en-desktop-inner-documents.webp","ws":[1440,900],"bs":[1440,900]},{"name":"ar-mobile-menu-open","label":"Arabic, phone 390, menu open","before":"b/ar-mobile-menu-open.webp","after":"a/B1-ALL/ar-mobile-menu-open.webp","ws":[390,844],"bs":[390,844]},{"name":"ar-mobile-top","label":"Arabic, phone 390, top of page","before":"b/ar-mobile-top.webp","after":"a/B1-ALL/ar-mobile-top.webp","ws":[390,844],"bs":[390,844]}]}</script>
+<script>
+{
+  const SHOTS = JSON.parse(document.getElementById("shots").textContent);
+  const KEY = "ecm-b1-decisions";
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const save = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} };
+  let dec = load();
+  const ids = [...document.querySelectorAll(".issue")].map((a) => a.id.toUpperCase());
+
+  // comparison slider
+  const box = document.getElementById("cmpbox"), rng = document.getElementById("cmp");
+  rng.addEventListener("input", () => box.style.setProperty("--x", rng.value + "%"));
+
+  // screen tabs: swap the before/after pair
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const fig = (rel, size, which, label) => rel
+    ? `<figure><figcaption>${which}</figcaption><button class="zoom" type="button" data-src="img/${esc(rel)}" data-which="${which}" aria-label="${which}: open full size"><img src="img/${esc(rel)}" width="${size[0]}" height="${size[1]}" alt="${which}: ${esc(label)}" decoding="async"></button></figure>`
+    : `<figure><figcaption>${which}</figcaption><div class="none">Not on the current site: this is new.</div></figure>`;
+  document.querySelectorAll(".viewer").forEach((v) => {
+    const list = SHOTS[v.dataset.id];
+    v.addEventListener("click", (e) => {
+      const t = e.target.closest(".tab");
+      if (!t) return;
+      v.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-pressed", String(b === t)));
+      const s = list[+t.dataset.i];
+      const shape = s.ws[0] / s.ws[1] > 1.25 ? "wide" : "tall";
+      v.querySelector(".stage").innerHTML = `<div class="pair ${shape}">${fig(s.before, s.bs, "Before", s.label)}${fig(s.after, s.ws, "After", s.label)}</div>`;
+    });
+  });
+
+  // full-size view
+  const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbt = document.getElementById("lbt");
+  const bB = document.getElementById("lbBefore"), bA = document.getElementById("lbAfter");
+  let pairSrc = {};
+  const show = (which) => {
+    lbImg.src = pairSrc[which]; lbImg.alt = which + ": " + pairSrc.label;
+    lbt.textContent = which + ": " + pairSrc.label;
+    bB.setAttribute("aria-pressed", String(which === "Before")); bA.setAttribute("aria-pressed", String(which === "After"));
+    bB.disabled = !pairSrc.Before;
+  };
+  document.addEventListener("click", (e) => {
+    const z = e.target.closest(".zoom");
+    if (!z) return;
+    const p = z.closest(".pair");
+    const get = (w) => p.querySelector(`.zoom[data-which="${w}"]`)?.dataset.src || null;
+    pairSrc = { Before: get("Before"), After: get("After"), label: z.querySelector("img").alt.replace(/^(Before|After): /, "") };
+    show(z.dataset.which);
+    lb.showModal();
+  });
+  bB.addEventListener("click", () => show("Before"));
+  bA.addEventListener("click", () => show("After"));
+  document.getElementById("lbClose").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+  lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft" && pairSrc.Before) show("Before"); if (e.key === "ArrowRight") show("After"); });
+
+  // decisions
+  const tally = document.getElementById("tally");
+  const word = { approve: "Approve", hold: "Hold", reject: "Reject" };
+  const render = () => {
+    for (const id of ids) for (const v of ["approve", "hold", "reject"]) { const r = document.getElementById(`d-${id}-${v}`); if (r) r.checked = dec[id] === v; }
+    const n = (v) => ids.filter((id) => dec[id] === v).length;
+    const done = n("approve") + n("hold") + n("reject");
+    tally.innerHTML = done ? `<b>${n("approve")}</b> approved, <b>${n("hold")}</b> on hold, <b>${n("reject")}</b> rejected, ${ids.length - done} not decided` : `No decisions yet: ${ids.length} proposals to review.`;
+    filter(current);
+  };
+  document.addEventListener("change", (e) => {
+    const r = e.target;
+    if (!r.name?.startsWith("d-")) return;
+    dec[r.name.slice(2)] = r.value; save(dec); render();
+  });
+  document.getElementById("clear").addEventListener("click", () => { dec = {}; save(dec); render(); });
+  const text = () => {
+    const pick = (v) => ids.filter((id) => dec[id] === v).join(", ") || "none";
+    return `ECM+ Batch 1 decisions\nApprove: ${pick("approve")}\nHold: ${pick("hold")}\nReject: ${pick("reject")}\nNot decided: ${ids.filter((id) => !dec[id]).join(", ") || "none"}`;
+  };
+  const cp = document.getElementById("cp");
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(text()); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy decisions"), 1800); }
+    catch { const t = document.getElementById("cpText"); t.value = text(); cp.showModal(); t.select(); }
+  });
+  document.getElementById("cpClose").addEventListener("click", () => cp.close());
+
+  // filters
+  let current = "all";
+  const filter = (f) => {
+    current = f;
+    document.querySelectorAll(".filters button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+    document.querySelectorAll(".issue").forEach((a) => { a.hidden = f === "all" ? false : f === "open" ? !!dec[a.id.toUpperCase()] : a.dataset.p !== f; });
+  };
+  document.querySelector(".filters").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) filter(b.dataset.f); });
+  render();
+}
+</script>
+</body>
+</html>

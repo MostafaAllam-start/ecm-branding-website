@@ -3,7 +3,7 @@
 // Arabic follows the deck's glossary; Latin names sit inside <bdi>.
 // Ported from scripts/subpages-content.mjs (original untouched).
 
-export const MODULES = ["documents", "correspondence", "processes", "meetings"];
+export const MODULES = ["documents", "correspondence", "processes", "meetings", "support-portal"];
 
 import { bi, localize, withLangs } from "@/i18n";
 import type { Lang } from "@/lib/site";
@@ -35,6 +35,7 @@ export const GLYPHS: Record<string, string> = {
   correspondence: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   processes: '<rect x="8" y="2.5" width="8" height="5" rx="1.2"/><path d="M12 7.5v2M12 9.5l3 3-3 3-3-3z"/><path d="M9 12.5H5.5v4M15 12.5h3.5v4"/><rect x="2.5" y="16.5" width="6" height="5" rx="1.2"/><rect x="15.5" y="16.5" width="6" height="5" rx="1.2"/>',
   meetings: '<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13 14.6a5 5 0 0 1 8.5 5.4"/>',
+  "support-portal": '<path d="M3.5 7.5a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1V10a2 2 0 0 0 0 4v2.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V14a2 2 0 0 0 0-4z"/><path d="M7.5 10.5h5M7.5 13.5h3.5M15.5 7v10"/>',
 };
 
 // Services shown on the module pages; logo files are the approved marks in assets/brands/.
@@ -55,7 +56,7 @@ export const SERVICES: Record<string, ServiceDef> = {
   powerpoint: { name: "PowerPoint", logo: "brands/microsoft-powerpoint.svg" },
   sap: { name: "SAP", logo: "brands/sap.svg", wide: true },
   odoo: { name: "Odoo", logo: "brands/odoo.svg", wide: true },
-  whatsapp: { name: bi("WhatsApp", "واتساب"), logo: "brands/whatsapp.svg" },
+  whatsapp: { name: bi("WhatsApp", "WhatsApp"), logo: "brands/whatsapp.svg" },
   sms: { name: bi("SMS", "الرسائل النصية"), glyph: '<path d="M12 4.5c4.7 0 8.5 3 8.5 6.7S16.7 18 12 18c-1 0-2-.1-2.9-.4L5 19.5l1-3.5c-1.6-1.2-2.5-2.9-2.5-4.8C3.5 7.5 7.3 4.5 12 4.5z"/><path d="M8.5 11.3h.01M12 11.3h.01M15.5 11.3h.01" stroke-width="2.6"/>' },
   email: { name: bi("Email", "البريد الإلكتروني"), glyph: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>' },
   nafath: { name: bi("Nafath", "نفاذ"), logo: "brands/nafath.png", wide: true },
@@ -79,7 +80,7 @@ export const UI: Record<Lang, UiStrings> = withLangs({
     demo: "Request a demo",
     explore: "Explore the suite",
     ctaTitle: "See ECM+ with your organization’s own scenarios.",
-    ctaText: "Our team arranges a demo in Arabic or English, focused on the modules that matter to your organization.",
+    ctaText: "Our team arranges a demo, focused on the modules that matter to your organization.",
     ctaEyebrow: "Next step",
     supportCentre: "Support centre",
     ctaApp: {
@@ -107,7 +108,7 @@ export const UI: Record<Lang, UiStrings> = withLangs({
     demo: "اطلب عرضًا تجريبيًا",
     explore: "استكشف المنظومة",
     ctaTitle: "شاهدوا منظومة <bdi>ECM+</bdi> وفق سيناريوهات المؤسسة الخاصة بكم.",
-    ctaText: "يرتّب فريقنا عرضًا تجريبيًا بالعربية أو الإنجليزية، يركّز على الأنظمة التي تهمّ مؤسستكم.",
+    ctaText: "يرتّب فريقنا عرضًا تجريبيًا، يركّز على الأنظمة التي تهمّ مؤسستكم.",
     ctaEyebrow: "الخطوة التالية",
     supportCentre: "مركز الدعم",
     ctaApp: {
@@ -181,7 +182,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
         ["صلاحيات الوصول إلى المجلدات", "9 أنواع من الصلاحيات لكل مجلد، من العرض والطباعة إلى «العرض دون علامة مائية»."],
         ["سجل الإصدارات", "يحتفظ كل ملف بسجل إصداراته كاملًا، ويمكن استعادة أي إصدار أو تنزيله."],
         ["قواعد الاحتفاظ", "تُنفَّذ عمليات الحذف أو التنبيه وفق جداول زمنية محددة، مع سجل لكل عملية تنفيذ."],
-        ["الوثائق المقفلة", "لا تُفتح الوثيقة المقفلة إلا برمز تحقق لمرة واحدة يُرسَل عبر البريد الإلكتروني أو الرسائل النصية أو واتساب، ويبقى محتواها محجوبًا في نتائج البحث."],
+        ["الوثائق المقفلة", "لا تُفتح الوثيقة المقفلة إلا برمز تحقق لمرة واحدة يُرسَل عبر البريد الإلكتروني أو الرسائل النصية أو WhatsApp، ويبقى محتواها محجوبًا في نتائج البحث."],
         ["التقارير", "يتيح مصمم التقارير إعداد تقارير متكاملة وتصديرها بصيغ <bdi>PDF</bdi> و<bdi>Word</bdi> و<bdi>Excel</bdi>."],
       ],
       howTitle: "مسار الوثيقة في الأرشيف",
@@ -411,6 +412,85 @@ const PAGE_SOURCES: Record<string, PageSource> = {
     },
   },
 
+  // The Support Portal: where ECM+ customers and partners reach the ECM+ team. Every line
+  // comes from the portal's own feature lists (customer-features.ts, partner-features.ts) and
+  // the home page's Client portal section.
+  "support-portal": {
+    code: "SP",
+    photo: "p09-support",
+    services: [],
+    en: {
+      name: "Support Portal",
+      short: "Support Portal",
+      verb: "Support",
+      line: "Open and track support tickets, and find licenses, updates and documentation in one place.",
+      metaTitle: "Support Portal for Clients and Partners — ECM Plus",
+      description: "Clients and partners open and track support tickets, get help from an AI support assistant, and find licenses, projects, updates and documentation in one portal.",
+      h1: "Every support request reaches your team and is followed to resolution.",
+      lead: "One portal that brings clients and partners together around your products and services.",
+      overviewTitle: "One portal that brings clients and partners together",
+      overview: [
+        "Your support team creates portal accounts for each organization, and everyone gets the tools that suit their role.",
+        "Partners also find a Developer & Integration Center, with API documentation, SDKs and sandbox environments, as well as learning paths that lead to certification.",
+      ],
+      capabilities: [
+        ["Support Ticket Management", "Create, track, prioritize, escalate and reopen support tickets, with attachments, technical logs, communication history, automated assignment and SLA tracking."],
+        ["AI-Powered Support Assistant", "Intelligent chatbot, guided and automated troubleshooting, semantic search, suggested solutions, ticket classification and escalation to technical support engineers."],
+        ["Intelligent Dashboard", "One overview of support tickets, KPIs, projects, license status, pending requests, SLA compliance and important notifications."],
+        ["Knowledge & Documentation Center", "Searchable user manuals, administration guides, installation guides, FAQs, troubleshooting articles and configuration documentation for your products."],
+        ["License & Subscription Management", "Clients view what they are licensed for, request renewals and upgrades, monitor expiration dates and check their support entitlements. Partners also request and activate licenses and manage demo licenses."],
+        ["Client & Project Management", "Clients follow their implementation project, while partners register clients and manage their projects: milestones, deployment environments, installed versions, activated modules and support cases."],
+        ["Software Downloads & Release Notes", "Product updates, security patches, hotfixes, release notes and version compatibility information, plus installation packages and product roadmaps for partners."],
+        ["Developer & Integration Center", "Partners get API documentation, Swagger, SDKs, Postman collections, authentication guides, integration examples, sandbox environments and technical testing resources."],
+        ["Training & Certification", "Online courses, recorded demonstrations, technical workshops and learning paths. Partners also take assessments and certification exams and track their competencies."],
+        ["Communication & Collaboration", "Clients and partners contact your team directly, use live chat, book remote support sessions, read announcements and send suggestions, complaints, feature requests and product feedback. Partners can also schedule meetings and join community forums."],
+      ],
+      howTitle: "How a support request is handled",
+      steps: [
+        ["Sign in", "Your support team creates each organization’s accounts, then users sign in to get started."],
+        ["Submit", "Describe the issue, attach files and send it to the support team."],
+        ["Get guidance", "The AI support assistant offers guided troubleshooting and suggested solutions, and escalates to technical support engineers."],
+        ["Track", "The ticket moves from Open to In progress, with every reply kept in one thread and its SLA tracked."],
+        ["Resolve", "The ticket is closed once the issue is resolved, and it can be reopened if the issue returns."],
+      ],
+    },
+    ar: {
+      name: "بوابة الدعم",
+      short: "بوابة الدعم",
+      verb: "دعم",
+      line: "فتح تذاكر الدعم ومتابعتها، والوصول إلى التراخيص والتحديثات والتوثيق في مكان واحد.",
+      metaTitle: "بوابة دعم العملاء والشركاء — ECM Plus",
+      description: "يفتح العملاء والشركاء تذاكر الدعم ويتابعونها، ويستعينون بمساعد الدعم بالذكاء الاصطناعي، ويجدون التراخيص والمشاريع والتحديثات والتوثيق في بوابة واحدة.",
+      h1: "يصل كل طلب دعم إلى فريقكم، ويُتابَع حتى حلّه.",
+      lead: "بوابة واحدة تجمع العملاء والشركاء حول منتجاتكم وخدماتكم.",
+      overviewTitle: "بوابة واحدة تجمع العملاء والشركاء",
+      overview: [
+        "يُنشئ فريق الدعم لديكم حسابات البوابة لكل مؤسسة، فيجد كل مستخدم الأدوات التي تناسب دوره.",
+        "ويجد الشركاء كذلك مركزًا للمطورين والتكامل، مع توثيق واجهات البرمجة وحزم التطوير وبيئات الاختبار المعزولة، إضافةً إلى مسارات تعلّم تنتهي بشهادات.",
+      ],
+      capabilities: [
+        ["إدارة تذاكر الدعم", "إنشاء تذاكر الدعم ومتابعتها وتحديد أولوياتها وتصعيدها وإعادة فتحها، مع المرفقات والسجلات التقنية وسجل المراسلات والإسناد الآلي وتتبّع اتفاقيات مستوى الخدمة."],
+        ["مساعد الدعم بالذكاء الاصطناعي", "روبوت محادثة ذكي، وإرشاد وتشخيص آلي للأعطال، وبحث دلالي، وحلول مقترحة، وتصنيف للتذاكر، وتصعيد إلى مهندسي الدعم الفني."],
+        ["لوحة المعلومات الذكية", "نظرة موحّدة على تذاكر الدعم ومؤشرات الأداء والمشاريع وحالة التراخيص والطلبات المعلّقة والالتزام باتفاقيات مستوى الخدمة والإشعارات المهمة."],
+        ["مركز المعرفة والتوثيق", "أدلة المستخدم والإدارة والتثبيت والأسئلة الشائعة ومقالات حل المشكلات ووثائق الإعداد الخاصة بمنتجاتكم، مع إمكانية البحث فيها."],
+        ["إدارة التراخيص والاشتراكات", "يطّلع العملاء على تراخيصهم، ويطلبون التجديد والترقية، ويراقبون تواريخ الانتهاء، ويعرفون استحقاقات الدعم. كما يطلب الشركاء التراخيص ويفعّلونها ويديرون التراخيص التجريبية."],
+        ["إدارة العملاء والمشاريع", "يتابع العملاء مشاريع التنفيذ الخاصة بهم، ويسجّل الشركاء عملاءهم ويديرون مشاريعهم: المراحل وبيئات النشر والإصدارات المثبّتة والأنظمة المفعّلة وحالات الدعم."],
+        ["تنزيل التحديثات وملاحظات الإصدارات", "تحديثات المنتج والتحديثات الأمنية والإصلاحات العاجلة وملاحظات الإصدارات ومعلومات التوافق، إضافةً إلى حزم التثبيت وخرائط طريق المنتج للشركاء."],
+        ["مركز المطورين والتكامل", "يجد الشركاء توثيق واجهات البرمجة وSwagger وحزم التطوير ومجموعات Postman وأدلة المصادقة وأمثلة التكامل وبيئات الاختبار المعزولة وموارد الاختبار التقني."],
+        ["التدريب والشهادات", "دورات عبر الإنترنت، وعروض مسجّلة، وورش عمل تقنية، ومسارات تعلّم. كما يخضع الشركاء للتقييمات واختبارات الشهادات ويتابعون كفاءاتهم."],
+        ["التواصل والتعاون", "يتواصل العملاء والشركاء مع فريقكم مباشرةً عبر المحادثة الفورية وجلسات الدعم عن بُعد، ويتابعون أحدث الإعلانات، ويشاركونكم اقتراحاتهم وشكاواهم وآراءهم في المنتج وطلباتهم لمزايا جديدة. كما يمكن للشركاء جدولة الاجتماعات والانضمام إلى منتديات المجتمع."],
+      ],
+      howTitle: "مسار طلب الدعم",
+      steps: [
+        ["الدخول", "يُنشئ فريق الدعم لديكم حسابات كل مؤسسة، ثم يسجّل المستخدمون الدخول للبدء."],
+        ["التقديم", "تُوصف المشكلة وتُرفق الملفات، ثم تُرسَل إلى فريق الدعم."],
+        ["الإرشاد", "يقدّم مساعد الدعم بالذكاء الاصطناعي إرشادًا لحل المشكلات وحلولًا مقترحة، ويصعّد الطلب إلى مهندسي الدعم الفني."],
+        ["المتابعة", "تنتقل التذكرة من «مفتوحة» إلى «قيد المعالجة»، وتُحفظ جميع الردود في سلسلة واحدة مع تتبّع اتفاقية مستوى الخدمة."],
+        ["الحل", "تُغلق التذكرة بعد حل المشكلة، ويمكن إعادة فتحها إذا عادت المشكلة."],
+      ],
+    },
+  },
+
   about: {
     photo: "p07-headquarters",
     en: {
@@ -427,7 +507,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
         "The suite brings document management, official correspondence, process automation and meeting management together in one bilingual environment.",
       ],
       suiteLabel: "The suite",
-      suiteTitle: "4 integrated modules",
+      suiteTitle: "5 integrated modules",
       valuesLabel: "Approach",
       valuesTitle: "How the suite serves organizations",
       values: [
@@ -443,12 +523,9 @@ const PAGE_SOURCES: Record<string, PageSource> = {
       partner: "CTC MENA is the exclusive agent of ECM Plus and is responsible for the Arabization of the suite.",
       supportLabel: "Support",
       supportTitle: "Support from the ECM+ team",
-      support: "The ECM+ support team creates client portal accounts for each organization. Teams open support tickets and follow them to resolution, in Arabic or English.",
+      support: "The ECM+ support team creates client portal accounts for each organization. Teams open support tickets and follow them to resolution.",
       supportLinks: [
         ["/support/login", "Sign in to the client portal"],
-        ["/support/tickets/new", "Submit a support ticket"],
-        ["/support/tickets", "Track your tickets"],
-        ["/support/suggestions", "Submit a suggestion or complaint"],
       ],
     },
     ar: {
@@ -465,7 +542,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
         "وتجمع المنظومة إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات وإدارة الاجتماعات في بيئة واحدة ثنائية اللغة.",
       ],
       suiteLabel: "المنظومة",
-      suiteTitle: "4 أنظمة متكاملة",
+      suiteTitle: "5 أنظمة متكاملة",
       valuesLabel: "النهج",
       valuesTitle: "كيف تخدم المنظومة المؤسسات",
       values: [
@@ -481,12 +558,9 @@ const PAGE_SOURCES: Record<string, PageSource> = {
       partner: "<bdi>CTC MENA</bdi> الوكيل الحصري لشركة <bdi>ECM Plus</bdi>، والمسؤولة عن تعريب المنظومة.",
       supportLabel: "الدعم",
       supportTitle: "الدعم من فريق <bdi>ECM+</bdi>",
-      support: "يُنشئ فريق دعم <bdi>ECM+</bdi> حسابات بوابة العملاء لكل مؤسسة، وتفتح فرقكم تذاكر الدعم وتتابعها حتى حلّها بالعربية أو الإنجليزية.",
+      support: "يُنشئ فريق دعم <bdi>ECM+</bdi> حسابات بوابة العملاء لكل مؤسسة، وتفتح فرقكم تذاكر الدعم وتتابعها حتى حلّها.",
       supportLinks: [
         ["/support/login?lang=ar", "الدخول إلى بوابة العملاء"],
-        ["/support/tickets/new?lang=ar", "تقديم تذكرة دعم"],
-        ["/support/tickets?lang=ar", "متابعة التذاكر"],
-        ["/support/suggestions?lang=ar", "تقديم اقتراح أو شكوى"],
       ],
     },
   },
@@ -542,7 +616,7 @@ const WORK_SOURCES: Record<string, Record<"en" | "ar", Record<string, string>>> 
     },
     ar: {
       email: "إشعارات بالبريد الإلكتروني ضمن خطوات الإجراء.",
-      whatsapp: "إشعارات واتساب ضمن خطوات الإجراء.",
+      whatsapp: "إشعارات WhatsApp ضمن خطوات الإجراء.",
       sap: "تبادل البيانات مع <bdi>SAP</bdi> خلال سير العمل.",
       odoo: "تبادل البيانات مع <bdi>Odoo</bdi> خلال سير العمل.",
       systems: "تبادل البيانات مع أنظمة مؤسستكم خلال سير العمل.",
@@ -580,12 +654,14 @@ export const PORTICO_NAMES: Record<Lang, Record<string, Partial<PageCopy>>> = wi
     correspondence: { name: "Administrative Communications: Incoming and Outgoing", short: "Administrative Communications", metaTitle: "Administrative Communications: Incoming and Outgoing (CMS) — ECM Plus" },
     processes: { name: "Business Process Automation and Workflow", short: "Business Process Automation", metaTitle: "Business Process Automation and Workflow (BPM) — ECM Plus" },
     meetings: { name: "Board and Committee Management", short: "Board and Committee Management", metaTitle: "Board and Committee Management (MMS) — ECM Plus" },
+    "support-portal": { name: "Support Portal for Clients and Partners", short: "Support Portal" },
   },
   ar: {
     documents: { name: "إدارة الوثائق والأرشفة الإلكترونية", short: "إدارة الوثائق", metaTitle: "إدارة الوثائق والأرشفة الإلكترونية (DMS) — ECM Plus" },
     correspondence: { name: "الاتصالات الإدارية: الصادر والوارد", short: "الاتصالات الإدارية", metaTitle: "الاتصالات الإدارية: الصادر والوارد (CMS) — ECM Plus" },
     processes: { name: "أتمتة الإجراءات وسير العمل", short: "أتمتة الإجراءات", metaTitle: "أتمتة الإجراءات وسير العمل (BPM) — ECM Plus" },
     meetings: { name: "إدارة المجالس واللجان", short: "إدارة المجالس واللجان", metaTitle: "إدارة المجالس واللجان (MMS) — ECM Plus" },
+    "support-portal": { name: "بوابة دعم العملاء والشركاء", short: "بوابة الدعم" },
   },
 });
 // The app window in Portico's closing panel keeps short labels, as in the design demo.

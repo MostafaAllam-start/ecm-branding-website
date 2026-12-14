@@ -1,7 +1,10 @@
 import { homePath, pagePath, withBase, type Lang } from "@/lib/site";
 
+/** `current` on the "page not found" screens: the language menu then leads to each home page. */
+export const NOT_FOUND = "page-not-found";
+
 /** "documents/" style targets: a page under the language's home. */
-const PAGE_TARGET = /^([a-z]+)\/$/;
+const PAGE_TARGET = /^([a-z]+(?:-[a-z]+)*)\/$/;
 
 /**
  * Resolves the link targets written in the shell dictionaries for a given page.

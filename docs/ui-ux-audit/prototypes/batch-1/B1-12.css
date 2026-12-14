@@ -1,0 +1,13 @@
+/* B1-12 Where the company's contact details belong (placeholder: the details are not on the site). */
+.footer-contact {
+  margin-block-start: 22px;
+  padding: 14px 16px;
+  max-inline-size: 34ch;
+  border: 1px dashed rgba(232, 184, 74, .6);
+  border-radius: 8px;
+  color: #E6E8EC;
+  font-size: .875rem;
+  line-height: 1.6;
+}
+.footer-contact strong { display: block; color: #E8B84A; font-weight: 600; }
+.footer-contact span { display: block; color: #C9CFD8; }

@@ -16,7 +16,7 @@ export interface ShellDict {
   lang: Lang;
   dir: "ltr" | "rtl";
   skip: string;
-  notice: { badge: string; text: string; link: string };
+  notice: { badge: string; text: string; link: string; aria: string; close: string };
   header: {
     homeAria: string;
     darkMode: string;
@@ -40,6 +40,8 @@ export interface ShellDict {
     customerPortal: { label: string; href: string };
     cta: string;
   };
+  /** The "page not found" screen. */
+  notFound: { title: string; text: string; home: string };
   footer: {
     tagline: string;
     ctc: { alt: string; text: string };
@@ -64,6 +66,8 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
       badge: "New",
       text: "ECM+ enters the Iraqi market from ITEX Iraq 2026 in Baghdad",
       link: "Details",
+      aria: "Announcement",
+      close: "Dismiss announcement",
     },
     header: {
       homeAria: "ECM+ Business Suite, home page",
@@ -71,7 +75,7 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
       menu: "Menu",
       navAria: "Main navigation",
       suite: "Suite",
-      modulesHeading: "Modules",
+      modulesHeading: "The suite",
       exploreSuite: "Explore the suite",
       solutions: "Solutions",
       capture: {
@@ -91,8 +95,13 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
       news: "News",
       supportPortal: "Support Portal",
       partnerPortal: { label: "Partner Portal", href: PARTNER_PORTAL || "/support/partner-login" },
-      customerPortal: { label: "Customer Portal", href: CUSTOMER_PORTAL || "/support/login" },
+      customerPortal: { label: "Client Portal", href: CUSTOMER_PORTAL || "/support/login" },
       cta: "Request a demo",
+    },
+    notFound: {
+      title: "Page not found",
+      text: "The page you asked for isn't on this site. It may have moved, or the link may be out of date.",
+      home: "Go to the home page",
     },
     footer: {
       tagline: "A unified suite for the management of documents, correspondence, processes and meetings.",
@@ -106,6 +115,7 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
             { href: "correspondence/", label: "Administrative Communications" },
             { href: "processes/", label: "Business Process Automation" },
             { href: "meetings/", label: "Board and Committee Management" },
+            { href: "support-portal/", label: "Support Portal" },
           ],
         },
         { title: "Solutions", links: [{ href: "capture/", label: "Document Capture" }, { href: "chat/", label: "Chat with Your Documents" }] },
@@ -133,32 +143,19 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
           ],
         },
         {
-          title: "Client portal",
-          links: [
-            { href: "/support", label: "Support centre" },
-            { href: "/support/login", label: "Sign in to the client portal" },
-            { href: "/support/tickets/new", label: "Submit a support ticket" },
-            { href: "/support/tickets", label: "Track your tickets" },
-            { href: "/support/suggestions", label: "Submit a suggestion or complaint" },
-          ],
-        },
-        {
           title: "Company",
           links: [
             { href: "about/", label: "About ECM Plus" },
             { href: "#news", label: "News" },
             { href: "https://ctcmena.com", label: "CTC MENA, exclusive agent", rel: "noopener" },
             { href: "#contact", label: "Contact" },
-            { href: "/privacy", label: "Privacy" },
-            { href: "/terms", label: "Terms" },
           ],
         },
       ],
       copyright: "© 2026 ECM Plus. All rights reserved.",
-      legal: [
-        { href: "/privacy", label: "Privacy" },
-        { href: "/terms", label: "Terms" },
-      ],
+      // Privacy and Terms come back here once those pages exist. The support app's ticket and
+      // suggestion screens are not part of this site, so the footer no longer links to them.
+      legal: [],
     },
   },
   ar: {
@@ -169,6 +166,8 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
       badge: "جديد",
       text: "<bdi>ECM+</bdi> تنطلق إلى السوق العراقي من معرض <bdi>ITEX Iraq 2026</bdi> في بغداد",
       link: "التفاصيل",
+      aria: "إعلان",
+      close: "إغلاق الإعلان",
     },
     header: {
       homeAria: "ECM+ Business Suite — الصفحة الرئيسية",
@@ -176,7 +175,7 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
       menu: "القائمة",
       navAria: "التنقل الرئيسي",
       suite: "المنظومة",
-      modulesHeading: "الأنظمة",
+      modulesHeading: "المنظومة",
       exploreSuite: "استكشف المنظومة",
       solutions: "الحلول",
       capture: {
@@ -199,6 +198,11 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
       customerPortal: { label: "بوابة العملاء", href: CUSTOMER_PORTAL ? `${CUSTOMER_PORTAL}${CUSTOMER_PORTAL.includes("?") ? "&" : "?"}lang=ar` : "/ar/support/login" },
       cta: "اطلب عرضًا تجريبيًا",
     },
+    notFound: {
+      title: "الصفحة غير موجودة",
+      text: "الصفحة التي طلبتها غير موجودة على هذا الموقع. ربما نُقلت، أو أن الرابط قديم.",
+      home: "الانتقال إلى الصفحة الرئيسية",
+    },
     footer: {
       tagline: "منظومة موحّدة لإدارة الوثائق والمراسلات والإجراءات والاجتماعات.",
       ctc: { alt: "CTC MENA، الوكيل الحصري", text: "الوكيل الحصري والمسؤولة عن تعريب المنتج." },
@@ -211,6 +215,7 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
             { href: "correspondence/", label: "الاتصالات الإدارية" },
             { href: "processes/", label: "أتمتة الإجراءات" },
             { href: "meetings/", label: "إدارة المجالس واللجان" },
+            { href: "support-portal/", label: "بوابة الدعم" },
           ],
         },
         { title: "الحلول", links: [{ href: "capture/", label: "التقاط الوثائق" }, { href: "chat/", label: "الدردشة مع وثائقكم" }] },
@@ -238,32 +243,17 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
           ],
         },
         {
-          title: "بوابة العملاء",
-          links: [
-            { href: "/support?lang=ar", label: "مركز الدعم" },
-            { href: "/support/login?lang=ar", label: "الدخول إلى بوابة العملاء" },
-            { href: "/support/tickets/new?lang=ar", label: "تقديم تذكرة دعم" },
-            { href: "/support/tickets?lang=ar", label: "متابعة التذاكر" },
-            { href: "/support/suggestions?lang=ar", label: "تقديم اقتراح أو شكوى" },
-          ],
-        },
-        {
           title: "الشركة",
           links: [
             { href: "about/", label: "عن <bdi>ECM Plus</bdi>" },
             { href: "#news", label: "الأخبار" },
-            { href: "https://ctcmena.com", label: "<bdi>CTC MENA</bdi>، الوكيل الحصري", rel: "noopener" },
+            { href: "https://ctcmena.com", label: "<bdi>CTC MENA</bdi> الوكيل الحصري", rel: "noopener" },
             { href: "#contact", label: "تواصل معنا" },
-            { href: "/privacy", label: "الخصوصية" },
-            { href: "/terms", label: "الشروط" },
           ],
         },
       ],
       copyright: "© 2026 <bdi>ECM Plus</bdi>. جميع الحقوق محفوظة.",
-      legal: [
-        { href: "/privacy", label: "الخصوصية" },
-        { href: "/terms", label: "الشروط" },
-      ],
+      legal: [],
     },
   },
 };

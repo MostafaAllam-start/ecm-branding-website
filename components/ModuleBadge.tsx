@@ -1,5 +1,5 @@
-/** A module code badge (DMS, CMS, BPM, MMS) with its icon. Reused by the header menu and the sector cards. */
-const ICON: Record<string, string> = { DMS: "m-dms", CMS: "m-cms", BPM: "m-bpm", MMS: "m-mms" };
+/** A module code badge (DMS, CMS, BPM, MMS, SP) with its icon. Reused by the header menu and the sector cards. */
+const ICON: Record<string, string> = { DMS: "m-dms", CMS: "m-cms", BPM: "m-bpm", MMS: "m-mms", SP: "i-ticket" };
 
 export default function ModuleBadge({ code, className = "" }: { code: string; className?: string }) {
   const id = ICON[code];

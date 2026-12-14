@@ -1,0 +1,15 @@
+/* B1-08 Phone header controls: 44 px targets with 8 px between them
+   (Apple HIG 44 pt, Material 48 dp; WCAG 2.2 AA's 24 px minimum is already met). */
+@media (max-width: 1099.98px) {
+  .header__quick { gap: 8px; }
+  .header__quick .lang-switch,
+  .header__quick .theme-toggle,
+  .nav-toggle { min-block-size: 44px; }
+  .header__quick .theme-toggle,
+  .nav-toggle { min-inline-size: 44px; }
+}
+
+/* Footer links on touch-size screens: 44 px rows instead of ~32 px. */
+@media (max-width: 1099.98px) {
+  .site-footer .footer__col a { display: inline-block; padding-block: 6px; }
+}

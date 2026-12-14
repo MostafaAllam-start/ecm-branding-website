@@ -1,4 +1,5 @@
 import { LANGS, LANG_NAMES, homePath, pagePath, withBase, type Lang } from "@/lib/site";
+import { NOT_FOUND } from "./links";
 
 const LABEL: Record<Lang, string> = { en: "Language", ar: "اللغة", fr: "Langue", de: "Sprache" };
 
@@ -12,13 +13,14 @@ export default function LangSwitch({ lang, current }: { lang: Lang; current: str
   return (
     <details className="lang-menu">
       <summary className="lang-switch" aria-label={`${LABEL[lang]}: ${LANG_NAMES[lang]}`}>
+        <svg className="icon lang-menu__globe" aria-hidden="true" focusable="false"><use href="#i-globe" /></svg>
         <span lang={lang}>{LANG_NAMES[lang]}</span>
         <svg className="icon lang-menu__chev" aria-hidden="true" focusable="false"><use href="#i-chev" /></svg>
       </summary>
       <ul className="lang-menu__list">
         {LANGS.map((to) => (
           <li key={to}>
-            <a href={withBase(current === "home" ? homePath(to) : pagePath(to, current))} lang={to} hrefLang={to} aria-current={to === lang ? "true" : undefined}>
+            <a href={withBase(current === "home" || current === NOT_FOUND ? homePath(to) : pagePath(to, current))} lang={to} hrefLang={to} aria-current={to === lang ? "true" : undefined}>
               {LANG_NAMES[to]}
             </a>
           </li>

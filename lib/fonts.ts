@@ -9,7 +9,7 @@ export const manrope = Manrope({
 
 export const readex = Readex_Pro({
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--nf-readex",
 });

@@ -1,0 +1,12 @@
+/* B1-06 Phone and tablet menu: an opaque sheet, so the hero headline no longer shows
+   through the menu items, and a scrim that dims the page below it (the menu reads as a
+   layer, and the page underneath is clearly not part of it). */
+@media (max-width: 1099.98px) {
+  .header__panel {
+    background: var(--header-bg) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 0 0 100vmax rgba(21, 26, 34, .55);
+    clip-path: inset(0 -100vmax -100vmax -100vmax);
+  }
+}

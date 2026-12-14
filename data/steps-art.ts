@@ -54,6 +54,8 @@ const calendar = (x, y, w, h, hi = 5, cols = 4, rowsN = 2) => {
   return s;
 };
 const checkRow = (x, y, x2, done, lineC = "doc l") => (done ? rect(x, y - 4.5, 9, 9, "a t", 2) + tick(x + 4.5, y, 1.05) : rect(x, y - 4.5, 9, 9, "p", 2)) + line(x + 15, y, x2, y, lineC);
+// A support ticket: a card with a notch cut into each side.
+const ticket = (x, y, w, h, c = "doc f") => path(`M${f(x + 2.5)} ${f(y)}H${f(x + w - 2.5)}a2.5 2.5 0 0 1 2.5 2.5V${f(y + h / 2 - 5)}a5 5 0 0 0 0 10V${f(y + h - 2.5)}a2.5 2.5 0 0 1-2.5 2.5H${f(x + 2.5)}a2.5 2.5 0 0 1-2.5-2.5V${f(y + h / 2 + 5)}a5 5 0 0 0 0-10V${f(y + 2.5)}a2.5 2.5 0 0 1 2.5-2.5z`, c);
 // Window / panel chrome: a slate title bar over a paper body.
 const window_ = (x, y, w, h, bar = 10) => rect(x, y, w, h, "p", 3) + path(`M${f(x)} ${f(y + bar)}V${f(y + 3)}a3 3 0 0 1 3-3h${f(w - 6)}a3 3 0 0 1 3 3v${f(bar - 3)}z`, "dev f") + circle(x + 6, y + bar / 2, 1.2, "dev s") + circle(x + 11, y + bar / 2, 1.2, "dev s") + circle(x + 16, y + bar / 2, 1.2, "dev s");
 
@@ -149,6 +151,27 @@ export const STEP_ART: Record<string, string[]> = {
     rect(22, 6, 60, 68, "doc f", 3) + checkRow(30, 22, 62, true) + person(70, 22, 0.6) + checkRow(30, 40, 62, false) + person(70, 40, 0.6) + checkRow(30, 58, 62, false) + person(70, 58, 0.6)
       + person(98, 40, 1.2) + clock(98, 62, 8),
   ],
+  "support-portal": [
+    // Sign in: the portal's sign-in card, and the lock that keeps each organization's account.
+    window_(18, 8, 58, 64) + person(47, 33, 1.15) + rect(29, 47, 36, 7, "p", 1.5) + line(32, 50.5, 46, 50.5, "m") + rect(29, 58, 36, 8, "g", 4)
+      + shield(96, 42, 11) + circle(96, 40, 2.2, "g") + line(96, 42.2, 96, 47, "gs w"),
+    // Submit: a ticket with a file clipped to it goes to the support team.
+    ticket(14, 22, 58, 36) + rows(22, 50, [32, 40, 48]) + line(58, 25, 58, 55, "doc l d")
+      + path("M62 16v14a3.5 3.5 0 0 0 7 0V13a2.3 2.3 0 0 0-4.6 0v15", "a w")
+      + path("M77 40h11m-3-3l3 3-3 3", "a") + person(102, 44, 1.15),
+    // Get guidance: the AI assistant answers with a suggested solution.
+    rect(14, 10, 58, 24, "a t", 7) + path("M24 34l-3 7 9-7", "a t") + line(23, 19, 60, 19, "a") + line(23, 26, 50, 26, "a") + sparkle(72, 10, 6) + sparkle(80.5, 19, 2.6)
+      + rect(48, 44, 58, 22, "doc f", 7) + path("M96 66l3 7-9-7", "doc f") + rows(57, 96, [52, 58]),
+    // Track: the ticket's statuses, done, in progress and to come, with the SLA clock.
+    rect(26, 8, 48, 13, "doc f", 6.5) + circle(34, 14.5, 2.4, "g") + line(41, 14.5, 66, 14.5, "doc l") + line(50, 21, 50, 33.5)
+      + rect(26, 33.5, 48, 13, "a t", 6.5) + circle(34, 40, 2.4, "a") + line(41, 40, 66, 40, "m") + line(50, 46.5, 50, 59, "d")
+      + rect(26, 59, 48, 13, "p d", 6.5) + circle(34, 65.5, 2.4, "m d") + line(41, 65.5, 66, 65.5, "m d")
+      + badge(84, 14.5, 5.5, 0.85) + clock(98, 50, 11),
+    // Close: the resolved ticket carries the gold tick, and can be reopened (loop arrow).
+    ticket(22, 14, 64, 40) + rows(31, 60, [26, 34, 42]) + line(70, 17, 70, 51, "doc l d")
+      + badge(86, 56, 12, 1.6)
+      + path("M30 62a6.5 6.5 0 1 0 6.5 6.5m-3 3l3-3 3 3"),
+  ],
 };
 
 // Scenes whose layout reads left-to-right (rows that start at the left, a timeline).
@@ -158,4 +181,5 @@ export const MIRROR_IN_RTL: Record<string, number[]> = {
   correspondence: [0],
   processes: [1, 4],
   meetings: [2, 4],
+  "support-portal": [1, 2, 3],
 };
