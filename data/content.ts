@@ -3,7 +3,7 @@
 // Arabic follows the deck's glossary; Latin names sit inside <bdi>.
 // Ported from scripts/subpages-content.mjs (original untouched).
 
-export const MODULES = ["documents", "correspondence", "processes", "meetings"];
+export const MODULES = ["documents", "correspondence", "processes", "meetings", "support-portal"];
 
 import { bi, localize, withLangs } from "@/i18n";
 import type { Lang } from "@/lib/site";
@@ -35,6 +35,7 @@ export const GLYPHS: Record<string, string> = {
   correspondence: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   processes: '<rect x="8" y="2.5" width="8" height="5" rx="1.2"/><path d="M12 7.5v2M12 9.5l3 3-3 3-3-3z"/><path d="M9 12.5H5.5v4M15 12.5h3.5v4"/><rect x="2.5" y="16.5" width="6" height="5" rx="1.2"/><rect x="15.5" y="16.5" width="6" height="5" rx="1.2"/>',
   meetings: '<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13 14.6a5 5 0 0 1 8.5 5.4"/>',
+  "support-portal": '<path d="M3.5 7.5a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1V10a2 2 0 0 0 0 4v2.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V14a2 2 0 0 0 0-4z"/><path d="M7.5 10.5h5M7.5 13.5h3.5M15.5 7v10"/>',
 };
 
 // Services shown on the module pages; logo files are the approved marks in assets/brands/.
@@ -411,6 +412,80 @@ const PAGE_SOURCES: Record<string, PageSource> = {
     },
   },
 
+  // The Support Portal: where ECM+ customers and partners reach the ECM+ team. Every line
+  // comes from the portal's own feature lists (customer-features.ts, partner-features.ts) and
+  // the home page's Client portal section. No module code until ECM+ confirms one.
+  "support-portal": {
+    photo: "p09-support",
+    services: [],
+    en: {
+      name: "Support Portal",
+      short: "Support Portal",
+      verb: "Support",
+      line: "Open and track support tickets, and find licenses, updates and documentation in one place.",
+      metaTitle: "Support Portal for Customers and Partners — ECM Plus",
+      description: "ECM+ customers and partners open and track support tickets, get help from an AI support assistant, and find their licenses, projects, updates and documentation in one portal.",
+      h1: "Every support request reaches the ECM+ team and is followed to resolution.",
+      lead: "Through the ECM+ Support Portal, your teams submit support tickets to the ECM+ support team and follow them until resolution, in Arabic or English. The same portal holds your licenses, projects, software updates and documentation.",
+      overviewTitle: "One portal for customers and partners",
+      overview: [
+        "The ECM+ support team creates portal accounts for each organization. Customers sign in to the Customer Portal and partners to the Partner Portal, each with the features of its own role.",
+        "Partners also find the Developer & Integration Center, with API documentation, SDKs and sandbox environments, and the Partner Academy for training and certification.",
+      ],
+      capabilities: [
+        ["Support Ticket Management", "Create, track, prioritize, escalate and reopen support tickets, with attachments, technical logs, communication history and SLA tracking."],
+        ["AI-Powered Support Assistant", "Intelligent chatbot, guided troubleshooting, semantic search, suggested solutions and escalation to technical support engineers."],
+        ["Intelligent Dashboard", "One overview of your support tickets, projects, license status, pending requests, SLA status and important notifications."],
+        ["Knowledge & Documentation Center", "Searchable user manuals, administration guides, installation guides, FAQs and troubleshooting articles for DMS, BPM, CMS and MMS."],
+        ["License & Subscription Management", "View your licensed modules, request renewals and upgrades, monitor expiration dates and check your support entitlements."],
+        ["Projects & Environments", "Follow your implementation project and its milestones, and see your deployment environments, installed versions and activated modules."],
+        ["Software Downloads & Release Notes", "Access system updates, security patches, hotfixes, release notes and version compatibility information."],
+        ["Communication & Feedback", "Contact ECM+ teams directly, use live chat, book remote support sessions, read announcements and send suggestions, complaints and feature requests."],
+      ],
+      howTitle: "How a support request is handled",
+      steps: [
+        ["Sign in", "The ECM+ support team creates your organization’s accounts, and customers and partners each sign in to their own portal."],
+        ["Submit", "Describe the issue, attach files and send it to the ECM+ support team."],
+        ["Get guidance", "The AI support assistant offers guided troubleshooting and suggested solutions, and escalates to technical support engineers."],
+        ["Track", "The ticket moves from Open to In progress, with every reply kept in one thread and its SLA tracked."],
+        ["Resolve", "The ticket is closed once the issue is resolved, and it can be reopened if the issue returns."],
+      ],
+    },
+    ar: {
+      name: "بوابة الدعم",
+      short: "بوابة الدعم",
+      verb: "دعم",
+      line: "فتح تذاكر الدعم ومتابعتها، والوصول إلى التراخيص والتحديثات والتوثيق في مكان واحد.",
+      metaTitle: "بوابة الدعم للعملاء والشركاء — ECM Plus",
+      description: "يفتح العملاء والشركاء تذاكر الدعم ويتابعونها، ويستعينون بمساعد الدعم بالذكاء الاصطناعي، ويجدون تراخيصهم ومشاريعهم وتحديثاتهم والتوثيق في بوابة واحدة.",
+      h1: "يصل كل طلب دعم إلى فريق <bdi>ECM+</bdi>، ويُتابَع حتى حلّه.",
+      lead: "تتيح بوابة دعم <bdi>ECM+</bdi> لفرقكم تقديم تذاكر الدعم إلى فريق دعم <bdi>ECM+</bdi> ومتابعتها حتى الحل، بالعربية أو الإنجليزية. وتضمّ البوابة نفسها تراخيصكم ومشاريعكم وتحديثات البرمجيات والتوثيق.",
+      overviewTitle: "بوابة واحدة للعملاء والشركاء",
+      overview: [
+        "يُنشئ فريق دعم <bdi>ECM+</bdi> حسابات البوابة لكل مؤسسة. يدخل العملاء إلى بوابة العملاء والشركاء إلى بوابة الشركاء، ولكلٍّ منهما المزايا الخاصة بدوره.",
+        "ويجد الشركاء كذلك مركز المطورين والتكامل، مع توثيق واجهات البرمجة وحزم التطوير وبيئات الاختبار المعزولة، وأكاديمية الشركاء للتدريب والشهادات.",
+      ],
+      capabilities: [
+        ["إدارة تذاكر الدعم", "إنشاء تذاكر الدعم ومتابعتها وتحديد أولوياتها وتصعيدها وإعادة فتحها، مع المرفقات والسجلات التقنية وسجل المراسلات وتتبّع اتفاقيات مستوى الخدمة."],
+        ["مساعد الدعم بالذكاء الاصطناعي", "روبوت محادثة ذكي، وإرشاد لحل المشكلات، وبحث دلالي، وحلول مقترحة، وتصعيد إلى مهندسي الدعم الفني."],
+        ["لوحة المعلومات الذكية", "نظرة موحّدة على تذاكر الدعم والمشاريع وحالة التراخيص والطلبات المعلّقة وحالة اتفاقيات مستوى الخدمة والإشعارات المهمة."],
+        ["مركز المعرفة والتوثيق", "أدلة المستخدم والإدارة والتثبيت والأسئلة الشائعة ومقالات حل المشكلات لأنظمة <bdi>DMS</bdi> و<bdi>BPM</bdi> و<bdi>CMS</bdi> و<bdi>MMS</bdi>، مع إمكانية البحث فيها."],
+        ["إدارة التراخيص والاشتراكات", "الاطلاع على الأنظمة المرخّصة، وطلب التجديد والترقية، ومراقبة تواريخ الانتهاء، ومعرفة استحقاقات الدعم."],
+        ["المشاريع وبيئات العمل", "متابعة مشروع التنفيذ ومراحله، والاطلاع على بيئات النشر والإصدارات المثبّتة والأنظمة المفعّلة."],
+        ["تنزيل التحديثات وملاحظات الإصدارات", "الوصول إلى تحديثات النظام والتحديثات الأمنية والإصلاحات العاجلة وملاحظات الإصدارات ومعلومات التوافق."],
+        ["التواصل والملاحظات", "تواصل مباشر مع فرق <bdi>ECM+</bdi>، ومحادثة فورية، وحجز جلسات دعم عن بُعد، ومتابعة الإعلانات، وإرسال الاقتراحات والشكاوى وطلبات المزايا."],
+      ],
+      howTitle: "مسار طلب الدعم",
+      steps: [
+        ["الدخول", "يُنشئ فريق دعم <bdi>ECM+</bdi> حسابات مؤسستكم، ويدخل العملاء والشركاء كلٌّ إلى بوابته."],
+        ["التقديم", "تصف فرقكم المشكلة وترفق الملفات، ثم ترسلها إلى فريق دعم <bdi>ECM+</bdi>."],
+        ["الإرشاد", "يقدّم مساعد الدعم بالذكاء الاصطناعي إرشادًا لحل المشكلات وحلولًا مقترحة، ويصعّد الطلب إلى مهندسي الدعم الفني."],
+        ["المتابعة", "تنتقل التذكرة من «مفتوحة» إلى «قيد المعالجة»، وتُحفظ جميع الردود في سلسلة واحدة مع تتبّع اتفاقية مستوى الخدمة."],
+        ["الحل", "تُغلق التذكرة بعد حل المشكلة، ويمكن إعادة فتحها إذا عادت المشكلة."],
+      ],
+    },
+  },
+
   about: {
     photo: "p07-headquarters",
     en: {
@@ -427,7 +502,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
         "The suite brings document management, official correspondence, process automation and meeting management together in one bilingual environment.",
       ],
       suiteLabel: "The suite",
-      suiteTitle: "4 integrated modules",
+      suiteTitle: "5 integrated modules",
       valuesLabel: "Approach",
       valuesTitle: "How the suite serves organizations",
       values: [
@@ -465,7 +540,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
         "وتجمع المنظومة إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات وإدارة الاجتماعات في بيئة واحدة ثنائية اللغة.",
       ],
       suiteLabel: "المنظومة",
-      suiteTitle: "4 أنظمة متكاملة",
+      suiteTitle: "5 أنظمة متكاملة",
       valuesLabel: "النهج",
       valuesTitle: "كيف تخدم المنظومة المؤسسات",
       values: [
@@ -580,12 +655,14 @@ export const PORTICO_NAMES: Record<Lang, Record<string, Partial<PageCopy>>> = wi
     correspondence: { name: "Administrative Communications: Incoming and Outgoing", short: "Administrative Communications", metaTitle: "Administrative Communications: Incoming and Outgoing (CMS) — ECM Plus" },
     processes: { name: "Business Process Automation and Workflow", short: "Business Process Automation", metaTitle: "Business Process Automation and Workflow (BPM) — ECM Plus" },
     meetings: { name: "Board and Committee Management", short: "Board and Committee Management", metaTitle: "Board and Committee Management (MMS) — ECM Plus" },
+    "support-portal": { name: "Support Portal for Customers and Partners", short: "Support Portal" },
   },
   ar: {
     documents: { name: "إدارة الوثائق والأرشفة الإلكترونية", short: "إدارة الوثائق", metaTitle: "إدارة الوثائق والأرشفة الإلكترونية (DMS) — ECM Plus" },
     correspondence: { name: "الاتصالات الإدارية: الصادر والوارد", short: "الاتصالات الإدارية", metaTitle: "الاتصالات الإدارية: الصادر والوارد (CMS) — ECM Plus" },
     processes: { name: "أتمتة الإجراءات وسير العمل", short: "أتمتة الإجراءات", metaTitle: "أتمتة الإجراءات وسير العمل (BPM) — ECM Plus" },
     meetings: { name: "إدارة المجالس واللجان", short: "إدارة المجالس واللجان", metaTitle: "إدارة المجالس واللجان (MMS) — ECM Plus" },
+    "support-portal": { name: "بوابة الدعم للعملاء والشركاء", short: "بوابة الدعم" },
   },
 });
 // The app window in Portico's closing panel keeps short labels, as in the design demo.

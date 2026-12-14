@@ -15,6 +15,7 @@ const MODULE_GLYPH: Record<string, string> = {
   correspondence: "m-cms",
   processes: "m-bpm",
   meetings: "m-mms",
+  "support-portal": "i-ticket",
 };
 
 const LOGO = "/assets/brand/ecmplus-ai-logo";
@@ -56,8 +57,13 @@ export function BrandLogo({
   );
 }
 
+/** Pages reached from the Products menu: on them, the Products trigger shows as current. */
+const PRODUCT_PAGES = new Set<string>([...MODULES, "capture", "chat"]);
+
 export default function Header({ lang, current, links }: { lang: Lang; current: string; links: Linker }) {
   const h = SHELL[lang].header;
+  // A menu trigger is a button, so it can't carry aria-current; it gets the current-page hairline instead.
+  const trigger = (isCurrent: boolean) => `nav__link nav__trigger js-only${isCurrent ? " is-current" : ""}`;
   const homeHref = withBase(homePath(lang));
   const Icon = ({ id, cls }: { id: string; cls: string }) => (
     <svg className={cls} aria-hidden="true" focusable="false"><use href={`#${id}`} /></svg>
@@ -70,6 +76,7 @@ export default function Header({ lang, current, links }: { lang: Lang; current: 
   return (
     <header className="site-header">
       <NavMenus />
+      <div className="nav-scrim" aria-hidden="true"></div>
       <div className="wrap header__bar">
         <a className="brand ecmlogo" href={homeHref} aria-label={h.homeAria}>
           <BrandLogo sizes="(max-width: 420px) 80px, 94px" lazyLight={false} lazyDark />
@@ -88,53 +95,56 @@ export default function Header({ lang, current, links }: { lang: Lang; current: 
         <div className="header__panel" id="site-panel">
           <nav className="nav" aria-label={h.navAria}>
             <ul className="nav__list">
-              <li className="nav__item">{item("about/", aboutLabel)}</li>
               <li className="nav__item" data-menu="">
                 <a className="nav__link nojs-only" href={links.href("#suite")}>{h.products}</a>
-                <button className="nav__link nav__trigger js-only" type="button" aria-expanded="false" aria-controls="menu-products">
+                <button className={trigger(PRODUCT_PAGES.has(current))} type="button" aria-expanded="false" aria-controls="menu-products">
                   {h.products}<Icon id="i-chev" cls="icon nav__chev" />
                 </button>
                 <div className="menu-panel dropdown dropdown--suite" id="menu-products">
-                  <p className="dropdown__h">{h.modulesHeading}</p>
-                  <ul className="dropdown__list">
-                    {MODULES.map((slug) => (
-                      <li key={slug}>
-                        <a href={links.href(`${slug}/`)} aria-current={links.ariaCurrent(`${slug}/`)}>
-                          <Icon id={MODULE_GLYPH[slug]} cls="icon dropdown__icon" />
-                          <span className="dropdown__t">
-                            {rich(PORTICO_NAMES[lang][slug].short as string)}
-                            <ModuleBadge code={PAGES[slug].code as string} className="dropdown__code" />
-                          </span>
-                          <span className="dropdown__d">{rich(PAGES[slug][lang].line as string)}</span>
+                  <div className="dropdown__col dropdown__col--suite">
+                    <p className="dropdown__h">{h.modulesHeading}</p>
+                    <ul className="dropdown__list">
+                      {MODULES.map((slug) => (
+                        <li key={slug}>
+                          <a href={links.href(`${slug}/`)} aria-current={links.ariaCurrent(`${slug}/`)}>
+                            <Icon id={MODULE_GLYPH[slug]} cls="icon dropdown__icon" />
+                            <span className="dropdown__t">
+                              {rich(PORTICO_NAMES[lang][slug].short as string)}
+                              {PAGES[slug].code ? <ModuleBadge code={PAGES[slug].code as string} className="dropdown__code" /> : null}
+                            </span>
+                            <span className="dropdown__d">{rich(PAGES[slug][lang].line as string)}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="dropdown__col dropdown__col--solutions">
+                    <p className="dropdown__h">{h.productsSolutions}</p>
+                    <ul className="dropdown__list">
+                      <li>
+                        <a href={links.href("capture/")} aria-current={links.ariaCurrent("capture/")}>
+                          <Icon id="i-ocr" cls="icon dropdown__icon" />
+                          <span className="dropdown__t">{h.capture.title}<ModuleBadge code="DMS" className="dropdown__code" /></span>
+                          <span className="dropdown__d">{h.capture.desc}</span>
                         </a>
                       </li>
-                    ))}
-                  </ul>
-                  <p className="dropdown__h">{h.productsSolutions}</p>
-                  <ul className="dropdown__list">
-                    <li>
-                      <a href={links.href("capture/")} aria-current={links.ariaCurrent("capture/")}>
-                        <Icon id="i-ocr" cls="icon dropdown__icon" />
-                        <span className="dropdown__t">{h.capture.title}<ModuleBadge code="DMS" className="dropdown__code" /></span>
-                        <span className="dropdown__d">{h.capture.desc}</span>
-                      </a>
-                    </li>
-                    <li>
-                      <a href={links.href("chat/")} aria-current={links.ariaCurrent("chat/")}>
-                        <Icon id="i-spark" cls="icon dropdown__icon" />
-                        <span className="dropdown__t">{h.chat.title}<ModuleBadge code="DMS" className="dropdown__code" /></span>
-                        <span className="dropdown__d">{h.chat.desc}</span>
-                      </a>
-                    </li>
-                  </ul>
-                  <a className="dropdown__all" href={links.href("#suite")}>
-                    {h.exploreSuite}<Icon id="i-arrow" cls="icon flip" />
-                  </a>
+                      <li>
+                        <a href={links.href("chat/")} aria-current={links.ariaCurrent("chat/")}>
+                          <Icon id="i-spark" cls="icon dropdown__icon" />
+                          <span className="dropdown__t">{h.chat.title}<ModuleBadge code="DMS" className="dropdown__code" /></span>
+                          <span className="dropdown__d">{h.chat.desc}</span>
+                        </a>
+                      </li>
+                    </ul>
+                    <a className="dropdown__all" href={links.href("#suite")}>
+                      {h.exploreSuite}<Icon id="i-arrow" cls="icon flip" />
+                    </a>
+                  </div>
                 </div>
               </li>
               <li className="nav__item" data-menu="">
                 <a className="nav__link nojs-only" href={links.href("partners/")} aria-current={links.ariaCurrent("partners/")}>{h.partners}</a>
-                <button className="nav__link nav__trigger js-only" type="button" aria-expanded="false" aria-controls="menu-partners">
+                <button className={trigger(current === "partners")} type="button" aria-expanded="false" aria-controls="menu-partners">
                   {h.partners}<Icon id="i-chev" cls="icon nav__chev" />
                 </button>
                 <div className="menu-panel dropdown dropdown--partners dropdown--logos" id="menu-partners">
@@ -144,6 +154,7 @@ export default function Header({ lang, current, links }: { lang: Lang; current: 
                   </a>
                 </div>
               </li>
+              <li className="nav__item">{item("about/", aboutLabel)}</li>
               <li className="nav__item" data-menu="">
                 <a className="nav__link nojs-only" href={h.support.href}>{h.supportPortal}</a>
                 <button className="nav__link nav__trigger js-only" type="button" aria-expanded="false" aria-controls="menu-support">

@@ -1,0 +1,21 @@
+/* B1-09 Footer: one closing call to action, then five columns with one job each. */
+.footer-cta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 20px 32px;
+  margin-block-end: 48px; padding: 28px 32px;
+  border: 1px solid rgba(232, 184, 74, .35); border-radius: var(--r-card);
+  background: rgba(255, 255, 255, .03);
+}
+.footer-cta__t { margin: 0; font: 700 1.5rem/1.25 var(--font-head); color: #FFFFFF; }
+.footer-cta__d { margin: 6px 0 0; max-inline-size: 52ch; color: #C9CFD8; font-size: .9375rem; line-height: 1.5; }
+.footer-cta__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.footer-cta__actions .btn { min-block-size: 48px; }
+.site-footer .footer__nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1099.98px) {
+  .site-footer .footer__nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 639.98px) {
+  .footer-cta { padding: 22px 20px; }
+  .footer-cta__actions .btn { flex: 1 1 100%; }
+  .site-footer .footer__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

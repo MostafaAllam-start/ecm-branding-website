@@ -9,7 +9,8 @@ const PRE_PAINT = `(function () {
   try {
     var t = localStorage.getItem("ecmplus-theme");
     if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
-  } catch (e) { /* storage blocked: stay light */ }
+    if (sessionStorage.getItem("ecmplus-notice") === "closed") document.documentElement.classList.add("notice-closed");
+  } catch (e) { /* storage blocked: stay light, announcement shown */ }
   window.addEventListener("pagereveal", function (e) {
     if (e.viewTransition) document.documentElement.classList.add("flip-in");
   });

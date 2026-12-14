@@ -17,6 +17,7 @@ const PHOTO_HEIGHT: Record<string, number> = {
   "p04-process": 1067,
   "p05-boardroom": 1067,
   "p07-headquarters": 973,
+  "p09-support": 1067,
 };
 
 // Portico: gold primary button, ghost-gold secondary, photographic heroes, integration cards.
@@ -99,6 +100,18 @@ function CaptureLink({ lang }: { lang: Lang }) {
   );
 }
 
+/** Support Portal overview: where existing accounts sign in (the /support page of each language). */
+function SignInLink({ lang }: { lang: Lang }) {
+  const href = withBase(pagePath(lang, "support"));
+  if (lang === "fr") return <p>Vous avez déjà un compte ? <a href={href}>Connectez-vous au portail clients ou au portail partenaires</a>.</p>;
+  if (lang === "de") return <p>Sie haben bereits ein Konto? <a href={href}>Melden Sie sich im Kundenportal oder im Partnerportal an</a>.</p>;
+  return lang === "en" ? (
+    <p>Already have an account? <a href={href}>Sign in to the Customer Portal or the Partner Portal</a>.</p>
+  ) : (
+    <p>لديكم حساب؟ <a href={href}>ادخلوا إلى بوابة العملاء أو بوابة الشركاء</a>.</p>
+  );
+}
+
 /** JSON-LD for the breadcrumb trail (Home > Suite > page, or Home > page for About). */
 export function breadcrumbJsonLd(lang: Lang, slug: string) {
   const c = copyFor(slug, lang);
@@ -147,7 +160,7 @@ export default function ModulePage({ lang, slug }: { lang: Lang; slug: string })
   const eyebrow = isAbout ? (
     <p className="sp-eyebrow"><span>{rich(c.eyebrow as string)}</span></p>
   ) : (
-    <p className="sp-eyebrow"><Glyph slug={slug} /><span><bdi>{page.code}</bdi> · {rich(c.name as string)}</span></p>
+    <p className="sp-eyebrow"><Glyph slug={slug} /><span>{page.code ? <><bdi>{page.code}</bdi> · </> : null}{rich(c.name as string)}</span></p>
   );
 
   const hero = (
@@ -243,7 +256,7 @@ export default function ModulePage({ lang, slug }: { lang: Lang; slug: string })
           <li key={k} {...reveal(i)}>
             <a className="sp-related__link" href={sib(k)}>
               <Glyph slug={k} cls="sp-glyph sp-related__icon" />
-              <span className="sp-related__code"><bdi>{PAGES[k].code}</bdi></span>
+              {PAGES[k].code ? <span className="sp-related__code"><bdi>{PAGES[k].code}</bdi></span> : null}
               <span className="sp-related__name">{rich(m.name as string)}</span>
               <span className="sp-related__line">{rich(m.line as string)}</span>
             </a>
@@ -279,13 +292,16 @@ export default function ModulePage({ lang, slug }: { lang: Lang; slug: string })
   } else {
     const overview: ReactNode[] = [...c.overview!];
     if (slug === "documents") overview.push(<CaptureLink key="capture" lang={lang} />);
+    if (slug === "support-portal") overview.push(<SignInLink key="sign-in" lang={lang} />);
+    // "Works with" only where the module connects to named services.
+    const works = page.services?.length ? page.services : null;
     sections = (
       <>
         <Section no="01" label={ui.overview} id="overview-title" title={c.overviewTitle!}>{prose(overview)}</Section>
         <Section no="02" label={ui.capabilities} id="capabilities-title" title={ui.capabilitiesTitle} alt>{grid(c.capabilities!)}</Section>
         <Section no="03" label={ui.how} id="how-title" title={c.howTitle!}>{steps(c.steps!)}</Section>
-        <Section no="04" label={ui.worksWith} id="works-title" title={ui.worksWithTitle} alt mod="works">{cards(page.services!)}</Section>
-        <Section no="05" label={ui.related} id="related-title" title={ui.relatedTitle}>{related(MODULES.filter((m) => m !== slug))}</Section>
+        {works ? <Section no="04" label={ui.worksWith} id="works-title" title={ui.worksWithTitle} alt mod="works">{cards(works)}</Section> : null}
+        <Section no={works ? "05" : "04"} label={ui.related} id="related-title" title={ui.relatedTitle} alt={!works}>{related(MODULES.filter((m) => m !== slug))}</Section>
       </>
     );
   }

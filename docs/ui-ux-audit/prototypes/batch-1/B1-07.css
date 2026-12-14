@@ -1,0 +1,27 @@
+/* B1-07 Announcement bar: the "Details" link follows the sentence it belongs to
+   instead of sitting at the far edge, and on phones the bar drops from three lines to two. */
+.notice__row { display: block; padding-block: 8px; }
+.notice__badge { display: inline-block; margin-inline-end: 10px; vertical-align: 1px; }
+.notice__text { display: inline; }
+.notice__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+  margin-inline-start: 10px;
+  vertical-align: middle;
+}
+.notice { position: relative; }
+.notice__row { padding-inline-end: 44px; }
+.notice__close {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: max(12px, calc((100vw - var(--maxw)) / 2 + 8px));
+  translate: 0 -50%;
+  display: grid; place-items: center;
+  inline-size: 32px; block-size: 32px;
+  padding: 0; border: 0; border-radius: 6px;
+  background: transparent; color: var(--notice-ink);
+  font-size: 1.25rem; line-height: 1; cursor: pointer;
+}
+.notice__close:hover { background: rgba(255, 255, 255, .08); color: #FFFFFF; }
+.notice__close:focus-visible { outline: 2px solid var(--focus-on-dark); outline-offset: 2px; }

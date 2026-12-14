@@ -1,0 +1,22 @@
+/* B1-01 Logo presence in the header (prototype, applied in the browser only).
+   The header uses the existing ECM+ mark (public/assets/brand/ecmplus-mark.png: ring and
+   "ECM+" without the sub-lines, which can't be read at header size) at a size where the
+   brand reads. The footer keeps the full "Business Suite, AI Powered" lockup at 96 px. */
+:root { --header-h: 72px; }
+.site-header .header__bar .brand.ecmlogo { --ecmlogo-h: 56px; }
+.site-header .ecmlogo__img--light.is-mark {
+  inline-size: 104px;
+  block-size: var(--ecmlogo-h);
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+@media (max-width: 1099.98px) {
+  :root { --header-h: 64px; }
+  .site-header .header__bar .brand.ecmlogo { --ecmlogo-h: 48px; }
+  .site-header .ecmlogo__img--light.is-mark { inline-size: 90px; }
+}
+@media (max-width: 479.98px) {
+  .site-header .header__bar .brand.ecmlogo { --ecmlogo-h: 44px; }
+  .site-header .ecmlogo__img--light.is-mark { inline-size: 82px; }
+}

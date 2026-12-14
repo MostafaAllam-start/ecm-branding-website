@@ -1,0 +1,655 @@
+{
+ "en-desktop": {
+  "contrast": {
+   "notice text": {
+    "text": "ECM+ enters the Iraqi market from ITEX Iraq 2026 in Baghdad",
+    "ratio": 14.23,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(230, 232, 236)"
+   },
+   "notice link": {
+    "text": "Details",
+    "ratio": 9.47,
+    "size": "14px",
+    "weight": "600",
+    "color": "rgb(232, 184, 74)"
+   },
+   "notice badge": {
+    "text": "New",
+    "ratio": 7.59,
+    "size": "11px",
+    "weight": "700",
+    "color": "rgb(21, 26, 34)"
+   },
+   "nav link": {
+    "text": "About us",
+    "ratio": 4.98,
+    "size": "16px",
+    "weight": "500",
+    "color": "rgb(51, 58, 70)"
+   },
+   "lang switch": {
+    "text": "Language: English",
+    "ratio": 11.41,
+    "size": "16px",
+    "weight": "500",
+    "color": "rgb(51, 58, 70)"
+   },
+   "header CTA": {
+    "text": "Request a demo",
+    "ratio": 7.59,
+    "size": "15px",
+    "weight": "600",
+    "color": "rgb(21, 26, 34)"
+   },
+   "footer tagline": {
+    "text": "A unified suite for the management of documents, corresponde",
+    "ratio": 14.23,
+    "size": "17px",
+    "weight": "600",
+    "color": "rgb(230, 232, 236)"
+   },
+   "footer CTC text": {
+    "text": "ECM Plus is a Canadian company. CTC MENA is its exclusive ag",
+    "ratio": 11.14,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(201, 207, 216)"
+   },
+   "footer column heading": {
+    "text": "Suite",
+    "ratio": 9.47,
+    "size": "13px",
+    "weight": "700",
+    "color": "rgb(232, 184, 74)"
+   },
+   "footer link": {
+    "text": "Document Management",
+    "ratio": 14.23,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(230, 232, 236)"
+   },
+   "footer copyright": {
+    "text": "© 2026 ECM Plus. All rights reserved.",
+    "ratio": 11.14,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(201, 207, 216)"
+   },
+   "footer legal link": {
+    "text": "Privacy",
+    "ratio": 14.23,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(230, 232, 236)"
+   }
+  },
+  "targets": {
+   "logo": {
+    "w": 79,
+    "h": 44
+   },
+   "navToggle": null,
+   "langSwitch": {
+    "w": 101,
+    "h": 40
+   },
+   "themeToggle": {
+    "w": 40,
+    "h": 40
+   },
+   "cta": {
+    "w": 149,
+    "h": 40
+   },
+   "noticeLink": {
+    "w": 67,
+    "h": 20
+   },
+   "footerLink": {
+    "w": 126,
+    "h": 51
+   },
+   "footerLegal": {
+    "w": 46,
+    "h": 32
+   }
+  },
+  "layout": {
+   "viewport": "1440x900",
+   "noticeH": 36,
+   "headerH": 61,
+   "logoRendered": {
+    "w": 79,
+    "h": 44,
+    "src": "ecmplus-ai-logo-272.webp"
+   },
+   "headerPosition": "sticky",
+   "footerLinks": 33,
+   "footerColumns": 6,
+   "landmarks": {
+    "header": 1,
+    "nav": [
+     "Main navigation",
+     "Footer"
+    ],
+    "main": 1,
+    "footer": 1
+   },
+   "h1": [
+    "From document to decision, in one suite."
+   ],
+   "footerHeadingLevels": [
+    "H2"
+   ],
+   "duplicateFooterHrefs": {
+    "#contact": 4,
+    "/privacy": 2,
+    "/terms": 2
+   },
+   "themeToggle": {
+    "tag": "BUTTON",
+    "label": "Dark mode",
+    "pressed": "false"
+   }
+  }
+ },
+ "en-mobile": {
+  "contrast": {
+   "notice text": {
+    "text": "ECM+ enters the Iraqi market from ITEX Iraq 2026 in Baghdad",
+    "ratio": 14.23,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(230, 232, 236)"
+   },
+   "notice link": {
+    "text": "Details",
+    "ratio": 9.47,
+    "size": "14px",
+    "weight": "600",
+    "color": "rgb(232, 184, 74)"
+   },
+   "notice badge": {
+    "text": "New",
+    "ratio": 7.59,
+    "size": "11px",
+    "weight": "700",
+    "color": "rgb(21, 26, 34)"
+   },
+   "lang switch": {
+    "text": "Language: English",
+    "ratio": 11.41,
+    "size": "14px",
+    "weight": "500",
+    "color": "rgb(51, 58, 70)"
+   },
+   "footer tagline": {
+    "text": "A unified suite for the management of documents, corresponde",
+    "ratio": 14.23,
+    "size": "17px",
+    "weight": "600",
+    "color": "rgb(230, 232, 236)"
+   },
+   "footer CTC text": {
+    "text": "ECM Plus is a Canadian company. CTC MENA is its exclusive ag",
+    "ratio": 11.14,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(201, 207, 216)"
+   },
+   "footer column heading": {
+    "text": "Suite",
+    "ratio": 9.47,
+    "size": "13px",
+    "weight": "700",
+    "color": "rgb(232, 184, 74)"
+   },
+   "footer link": {
+    "text": "Document Management",
+    "ratio": 14.23,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(230, 232, 236)"
+   },
+   "footer copyright": {
+    "text": "© 2026 ECM Plus. All rights reserved.",
+    "ratio": 11.14,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(201, 207, 216)"
+   },
+   "footer legal link": {
+    "text": "Privacy",
+    "ratio": 14.23,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(230, 232, 236)"
+   }
+  },
+  "targets": {
+   "logo": {
+    "w": 68,
+    "h": 38
+   },
+   "navToggle": {
+    "w": 40,
+    "h": 40
+   },
+   "langSwitch": {
+    "w": 86,
+    "h": 40
+   },
+   "themeToggle": {
+    "w": 40,
+    "h": 40
+   },
+   "cta": null,
+   "noticeLink": {
+    "w": 67,
+    "h": 20
+   },
+   "footerLink": {
+    "w": 156,
+    "h": 32
+   },
+   "footerLegal": {
+    "w": 46,
+    "h": 32
+   }
+  },
+  "layout": {
+   "viewport": "390x844",
+   "noticeH": 75,
+   "headerH": 57,
+   "logoRendered": {
+    "w": 68,
+    "h": 38,
+    "src": "ecmplus-ai-logo-272.webp"
+   },
+   "headerPosition": "sticky",
+   "footerLinks": 33,
+   "footerColumns": 6,
+   "landmarks": {
+    "header": 1,
+    "nav": [
+     "Main navigation",
+     "Footer"
+    ],
+    "main": 1,
+    "footer": 1
+   },
+   "h1": [
+    "From document to decision, in one suite."
+   ],
+   "footerHeadingLevels": [
+    "H2"
+   ],
+   "duplicateFooterHrefs": {
+    "#contact": 4,
+    "/privacy": 2,
+    "/terms": 2
+   },
+   "themeToggle": {
+    "tag": "BUTTON",
+    "label": "Dark mode",
+    "pressed": "false"
+   }
+  }
+ },
+ "ar-desktop": {
+  "contrast": {
+   "notice text": {
+    "text": "ECM+ تنطلق إلى السوق العراقي من معرض ITEX Iraq 2026 في بغداد",
+    "ratio": 14.23,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(230, 232, 236)"
+   },
+   "notice link": {
+    "text": "التفاصيل",
+    "ratio": 9.47,
+    "size": "14px",
+    "weight": "600",
+    "color": "rgb(232, 184, 74)"
+   },
+   "notice badge": {
+    "text": "جديد",
+    "ratio": 7.59,
+    "size": "12px",
+    "weight": "700",
+    "color": "rgb(21, 26, 34)"
+   },
+   "nav link": {
+    "text": "من نحن",
+    "ratio": 4.98,
+    "size": "16px",
+    "weight": "500",
+    "color": "rgb(51, 58, 70)"
+   },
+   "lang switch": {
+    "text": "اللغة: العربية",
+    "ratio": 11.41,
+    "size": "16px",
+    "weight": "500",
+    "color": "rgb(51, 58, 70)"
+   },
+   "header CTA": {
+    "text": "اطلب عرضًا تجريبيًا",
+    "ratio": 7.59,
+    "size": "15px",
+    "weight": "600",
+    "color": "rgb(21, 26, 34)"
+   },
+   "footer tagline": {
+    "text": "منظومة موحّدة لإدارة الوثائق والمراسلات والإجراءات والاجتماع",
+    "ratio": 14.23,
+    "size": "17px",
+    "weight": "600",
+    "color": "rgb(230, 232, 236)"
+   },
+   "footer CTC text": {
+    "text": "الوكيل الحصري والمسؤولة عن تعريب المنتج.",
+    "ratio": 11.14,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(201, 207, 216)"
+   },
+   "footer column heading": {
+    "text": "المنظومة",
+    "ratio": 9.47,
+    "size": "14px",
+    "weight": "600",
+    "color": "rgb(232, 184, 74)"
+   },
+   "footer link": {
+    "text": "إدارة الوثائق",
+    "ratio": 14.23,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(230, 232, 236)"
+   },
+   "footer copyright": {
+    "text": "© 2026 ECM Plus. جميع الحقوق محفوظة.",
+    "ratio": 11.14,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(201, 207, 216)"
+   },
+   "footer legal link": {
+    "text": "الخصوصية",
+    "ratio": 14.23,
+    "size": "14px",
+    "weight": "400",
+    "color": "rgb(230, 232, 236)"
+   }
+  },
+  "targets": {
+   "logo": {
+    "w": 79,
+    "h": 44
+   },
+   "navToggle": null,
+   "langSwitch": {
+    "w": 94,
+    "h": 40
+   },
+   "themeToggle": {
+    "w": 40,
+    "h": 40
+   },
+   "cta": {
+    "w": 164,
+    "h": 40
+   },
+   "noticeLink": {
+    "w": 78,
+    "h": 20
+   },
+   "footerLink": {
+    "w": 72,
+    "h": 32
+   },
+   "footerLegal": {
+    "w": 68,
+    "h": 32
+   }
+  },
+  "layout": {
+   "viewport": "1440x900",
+   "noticeH": 36,
+   "headerH": 61,
+   "logoRendered": {
+    "w": 79,
+    "h": 44,
+    "src": "ecmplus-ai-logo-272.webp"
+   },
+   "headerPosition": "sticky",
+   "footerLinks": 33,
+   "footerColumns": 6,
+   "landmarks": {
+    "header": 1,
+    "nav": [
+     "التنقل الرئيسي",
+     "روابط التذييل"
+    ],
+    "main": 1,
+    "footer": 1
+   },
+   "h1": [
+    "من الوثيقة إلى القرار، في منظومة واحدة."
+   ],
+   "footerHeadingLevels": [
+    "H2"
+   ],
+   "duplicateFooterHrefs": {
+    "#contact": 4,
+    "/privacy": 2,
+    "/terms": 2
+   },
+   "themeToggle": {
+    "tag": "BUTTON",
+    "label": "الوضع الداكن",
+    "pressed": "false"
+   }
+  }
+ },
+ "en-desktop-tab-order": [
+  {
+   "tag": "a",
+   "label": "Skip to main content",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Details",
+   "outline": "2px solid rgb(240, 177, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "ECM+ Business Suite, home page",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "About us",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "button",
+   "label": "Products",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "button",
+   "label": "Partners",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "button",
+   "label": "Support Portal",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "summary",
+   "label": "Language: English",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "button",
+   "label": "Dark mode",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Request a demo",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Request a demo",
+   "outline": "2px solid rgb(240, 177, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Explore the suite",
+   "outline": "2px solid rgb(240, 177, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Document Management",
+   "outline": "2px solid rgb(240, 177, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Administrative Communications",
+   "outline": "2px solid rgb(240, 177, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Business Process Automation",
+   "outline": "2px solid rgb(240, 177, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Board and Committee Management",
+   "outline": "2px solid rgb(240, 177, 0)",
+   "boxShadow": false
+  }
+ ],
+ "en-mobile-tab-order": [
+  {
+   "tag": "a",
+   "label": "Skip to main content",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Details",
+   "outline": "2px solid rgb(240, 177, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "ECM+ Business Suite, home page",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "summary",
+   "label": "Language: English",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "button",
+   "label": "Dark mode",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "button",
+   "label": "Menu",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Request a demo",
+   "outline": "2px solid rgb(240, 177, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Explore the suite",
+   "outline": "2px solid rgb(240, 177, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Document Management and E-Archiving",
+   "outline": "none",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "OCR turns scanned files into searchable ",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Administrative Communications: Incoming ",
+   "outline": "none",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Business Process Automation and Workflow",
+   "outline": "none",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Board and Committee Management",
+   "outline": "none",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Security",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Deployment",
+   "outline": "2px solid rgb(137, 75, 0)",
+   "boxShadow": false
+  },
+  {
+   "tag": "a",
+   "label": "Capture",
+   "outline": "2px solid rgb(217, 162, 27)",
+   "boxShadow": false
+  }
+ ]
+}

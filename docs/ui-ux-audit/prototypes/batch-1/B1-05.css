@@ -1,0 +1,21 @@
+/* B1-05 Products menu as two columns: the four suite modules on one side, the
+   solutions and "Explore the suite" on the other. Half the height, one glance. */
+@media (min-width: 1100px) {
+  .dropdown--suite {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    inline-size: 820px;
+    max-inline-size: calc(100vw - 48px);
+    padding: 8px 8px 12px;
+  }
+  .dropdown__col--solutions {
+    display: flex;
+    flex-direction: column;
+    margin-inline-start: 8px;
+    padding-inline-start: 8px;
+    border-inline-start: 1px solid var(--line);
+  }
+  .dropdown__col--solutions .dropdown__all { margin-block-start: auto; }
+  /* Module name and code stay on one line in the wider column. */
+  .dropdown__col--suite .dropdown__t { flex-wrap: nowrap; white-space: nowrap; }
+}

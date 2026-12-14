@@ -13,11 +13,12 @@ const EN = {
     "k06": "Document Management",
     "k07": "Administrative Communications",
     "k08": "Business Process Automation",
-    "k09": "Board and Committee Management"
+    "k09": "Board and Committee Management",
+    "k10": "Support Portal"
   },
   "suite": {
     "k01": "The suite",
-    "k02": "4 integrated modules.",
+    "k02": "5 integrated modules.",
     "k03": "ECM+ provides a single environment for documents, correspondence, processes and meetings.",
     "k04": "Archive · <span lang=\"ar\" dir=\"rtl\">أرشفة</span>",
     "k05": "Document Management and E-Archiving",
@@ -43,7 +44,13 @@ const EN = {
     "k25": "Committees, with their members and roles",
     "k26": "Voting on each agenda item",
     "k27": "Minutes circulated for signature",
-    "k28": "Tracking the tasks arising from the minutes, and their status"
+    "k28": "Tracking the tasks arising from the minutes, and their status",
+    "k29": "Support · <span lang=\"ar\" dir=\"rtl\">دعم</span>",
+    "k30": "Support Portal for Customers and Partners",
+    "k31": "Submit support tickets to the ECM+ support team and follow them until resolution, in Arabic or English.",
+    "k32": "Tickets with attachments, escalation and SLA tracking",
+    "k33": "An AI support assistant that suggests solutions",
+    "k34": "Licenses, updates and documentation in one place"
   },
   "why": {
     "k01": "Why ECM+",
@@ -290,11 +297,12 @@ const AR: HomeCopy = {
     "k06": "إدارة الوثائق",
     "k07": "الاتصالات الإدارية",
     "k08": "أتمتة الإجراءات",
-    "k09": "إدارة المجالس واللجان"
+    "k09": "إدارة المجالس واللجان",
+    "k10": "بوابة الدعم"
   },
   "suite": {
     "k01": "المنظومة",
-    "k02": "أربعة أنظمة متكاملة.",
+    "k02": "خمسة أنظمة متكاملة.",
     "k03": "توفّر منظومة <bdi>ECM+</bdi> بيئة واحدة للوثائق والمراسلات والإجراءات والاجتماعات.",
     "k04": "أرشفة · <span lang=\"en\" dir=\"ltr\">Archive</span>",
     "k05": "إدارة الوثائق والأرشفة الإلكترونية",
@@ -320,7 +328,13 @@ const AR: HomeCopy = {
     "k25": "إدارة اللجان وأعضائها وأدوارهم",
     "k26": "التصويت على كل بند من بنود جدول الأعمال",
     "k27": "عرض المحاضر على الأعضاء للتوقيع",
-    "k28": "متابعة المهام المترتبة على المحضر وحالة تنفيذها"
+    "k28": "متابعة المهام المترتبة على المحضر وحالة تنفيذها",
+    "k29": "دعم · <span lang=\"en\" dir=\"ltr\">Support</span>",
+    "k30": "بوابة الدعم للعملاء والشركاء",
+    "k31": "تقديم تذاكر الدعم إلى فريق دعم <bdi>ECM+</bdi> ومتابعتها حتى الحل، بالعربية أو الإنجليزية.",
+    "k32": "تذاكر مع المرفقات والتصعيد وتتبّع اتفاقيات مستوى الخدمة",
+    "k33": "مساعد دعم بالذكاء الاصطناعي يقترح الحلول",
+    "k34": "التراخيص والتحديثات والتوثيق في مكان واحد"
   },
   "why": {
     "k01": "لماذا <bdi>ECM+</bdi>",

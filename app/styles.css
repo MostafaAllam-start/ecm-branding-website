@@ -485,18 +485,22 @@ html:not(.js) .js-only { display: none !important; }
    inherit it with the header (scripts/subpages.mjs copies everything before <main>).
    ========================================================================== */
 .notice { background: var(--notice-bg); color: var(--notice-ink); }
+/* Dismissed for this visit (NoticeClose stores it; the pre-paint script reapplies it). */
+html.notice-closed .notice { display: none; }
 .notice__row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 2px 12px;
+  gap: 12px;
   min-block-size: var(--notice-h);
-  padding-block: 6px;
+  padding-block: 8px;
   font-size: .875rem;
   line-height: 1.45;
 }
+/* Badge, sentence and link run as one line of text, so "Details" sits right after the news. */
 .notice__badge {
-  flex: none;
+  display: inline-block;
+  margin-inline-end: 10px;
+  vertical-align: 1px;
   padding: 1px 8px;
   border-radius: 4px;
   background: var(--gold);
@@ -511,7 +515,10 @@ html:not(.js) .js-only { display: none !important; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  flex: none;
+  min-block-size: 24px;
+  margin-inline-start: 10px;
+  vertical-align: middle;
+  white-space: nowrap;
   color: var(--notice-link);
   font-weight: 600;
   text-decoration: underline;
@@ -520,6 +527,22 @@ html:not(.js) .js-only { display: none !important; }
 }
 .notice__link:hover { color: #FFFFFF; }
 .notice__link .icon { inline-size: 14px; block-size: 14px; stroke-width: 1.8; }
+.notice__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 32px;
+  block-size: 32px;
+  margin-block: -4px;
+  margin-inline-end: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--notice-ink);
+  cursor: pointer;
+}
+.notice__close:hover { background: rgba(255, 255, 255, .08); color: #FFFFFF; }
 .notice :focus-visible { outline-color: var(--focus-on-dark); }
 
 /* ==========================================================================
@@ -760,6 +783,30 @@ html:not(.js) .menu-panel { display: none; }
 .dropdown__all:hover .icon { translate: 3px 0; }
 [dir="rtl"] .dropdown__all:hover .icon { translate: -3px 0; }
 
+@media (min-width: 1100px) {
+  /* The menu that holds the current page carries the same hairline as a current link. */
+  .nav__trigger.is-current { color: var(--ink); }
+  .nav__trigger.is-current::before { transform: scaleX(1); }
+
+  /* Products menu: the suite beside the solutions, so it fits a laptop screen without scrolling. */
+  .dropdown--suite {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    inline-size: 820px;
+    max-inline-size: calc(100vw - 48px);
+    padding: 8px 8px 12px;
+  }
+  .dropdown__col--solutions {
+    display: flex;
+    flex-direction: column;
+    margin-inline-start: 8px;
+    padding-inline-start: 8px;
+    border-inline-start: 1px solid var(--line);
+  }
+  .dropdown__col--solutions .dropdown__all { margin-block-start: auto; }
+  .dropdown__col--suite .dropdown__t { flex-wrap: nowrap; white-space: nowrap; }
+}
+
 /* Mobile toggle */
 .nav-toggle {
   display: none;
@@ -835,11 +882,12 @@ html:not(.js) .menu-panel { display: none; }
 html:not(.js) .theme-toggle { display: none; }
 
 .header__quick { display: none; align-items: center; gap: 4px; margin-inline-start: auto; }
+.nav-scrim { display: none; }
 
 @media (max-width: 1099.98px) {
-  :root { --header-h: 56px; }
+  :root { --header-h: 56px; --header-hit: 44px; }
   .header__bar { gap: 12px; }
-  .header__quick { display: flex; }
+  .header__quick { display: flex; gap: 8px; }
   .nav-toggle { display: inline-flex; }
 
   .header__panel {
@@ -850,7 +898,7 @@ html:not(.js) .theme-toggle { display: none; }
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    max-block-size: calc(100dvh - var(--header-h));
+    max-block-size: calc(100dvh - var(--panel-top, var(--header-h)));
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 4px 16px 24px;
@@ -859,16 +907,13 @@ html:not(.js) .theme-toggle { display: none; }
     box-shadow: var(--shadow-md);
   }
   .header__panel.is-open { display: flex; }
-  /* The open menu is frosted like the bar: the same tint as the bar. */
-  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-    .header__panel {
-      background: var(--header-glass);
-      -webkit-backdrop-filter: blur(16px) saturate(1.5);
-      backdrop-filter: blur(16px) saturate(1.5);
-    }
-    @media (prefers-reduced-transparency: reduce) {
-      .header__panel { background: var(--header-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
-    }
+  /* The open menu is an opaque sheet (page text must not show through its items), and the
+     page below it is dimmed; tapping the dimmed page closes the menu (NavMenus). */
+  .site-header.nav-open .nav-scrim {
+    display: block;
+    position: fixed;
+    inset: var(--panel-top, var(--header-h)) 0 0;
+    background: rgba(12, 15, 20, .55);
   }
 
   .nav__list { flex-direction: column; align-items: stretch; gap: 0; }
@@ -934,7 +979,15 @@ html:not(.js) .theme-toggle { display: none; }
   /* The language and theme controls sit in the bar (.header__quick) at this size;
      the demo button closes the panel. */
   .header__utility { display: none; }
-  .header__cta { margin-block-start: 20px; min-block-size: 48px; font-size: 1rem; }
+  .header__cta {
+    position: sticky;
+    inset-block-end: 12px;
+    z-index: 1;
+    margin-block-start: 20px;
+    min-block-size: 48px;
+    font-size: 1rem;
+    box-shadow: 0 0 0 12px var(--header-bg), 0 -20px 16px 4px var(--header-bg);
+  }
 
   /* Without JS the panel is simply shown in flow. */
   html:not(.js) .site-header { position: relative; }
@@ -1074,11 +1127,11 @@ html:not(.js) .theme-toggle { display: none; }
 }
 .hero__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-block-start: 18px; }
 #why .section-lead a { color: var(--gold-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-/* The four modules as icon nodes on a gold rail under the buttons. */
+/* The suite's modules as icon nodes on a gold rail under the buttons. */
 .hero__path {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  inline-size: min(100%, 780px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  inline-size: min(100%, 880px);
   margin: 22px 0 0;
   padding: 0;
   list-style: none;
@@ -1200,7 +1253,7 @@ html:not(.js) .theme-toggle { display: none; }
 .hero__line { grid-column: 2; font-size: .8125rem; line-height: 1.6; color: var(--on-photo-2); text-wrap: pretty; }
 
 /* ==========================================================================
-   2. Four modules — photo with a folder tab, plate below
+   2. The suite's modules — photo with a folder tab, plate below
    ========================================================================== */
 .cards {
   display: grid;
@@ -1279,6 +1332,27 @@ html:not(.js) .theme-toggle { display: none; }
 .card__ph { aspect-ratio: 4 / 5; border-start-start-radius: 0; }
 .card__ph--process img { object-position: 32% 50%; }
 .card__ph--boardroom img { object-position: 44% 50%; }
+
+/* The fifth module (Support Portal) takes the whole row. From 720px its photograph sits on the
+   start side and the plate overlaps the photograph's end edge, as the other plates overlap their
+   photograph's foot. */
+.card--wide { grid-column: 1 / -1; }
+@media (min-width: 720px) {
+  .card--wide {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+  }
+  .card--wide .card__tab { grid-column: 1; grid-row: 1; justify-self: start; }
+  /* The photograph fills the row, which the plate (with its margins) sets. */
+  .card--wide .card__ph { grid-column: 1; grid-row: 2; aspect-ratio: auto; block-size: auto; min-block-size: 240px; }
+  .card--wide .card__ph img { position: absolute; inset: 0; }
+  .card--wide .card__plate { grid-column: 2; grid-row: 2; align-self: center; margin: 28px 0; margin-inline-start: -44px; }
+  .card--wide .card__line { max-inline-size: 62ch; }
+}
+@media (min-width: 1180px) {
+  .card--wide .card__caps { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
+}
 
 /* The plate overlaps the foot of the photograph; text never sits on the image. */
 .card__plate {
@@ -2392,6 +2466,19 @@ html:not(.js) .theme-toggle { display: none; }
 .footer__bottom p { margin: 0; }
 .footer__legal { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; }
 
+/* "Page not found": a heading, one sentence and two ways forward, inside the usual shell. */
+.nf { padding-block: clamp(72px, 12vw, 140px); background: var(--bg); }
+.nf__inner { max-inline-size: 640px; }
+.nf__code { margin: 0 0 8px; font: 600 1rem/1 var(--font-mono); color: var(--gold-text); }
+.nf__h { margin: 0 0 16px; font: 700 clamp(2rem, 4vw, 2.75rem)/1.15 var(--font-head); color: var(--ink); }
+.nf__h:lang(ar) { line-height: 1.4; }
+.nf__p { margin: 0 0 32px; font-size: 1.0625rem; line-height: 1.6; color: var(--muted); }
+.nf__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 1099.98px) {
+  .footer__col ul { gap: 0; }
+  .footer__col a { display: flex; align-items: center; min-block-size: 44px; }
+}
+
 /* ==========================================================================
    Motion — reveal on scroll (Ink Ledger)
    The hidden state is keyed on .reveal, which main.js adds itself: if the script
@@ -2497,7 +2584,7 @@ h3:lang(ar),
     padding-block: clamp(32px, 5vh, 104px);
   }
 
-  /* 2. Four modules: a 9:4 photo band, a wider plate. */
+  /* 2. The suite's modules: a 9:4 photo band, a wider plate. */
   .cards { gap: 24px 20px; margin-block-start: 24px; }
   .hero ~ .suite { --section-y: clamp(24px, 4vh, 64px); }
   .card__ph { aspect-ratio: auto; block-size: clamp(132px, calc(132px + (100vh - 730px) * .75), 260px); }
@@ -2721,12 +2808,6 @@ h3:lang(ar),
 }
 @media (max-width: 719.98px) {
   .pillars { grid-template-columns: minmax(0, 1fr); }
-}
-/* Phones: the badge beside the first line of the text, the link under the text. */
-@media (max-width: 719.98px) {
-  .notice__row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: start; }
-  .notice__badge { margin-block-start: 2px; }
-  .notice__link { grid-column: 2; justify-self: start; }
 }
 
 /* ==========================================================================

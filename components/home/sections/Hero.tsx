@@ -110,6 +110,16 @@ export default function Hero({ t, links }: SectionProps<"hero">) {
                 {t.k09}
               </a>
             </li>
+            <li>
+              <a href={links.href("support-portal/")}>
+                <span className="hero__node">
+                  <svg className="icon" aria-hidden="true" focusable="false">
+                    <use href="#i-ticket" />
+                  </svg>
+                </span>
+                {t.k10}
+              </a>
+            </li>
           </ol>
         </div>
       </div>

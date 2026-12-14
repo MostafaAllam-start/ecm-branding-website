@@ -47,11 +47,13 @@ export default function Footer({ lang, links }: { lang: Lang; links: Linker }) {
 
         <div className="footer__bottom">
           <p>{rich(f.copyright)}</p>
-          <ul className="footer__legal">
-            {f.legal.map((l) => (
-              <li key={l.href}><a href={l.href}>{l.label}</a></li>
-            ))}
-          </ul>
+          {f.legal.length > 0 && (
+            <ul className="footer__legal">
+              {f.legal.map((l) => (
+                <li key={l.href}><a href={l.href}>{l.label}</a></li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </footer>
