@@ -864,22 +864,42 @@ html:not(.js) .menu-panel { display: none; }
   display: inline-grid;
   place-items: center;
   flex: none;
-  inline-size: var(--header-hit);
-  block-size: var(--header-hit);
+  inline-size: 48px;
+  block-size: 48px;
   padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-btn);
+  border: 0;
+  border-radius: 50%;
   background: transparent;
   color: var(--ink-2);
   cursor: pointer;
-  transition: border-color .15s, color .15s;
+  transition: background-color .15s, color .15s;
 }
-.theme-toggle:hover { border-color: var(--gold-text); color: var(--ink); }
-.theme-toggle .icon { grid-area: 1 / 1; inline-size: 18px; block-size: 18px; }
+.theme-toggle:hover { background: var(--surface-2); color: var(--ink); }
+.theme-toggle svg { grid-area: 1 / 1; inline-size: 28px; block-size: 28px; }
 /* The icon shows the mode the button switches to. */
 .theme-toggle .theme-toggle__sun { display: var(--icon-sun); }
 .theme-toggle .theme-toggle__moon { display: var(--icon-moon); }
 html:not(.js) .theme-toggle { display: none; }
+
+/* Light/dark switch (ThemeToggle): the icon spins in and the new theme spreads out from the button. */
+.theme-toggle[data-spin] svg { animation: theme-icon .5s ease-out; }
+@keyframes theme-icon { from { opacity: 0; rotate: -90deg; scale: .4; } }
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after { transition: none !important; }
+/* One snapshot of the whole page, so the named parts (language flip) do not cross-fade apart. */
+.theme-reveal * { view-transition-name: none !important; }
+.theme-reveal::view-transition-old(root),
+.theme-reveal::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-reveal::view-transition-new(root) { animation: theme-reveal .55s ease-in-out; }
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--theme-x) var(--theme-y)); }
+  to { clip-path: circle(var(--theme-r) at var(--theme-x) var(--theme-y)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle[data-spin] svg { animation: none; }
+}
 
 .header__quick { display: none; align-items: center; gap: 4px; margin-inline-start: auto; }
 .nav-scrim { display: none; }
@@ -905,15 +925,49 @@ html:not(.js) .theme-toggle { display: none; }
     background: var(--header-bg);
     border-block-end: 1px solid var(--line);
     box-shadow: var(--shadow-md);
+    /* The sheet unrolls from under the bar and rolls back up; display flips only once it has. */
+    interpolate-size: allow-keywords;
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    /* An even ease: the site's --ease does most of its travel at once, which reads as a jump here. */
+    transition: opacity .4s cubic-bezier(.4, 0, .2, 1), clip-path .45s cubic-bezier(.4, 0, .2, 1), display .45s allow-discrete;
   }
-  .header__panel.is-open { display: flex; }
+  .header__panel.is-open { display: flex; opacity: 1; clip-path: inset(0 0 -48px 0); }
+  @starting-style {
+    .header__panel.is-open { opacity: 0; clip-path: inset(0 0 100% 0); }
+  }
+  /* The rows and the button follow the sheet down one after another. */
+  .js .header__panel .nav__item,
+  .js .header__panel .header__cta { opacity: 0; translate: 0 -14px; transition: opacity .2s ease, translate .25s ease; }
+  .js .header__panel.is-open .nav__item,
+  .js .header__panel.is-open .header__cta {
+    opacity: 1;
+    translate: 0;
+    transition: opacity .35s ease var(--row-delay, 0ms), translate .4s cubic-bezier(.2, .7, .2, 1) var(--row-delay, 0ms);
+  }
+  .header__panel .nav__item:nth-child(1) { --row-delay: 80ms; }
+  .header__panel .nav__item:nth-child(2) { --row-delay: 140ms; }
+  .header__panel .nav__item:nth-child(3) { --row-delay: 200ms; }
+  .header__panel .nav__item:nth-child(4) { --row-delay: 260ms; }
+  .header__panel .nav__item:nth-child(n + 5) { --row-delay: 300ms; }
+  .header__panel .header__cta { --row-delay: 320ms; }
+  @starting-style {
+    .js .header__panel.is-open .nav__item,
+    .js .header__panel.is-open .header__cta { opacity: 0; translate: 0 -14px; }
+  }
   /* The open menu is an opaque sheet (page text must not show through its items), and the
      page below it is dimmed; tapping the dimmed page closes the menu (NavMenus). */
-  .site-header.nav-open .nav-scrim {
-    display: block;
+  .nav-scrim {
     position: fixed;
     inset: var(--panel-top, var(--header-h)) 0 0;
     background: rgba(12, 15, 20, .55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s var(--ease), display .3s allow-discrete;
+  }
+  .site-header.nav-open .nav-scrim { display: block; opacity: 1; pointer-events: auto; }
+  @starting-style {
+    .site-header.nav-open .nav-scrim { opacity: 0; }
   }
 
   .nav__list { flex-direction: column; align-items: stretch; gap: 0; }
@@ -928,18 +982,28 @@ html:not(.js) .theme-toggle { display: none; }
   }
   .nav__link:hover { background: transparent; color: var(--gold-text); }
 
+  /* In the sheet a sub-menu slides open and shut by its height (a fade where height:auto cannot animate). */
   .menu-panel,
   .is-open > .menu-panel {
     position: static;
-    display: none;
     visibility: visible;
-    opacity: 1;
     transform: none;
-    transition: none;
     box-shadow: none;
   }
-  .is-open > .menu-panel { display: block; }
-  .dropdown { inline-size: auto; min-inline-size: 0; max-inline-size: none; padding: 4px 0 12px; border: 0; background: transparent; }
+  .menu-panel {
+    display: none;
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size .3s var(--ease), padding .3s var(--ease), opacity .25s var(--ease), display .3s allow-discrete;
+  }
+  .is-open > .menu-panel { display: block; block-size: auto; opacity: 1; transition: block-size .3s var(--ease), padding .3s var(--ease), opacity .25s var(--ease), display .3s allow-discrete; }
+  .dropdown { inline-size: auto; min-inline-size: 0; max-inline-size: none; padding: 0; border: 0; background: transparent; }
+  .is-open > .dropdown { padding-block: 4px 12px; }
+  @starting-style {
+    .is-open > .menu-panel { block-size: 0; opacity: 0; }
+    .is-open > .dropdown { padding-block: 0; }
+  }
   .dropdown__h { padding-inline: 0; }
 
   /* Every row shows where a tap goes: an arrow on links, the chevron on menus. */
@@ -980,13 +1044,10 @@ html:not(.js) .theme-toggle { display: none; }
      the demo button closes the panel. */
   .header__utility { display: none; }
   .header__cta {
-    position: sticky;
-    inset-block-end: 12px;
-    z-index: 1;
+    flex: none;
     margin-block-start: 20px;
     min-block-size: 48px;
     font-size: 1rem;
-    box-shadow: 0 0 0 12px var(--header-bg), 0 -20px 16px 4px var(--header-bg);
   }
 
   /* Without JS the panel is simply shown in flow. */
@@ -995,6 +1056,8 @@ html:not(.js) .theme-toggle { display: none; }
   html:not(.js) .header__panel {
     position: static;
     display: flex;
+    opacity: 1;
+    clip-path: none;
     flex-basis: 100%;
     padding-inline: 0;
     border: 0;
@@ -1445,6 +1508,8 @@ html:not(.js) .theme-toggle { display: none; }
   color: var(--muted);
 }
 .pillar__fact::before { content: ""; flex: none; inline-size: 6px; block-size: 6px; background: var(--gold); }
+.pillar__fact--brands { flex-wrap: wrap; column-gap: 14px; row-gap: 6px; }
+.pillar__brand { display: inline-flex; align-items: center; gap: 5px; }
 
 /* ==========================================================================
    3. AI — the head and three checks beside a search panel (a decorative product
@@ -2466,6 +2531,33 @@ html:not(.js) .theme-toggle { display: none; }
 .footer__bottom p { margin: 0; }
 .footer__legal { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; }
 
+/* Below full desktop width the brand is a band above the links: logo beside its two lines. */
+@media (max-width: 1279.98px) {
+  .site-footer { padding-block: 56px 28px; }
+  .footer__top { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .footer__brand { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; column-gap: 40px; row-gap: 14px; padding-block-end: 32px; border-block-end: 1px solid rgba(255, 255, 255, .14); }
+  .footer__brand .brand { grid-row: 1 / span 2; }
+  .footer__tagline { align-self: end; max-inline-size: 44ch; margin: 0; }
+  .footer__ctc { align-self: start; }
+  .footer__ctc p { max-inline-size: 52ch; }
+}
+/* Narrower still, the link groups are packed into columns, so a short group leaves no hole. */
+@media (max-width: 959.98px) {
+  .footer__nav { display: block; columns: 3; column-gap: 24px; }
+  .footer__col { break-inside: avoid; margin-block-end: 28px; }
+  .footer__bottom { margin-block-start: 8px; }
+}
+@media (max-width: 719.98px) {
+  .footer__nav { columns: 2; }
+}
+@media (max-width: 599.98px) {
+  .site-footer { padding-block: 44px 24px; }
+  .footer__brand { grid-template-columns: minmax(0, 1fr); justify-items: center; padding-block-end: 28px; text-align: center; }
+  .footer__brand .brand { grid-row: auto; }
+  .footer__ctc { justify-content: center; text-align: start; }
+  .footer__bottom { justify-content: center; text-align: center; }
+}
+
 /* "Page not found": a heading, one sentence and two ways forward, inside the usual shell. */
 .nf { padding-block: clamp(72px, 12vw, 140px); background: var(--bg); }
 .nf__inner { max-inline-size: 640px; }
@@ -2725,7 +2817,6 @@ h3:lang(ar),
   .support__plate { grid-column: 1; grid-row: 2; margin: -64px 0 0; margin-inline-start: clamp(12px, 6vw, 48px); }
 
   .contact__plate { grid-template-columns: minmax(0, 1fr); }
-  .footer__nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 719.98px) {
@@ -2752,7 +2843,6 @@ h3:lang(ar),
   .support__plate { margin-inline: 0; }
   .demo-form { grid-template-columns: minmax(0, 1fr); }
   .demo-form__foot .btn { inline-size: 100%; }
-  .footer__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 479.98px) {
@@ -3134,6 +3224,10 @@ h3:lang(ar),
   background: var(--sp-surface);
 }
 .sp-card__title { margin: 0 0 8px; font-family: var(--sp-head); font-size: 1.0625rem; line-height: 1.35; color: var(--sp-ink); }
+/* Support Portal capabilities: an icon beside a heavier title. */
+.sp--support-portal .sp-card__title { display: flex; align-items: center; gap: 12px; margin-block-end: 12px; font-weight: 700; font-synthesis: weight; }
+.sp-card__icon { display: grid; flex: none; place-items: center; inline-size: 40px; block-size: 40px; border: 1px solid var(--line-gold); border-radius: 10px; background: var(--surface-2); color: var(--gold-text); }
+.sp-card__icon .icon { inline-size: 22px; block-size: 22px; stroke-width: 1.7; }
 .sp-card p, .sp-step p { margin: 0; font-size: .96875rem; line-height: 1.6; color: var(--sp-ink-2); }
 /* How it works: illustrated step cards; an arrow in each tile points to the next step. */
 .sp-steps {
@@ -3690,6 +3784,7 @@ h3:lang(ar),
 .lang-menu { position: relative; }
 .lang-menu summary { gap: 6px; cursor: pointer; list-style: none; }
 .lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu__globe { inline-size: 18px; block-size: 18px; flex: none; }
 .lang-menu__chev { inline-size: 16px; block-size: 16px; transition: rotate .15s; }
 .lang-menu[open] .lang-menu__chev { rotate: 180deg; }
 .lang-menu__list { position: absolute; inset-block-start: calc(100% + 6px); inset-inline-end: 0; z-index: 70; min-inline-size: 160px; margin: 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 34px rgba(16, 20, 27, .18); }
@@ -3697,6 +3792,19 @@ h3:lang(ar),
 .lang-menu__list a:hover { background: var(--surface-2); }
 .lang-menu__list a[aria-current="true"] { color: var(--gold-text); font-weight: 700; }
 .lang-menu__list a:lang(ar) { font-family: var(--font-ar); }
+/* The list fades and drops in, and out again (browsers without ::details-content just show it). */
+.lang-menu::details-content { opacity: 0; transition: opacity .2s var(--ease), content-visibility .2s allow-discrete; }
+.lang-menu[open]::details-content { opacity: 1; }
+.lang-menu__list { translate: 0 -8px; transition: translate .2s var(--ease); }
+.lang-menu[open] .lang-menu__list { translate: 0; }
+@starting-style {
+  .lang-menu[open]::details-content { opacity: 0; }
+  .lang-menu[open] .lang-menu__list { translate: 0 -8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .header__panel .nav__item, .js .header__panel .header__cta, .js .header__panel.is-open .nav__item, .js .header__panel.is-open .header__cta { transition: none; }
+  .header__panel, .nav-scrim, .menu-panel, .is-open > .menu-panel, .lang-menu::details-content, .lang-menu__list { transition: none; }
+}
 @media (max-width: 479.98px) { .lang-menu summary { font-size: .875rem; } }
 
 /* German and French run longer than English: let long words break inside their column. */
@@ -3723,13 +3831,15 @@ h3:lang(ar),
    The picture sets the height, so the form beside it stays compact enough to fit. */
 @media (min-width: 1100px) {
   .login--partner { grid-template-columns: clamp(300px, 26vw, 360px) minmax(0, 1fr); max-inline-size: none; min-block-size: 0; }
-  .login--partner .login__form { padding: 20px 26px; gap: 4px; }
+  /* The gaps grow with the screen, because the picture (and so the card) gets taller with it. */
+  .login--partner .login__form { padding: 14px clamp(26px, 2.4vw, 34px); gap: 0; }
   .login--partner .login__form h1 { font-size: 1.75rem; }
-  .login--partner .login__form .sp-lead { font-size: .9375rem; line-height: 1.45; margin-block-end: 8px; }
-  .login--partner .login__form form { gap: 8px; }
-  .login--partner .login__form .field { gap: 3px; }
-  .login--partner .login__form .field input { min-block-size: 42px; padding-block: 8px; }
-  .login--partner .login__submit { min-block-size: 44px; padding-block: 8px; font-size: 1rem; }
+  .login--partner .login__form .sp-lead { font-size: .9375rem; line-height: 1.5; margin-block: 8px clamp(10px, 8vw - 78px, 28px); }
+  .login--partner .login__form form { gap: clamp(8px, 5vw - 47px, 18px); }
+  .login--partner .login__form .field { gap: clamp(4px, 3vw - 29px, 7px); }
+  .login--partner .login__form .field input { min-block-size: 44px; padding-block: 8px; }
+  .login--partner .login__submit { min-block-size: 44px; margin-block-start: 2px; padding-block: 8px; font-size: 1rem; }
+  .login--partner .login__form .field__hint { margin-block-start: 2px; }
   .login--partner .login__poster img { block-size: auto; aspect-ratio: 1672 / 941; }
 }
 @media (max-width: 1099.98px) {

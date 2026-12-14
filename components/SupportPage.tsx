@@ -8,7 +8,7 @@ const COPY = withLangs({
   en: {
     name: "Support Portal",
     title: "Support Portal",
-    lead: "Customers and partners sign in to the ECM+ support portal to open and follow tickets. If the portal is not reachable from this address yet, the ECM+ team can help directly.",
+    lead: "Clients and partners sign in to the ECM+ support portal to open and follow tickets. If the portal is not reachable from this address yet, the ECM+ team can help directly.",
     contact: "Contact the ECM+ team",
   },
   ar: {

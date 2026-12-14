@@ -1,9 +1,12 @@
 import { srcSetWithBase, withBase } from "@/lib/site";
 import { rich } from "../rich";
+import { SHELL } from "../../shell/dict";
 import type { SectionProps } from "../types";
 
-export default function Support({ t, links }: SectionProps<"support">) {
+export default function Support({ t, links, lang }: SectionProps<"support">) {
   const R = (s: string) => rich(s, links);
+  // This site has no ticket pages: tickets and suggestions are reached by signing in.
+  const portal = links.href(SHELL[lang].header.customerPortal.href);
   return (
     <section className="section support" id="support" aria-labelledby="support-title">
       <div className="wrap support__grid">
@@ -40,7 +43,7 @@ export default function Support({ t, links }: SectionProps<"support">) {
                 <use href="#i-ticket" />
               </svg>
               <h3>
-                <a href={t.k08}>{t.k09}</a>
+                <a href={portal}>{t.k09}</a>
               </h3>
               <p>{R(t.k10)}</p>
               <svg className="icon action__arrow flip" aria-hidden="true" focusable="false">
@@ -52,7 +55,7 @@ export default function Support({ t, links }: SectionProps<"support">) {
                 <use href="#i-track" />
               </svg>
               <h3>
-                <a href={t.k11}>{t.k12}</a>
+                <a href={portal}>{t.k12}</a>
               </h3>
               <p>{t.k13}</p>
               <svg className="icon action__arrow flip" aria-hidden="true" focusable="false">
@@ -64,7 +67,7 @@ export default function Support({ t, links }: SectionProps<"support">) {
                 <use href="#i-idea" />
               </svg>
               <h3>
-                <a href={t.k14}>{t.k15}</a>
+                <a href={portal}>{t.k15}</a>
               </h3>
               <p>{t.k16}</p>
               <svg className="icon action__arrow flip" aria-hidden="true" focusable="false">

@@ -114,13 +114,13 @@ export default function Suite({ t, links }: SectionProps<"suite">) {
               </ul>
             </div>
           </li>
-          {/* The fifth module spans the row: photo beside the plate from tablet width up. No code
-              on its tab until ECM+ confirms one. */}
+          {/* The fifth module spans the row: photo beside the plate from tablet width up. */}
           <li className="card card--wide" id="support-portal" data-reveal="">
             <p className="card__tab">
               <svg className="icon card__tab-icon" aria-hidden="true" focusable="false">
                 <use href="#i-ticket" />
               </svg>
+              <bdi>SP</bdi>
             </p>
             <div className="ph ph--reveal card__ph card__ph--support">
               <img srcSet={srcSetWithBase("/assets/photos/portico/p09-support-800.webp 800w, /assets/photos/portico/p09-support-1200.webp 1200w, /assets/photos/portico/p09-support-1600.webp 1600w")} sizes="(min-width: 720px) 40vw, 100vw" src={withBase("/assets/photos/portico/p09-support-800.webp")} width="1600" height="1067" alt="" loading="lazy" decoding="async" />

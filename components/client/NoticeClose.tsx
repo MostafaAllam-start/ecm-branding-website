@@ -3,19 +3,40 @@
 /** Session key that keeps the announcement hidden; RootDocument's pre-paint script reads it. */
 const NOTICE_KEY = "ecmplus-notice";
 
+/** Folds the banner away (it fades while the page slides up), then calls `done`. */
+function collapse(notice: HTMLElement, done: () => void) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    done();
+    return;
+  }
+  notice.style.overflow = "hidden";
+  notice
+    .animate(
+      [
+        { height: `${notice.offsetHeight}px`, opacity: 1 },
+        { height: "0px", opacity: 0 },
+      ],
+      { duration: 350, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "forwards" },
+    )
+    .addEventListener("finish", done);
+}
+
 /**
- * Dismisses the announcement for the rest of the visit: the page hides it at once, and later
+ * Dismisses the announcement for the rest of the visit: this page folds it away, and later
  * pages hide it before their first paint. Focus moves on to the header, where Tab would go next.
  */
 export default function NoticeClose({ label }: { label: string }) {
-  function dismiss() {
+  function dismiss(event: React.MouseEvent<HTMLButtonElement>) {
     try {
       sessionStorage.setItem(NOTICE_KEY, "closed");
     } catch {
       /* storage blocked: hidden on this page only */
     }
-    document.documentElement.classList.add("notice-closed");
-    document.querySelector<HTMLElement>(".site-header .brand")?.focus();
+    const hide = () => document.documentElement.classList.add("notice-closed");
+    const notice = event.currentTarget.closest<HTMLElement>(".notice");
+    if (notice) collapse(notice, hide);
+    else hide();
+    document.querySelector<HTMLElement>(".site-header .brand")?.focus({ preventScroll: true });
   }
   return (
     <button className="notice__close js-only" type="button" aria-label={label} onClick={dismiss}>

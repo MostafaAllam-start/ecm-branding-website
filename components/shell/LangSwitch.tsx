@@ -13,6 +13,7 @@ export default function LangSwitch({ lang, current }: { lang: Lang; current: str
   return (
     <details className="lang-menu">
       <summary className="lang-switch" aria-label={`${LABEL[lang]}: ${LANG_NAMES[lang]}`}>
+        <svg className="icon lang-menu__globe" aria-hidden="true" focusable="false"><use href="#i-globe" /></svg>
         <span lang={lang}>{LANG_NAMES[lang]}</span>
         <svg className="icon lang-menu__chev" aria-hidden="true" focusable="false"><use href="#i-chev" /></svg>
       </summary>

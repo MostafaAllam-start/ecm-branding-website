@@ -1,4 +1,4 @@
-// The Customer Portal's features, shown under its sign-in card (the counterpart of partner-features.ts,
+// The Client Portal's features, shown under its sign-in card (the counterpart of partner-features.ts,
 // without the partner-only items). All four languages are written here.
 import type { Lang } from "@/lib/site";
 
@@ -8,7 +8,7 @@ export const CUSTOMER_FEATURE_ICONS = ["i-suite", "i-ticket", "i-spark", "i-sear
 // ECM+ is followed by a left-to-right mark (‎) in Arabic, so the + stays after the name.
 export const CUSTOMER_FEATURES: Record<Lang, { title: string; items: [title: string, text: string][] }> = {
   en: {
-    title: "Customer Portal features",
+    title: "Client Portal features",
     items: [
       ["Intelligent Dashboard", "One overview of your support tickets, projects, license status, pending requests, SLA status and important notifications."],
       ["Support Ticket Management", "Create, track, prioritize, escalate and reopen support tickets, with attachments, technical logs, communication history and SLA tracking."],

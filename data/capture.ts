@@ -303,7 +303,7 @@ export const DEPTS: CardDef[] = [
 
 export const CTA = {
   title: b("Make Every Document Work for Your Business.", "حوّلوا وثائقكم إلى أصل رقمي يخدم أعمالكم."),
-  text: b("See capture on your own document types, in Arabic or English.", "مشاهدة الالتقاط على أنواع الوثائق الخاصة بكم، بالعربية أو الإنجليزية."),
+  text: b("See capture on your own document types.", "مشاهدة الالتقاط على أنواع الوثائق الخاصة بكم."),
   request: b("Request a Demo", "اطلب عرضًا تجريبيًا"),
   contact: b("Contact Our Team", "تواصلوا مع فريقنا"),
   prefill: b("We would like to discuss document capture with your team.", "نرغب في مناقشة التقاط الوثائق مع فريقكم."),

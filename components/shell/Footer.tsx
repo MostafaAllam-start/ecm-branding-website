@@ -7,6 +7,9 @@ import type { Linker } from "./links";
 export default function Footer({ lang, links }: { lang: Lang; links: Linker }) {
   const f = SHELL[lang].footer;
   const h = SHELL[lang].header;
+  // The portal column repeats the header's Support Portal menu, just before the company column.
+  const columns: typeof f.columns = [...f.columns];
+  columns.splice(-1, 0, { title: h.supportPortal, links: [h.partnerPortal, h.customerPortal] });
   return (
     <footer className="site-footer on-dark">
       <div className="wrap">
@@ -23,7 +26,7 @@ export default function Footer({ lang, links }: { lang: Lang; links: Linker }) {
           </div>
 
           <nav className="footer__nav" aria-label={f.navAria}>
-            {f.columns.map((col) => (
+            {columns.map((col) => (
               <div className="footer__col" key={col.title}>
                 <h2>{col.title}</h2>
                 <ul>
@@ -35,7 +38,8 @@ export default function Footer({ lang, links }: { lang: Lang; links: Linker }) {
                         data-prefill={l.prefill}
                         rel={l.rel}
                       >
-                        {rich(l.label)}
+                        {/* One flex item, so the space beside a <bdi> name survives. */}
+                        <span>{rich(l.label)}</span>
                       </a>
                     </li>
                   ))}

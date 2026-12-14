@@ -1,7 +1,17 @@
+import { withBase } from "@/lib/site";
 import { rich } from "../rich";
 import type { SectionProps } from "../types";
 
-export default function Why({ t, links }: SectionProps<"why">) {
+/** The services named under the integrations card. Product names stay in Latin script. Nafath's logo is its Arabic name, so Arabic pages show the logo alone. */
+const BRANDS = [
+  { name: "Teams", logo: "microsoft-teams.svg" },
+  { name: "Outlook", logo: "microsoft-outlook.svg" },
+  { name: "Drive", logo: "google-drive.svg" },
+  { name: "WhatsApp", logo: "whatsapp.svg" },
+  { name: "Nafath", wordmark: "نفاذ", logo: "nafath.png", wide: true },
+];
+
+export default function Why({ t, links, lang }: SectionProps<"why">) {
   const R = (s: string) => rich(s, links);
   return (
     <section className="section why" id="why" aria-labelledby="why-title">
@@ -56,7 +66,14 @@ export default function Why({ t, links }: SectionProps<"why">) {
             </span>
             <h3 className="pillar__title">{t.k13}</h3>
             <p className="pillar__text">{R(t.k14)}</p>
-            <p className="pillar__fact">{R(t.k15)}</p>
+            <p className="pillar__fact pillar__fact--brands">
+              {BRANDS.map((b) => (
+                <span className="pillar__brand" key={b.name}>
+                  <img className={b.wide ? "works__logo works__logo--wide" : "works__logo"} src={withBase(`/assets/brands/${b.logo}`)} alt={lang === "ar" && b.wordmark ? b.wordmark : ""} loading="lazy" decoding="async" />
+                  {lang === "ar" && b.wordmark ? null : <bdi>{b.name}</bdi>}
+                </span>
+              ))}
+            </p>
           </li>
         </ul>
       </div>
