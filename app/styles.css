@@ -2482,7 +2482,8 @@ html:not(.js) .theme-toggle { display: none; }
 .field__hint { margin: 0; font-size: .8125rem; line-height: 1.45; color: var(--muted); }
 .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; margin-block-start: 4px; }
 .check { display: flex; align-items: center; gap: 10px; min-block-size: 40px; font-weight: 500; cursor: pointer; }
-.check input { inline-size: 18px; block-size: 18px; margin: 0; accent-color: var(--gold-text); }
+.check input,
+.field .check input[type="checkbox"] { flex: none; inline-size: 18px; block-size: 18px; min-block-size: 0; margin: 0; padding: 0; accent-color: var(--gold-text); }
 .demo-form__foot { grid-column: 1 / -1; display: grid; gap: 12px; justify-items: start; margin-block-start: 4px; }
 
 
@@ -2776,7 +2777,6 @@ h3:lang(ar),
   /* Organization and the modules stack full width; the checkboxes keep their 2 × 2 grid. */
   .checks { gap: 0 16px; margin-block-start: 0; }
   .check { min-block-size: 26px; }
-  .check input { flex: none; }
   .demo-form__foot { margin-block-start: 0; }
 }
 
