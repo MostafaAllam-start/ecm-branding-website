@@ -1,8 +1,9 @@
 import { srcSetWithBase, withBase } from "@/lib/site";
 import { rich } from "../rich";
+import type { HomeCopy } from "../copy";
 import type { SectionProps } from "../types";
 
-export default function Hero({ t, links }: SectionProps<"hero">) {
+export default function Hero({ t, links, x }: SectionProps<"hero"> & { x: HomeCopy["extra"] }) {
   const R = (s: string) => rich(s, links);
   return (
     <section className="hero on-photo" aria-labelledby="hero-title">
@@ -68,7 +69,14 @@ export default function Hero({ t, links }: SectionProps<"hero">) {
             <a className="btn btn--gold btn--lg" href="#contact">{t.k03}</a>
             {" "}
             <a className="btn btn--ghost-light btn--lg" href="#suite">{t.k04}</a>
+            {" "}
+            <a className="btn btn--ghost-light btn--lg" href={`${links.href("capture/")}#demo`}>{x.k01}</a>
           </div>
+          <ul className="hero__proof" data-reveal="">
+            <li>{x.k02}</li>
+            <li>{x.k03}</li>
+            <li>{x.k04}</li>
+          </ul>
           <ol className="hero__path" aria-label={t.k05} data-reveal="">
             <li>
               <a href={links.href("documents/")}>
