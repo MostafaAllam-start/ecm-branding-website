@@ -3975,3 +3975,10 @@ h3:lang(ar),
 .scn__steps h3 { margin: 0; padding-inline-end: 22px; }
 .scn__steps p { grid-column: 1 / -1; margin-block-start: 12px; }
 .scn__steps li { align-content: start; }
+
+/* Explore cards: the icon sits on the same row as the title. */
+.xp__card { grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: start; column-gap: 12px; }
+.xp__card h3 { margin: 0; }
+.xp__card p, .xp__go { grid-column: 1 / -1; }
+.xp__card p { margin-block-start: 6px; }
+.xp__icon { inline-size: 40px; block-size: 40px; }
