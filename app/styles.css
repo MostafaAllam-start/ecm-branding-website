@@ -3864,3 +3864,62 @@ h3:lang(ar),
   .login--partner:has(.login__error) .sp-lead { display: none; }
   .login--partner .login__error { padding-block: 6px; font-size: .875rem; }
 }
+/* ---- Home: tour card, standards row, assistant launcher ---- */
+.hp-band { padding-block: clamp(40px, 6vw, 72px); }
+.tour__card { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: center; padding: clamp(18px, 3vw, 34px); border: 1px solid var(--line); border-radius: 22px; background: var(--surface-2); }
+.tour__copy .section-lead { margin-block: 14px 22px; }
+.tour__copy h2 { margin: 0; }
+.tour__shot { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.tour__bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #151A22; color: #C9CED6; font: 600 .6875rem/1 var(--font-body); }
+.tour__bar i { inline-size: 9px; block-size: 9px; border-radius: 50%; background: #5B6472; }
+.tour__bar i:first-child { background: #E8B84A; }
+.tour__bar span { margin-inline-start: 8px; }
+.tour__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; padding: 16px; }
+.tour__sheet { position: relative; display: grid; align-content: start; gap: 9px; padding: 14px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.tour__sheet b { display: block; block-size: 8px; inline-size: 60%; border-radius: 4px; background: var(--gold); }
+.tour__sheet i { display: block; block-size: 7px; border-radius: 4px; background: var(--line); }
+.tour__sheet i:nth-child(3) { inline-size: 80%; } .tour__sheet i:nth-child(4) { inline-size: 90%; } .tour__sheet i:nth-child(5) { inline-size: 55%; }
+.tour__flag { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; padding: 2px 7px; border-radius: 99px; background: #B42318; color: #fff; font: 700 .5625rem/1.4 var(--font-body); }
+.tour__steps { display: grid; align-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tour__steps li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: 600 .75rem/1.3 var(--font-body); color: var(--ink); }
+.tour__steps li[data-on] { border-color: var(--gold); background: var(--gold-tint); }
+.tour__steps b { flex: none; display: grid; place-items: center; inline-size: 20px; block-size: 20px; border-radius: 50%; background: var(--surface-2); font-size: .625rem; }
+.tour__steps li[data-on] b { background: var(--gold); color: var(--on-gold); }
+
+.std__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+.std__item { padding: 20px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-align: center; }
+.std__icon { display: grid; place-items: center; inline-size: 46px; block-size: 46px; margin: 0 auto 12px; border-radius: 50%; background: var(--gold-tint); color: var(--gold-text); }
+.std__icon .icon { inline-size: 22px; block-size: 22px; stroke-width: 1.7; }
+.std__item h3 { margin: 0; font: 700 1rem/1.3 var(--font-head, var(--font-body)); color: var(--ink); }
+.std__item p { margin: 6px 0 0; font: 400 .875rem/1.5 var(--font-body); color: var(--muted); }
+
+.ask { position: fixed; inset-block-end: 20px; inset-inline-end: 20px; z-index: 90; display: grid; justify-items: end; gap: 12px; }
+.ask__btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px 12px 14px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; background: #151A22; color: #fff; font: 700 .875rem/1 var(--font-body); cursor: pointer; box-shadow: 0 14px 26px -12px rgba(21, 26, 34, .6); transition: transform .2s var(--ease, ease), box-shadow .2s; }
+.ask__btn:hover { transform: translateY(-2px); }
+.ask__btn:focus-visible, .ask__x:focus-visible, .ask__link:focus-visible { outline: 2px solid var(--focus-on-dark, #F0B100); outline-offset: 2px; }
+.ask__spark { display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 50%; background: var(--gold); color: #151A22; font-size: .875rem; }
+.ask__panel { inline-size: min(340px, calc(100vw - 40px)); overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 30px 60px -20px rgba(21, 26, 34, .5); }
+.ask__panel:not([hidden]) { animation: ask-in .22s var(--ease, ease-out); }
+@keyframes ask-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+.ask__head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #151A22; color: #fff; }
+.ask__mark { flex: none; display: grid; place-items: center; inline-size: 34px; block-size: 34px; border-radius: 50%; background: var(--gold); color: #151A22; font-weight: 800; }
+.ask__title { margin: 0; font: 700 .9375rem/1.2 var(--font-body); }
+.ask__sub { margin: 2px 0 0; font: 500 .75rem/1.3 var(--font-body); color: #C9CED6; }
+.ask__x { margin-inline-start: auto; display: grid; place-items: center; inline-size: 32px; block-size: 32px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #C9CED6; cursor: pointer; }
+.ask__x:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.ask__x svg { inline-size: 16px; block-size: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.ask__body { display: grid; gap: 12px; padding: 16px; }
+.ask__body p { margin: 0; font: 400 .9375rem/1.5 var(--font-body); color: var(--ink-2); }
+.ask__body .btn { justify-content: center; }
+.ask__link { text-align: center; font: 700 .875rem/1.3 var(--font-body); color: var(--gold-text); text-decoration: none; }
+.ask__link:hover { text-decoration: underline; }
+
+@media (max-width: 860px) {
+  .tour__card { grid-template-columns: minmax(0, 1fr); }
+  .tour__shot { order: 2; }
+}
+@media (max-width: 480px) {
+  .tour__body { grid-template-columns: minmax(0, 1fr); }
+  .ask { inset-block-end: 14px; inset-inline-end: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ask__panel:not([hidden]) { animation: none; } .ask__btn { transition: none; } }

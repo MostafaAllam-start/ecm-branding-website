@@ -278,6 +278,39 @@ const EN = {
     "k22": "Message",
     "k23": "Optional: current system, team size or expected timeline.",
     "k24": "Request a demo"
+  },
+  "tour": {
+    "k01": "Self-guided tour",
+    "k02": "See a document go from paper to archive in two minutes.",
+    "k03": "Pick a sample, fix what is wrong with it, and follow it through scanning, extraction and archiving. Nothing to install, and nothing is uploaded.",
+    "k04": "Try the tour",
+    "k05": "Document Capture · demo",
+    "k06": "Problem",
+    "k07": "Remove the clip",
+    "k08": "Flatten the sheet",
+    "k09": "Place on the ready stack"
+  },
+  "standards": {
+    "k01": "Security and standards",
+    "k02": "Built for the controls your auditors ask about.",
+    "k03": "Traceable access",
+    "k04": "Every view and download is recorded.",
+    "k05": "Two-step sign-in",
+    "k06": "Staff can also sign in with Nafath.",
+    "k07": "On your servers",
+    "k08": "On-premises or private cloud.",
+    "k09": "Retention rules",
+    "k10": "Run on schedule, with a complete audit trail.",
+    "k11": "Arabic and English",
+    "k12": "Right-to-left layouts throughout."
+  },
+  "ask": {
+    "k01": "Ask ECM+",
+    "k02": "A guided demo of the AI assistant",
+    "k03": "Pick a sample question and see the assistant answer from sample documents.",
+    "k04": "Open the assistant demo",
+    "k05": "Talk to the team",
+    "k06": "Close"
   }
 };
 
@@ -558,6 +591,39 @@ const AR: HomeCopy = {
     "k22": "الرسالة",
     "k23": "اختياري: النظام الحالي، أو حجم الفريق، أو الإطار الزمني المتوقع.",
     "k24": "اطلب عرضًا تجريبيًا"
+  },
+  "tour": {
+    "k01": "جولة ذاتية",
+    "k02": "شاهدوا وثيقة تنتقل من الورق إلى الأرشيف في دقيقتين.",
+    "k03": "اختاروا نموذجًا، وعالجوا ما فيه من خلل، ثم تابعوه عبر المسح والاستخراج والأرشفة. لا حاجة إلى تثبيت أي شيء، ولا يُرفع أي ملف.",
+    "k04": "ابدؤوا الجولة",
+    "k05": "التقاط الوثائق · عرض تجريبي",
+    "k06": "مشكلة",
+    "k07": "إزالة المشبك",
+    "k08": "تسوية الورقة",
+    "k09": "وضعها على كومة الجاهز"
+  },
+  "standards": {
+    "k01": "الأمان والمعايير",
+    "k02": "مصمَّمة وفق الضوابط التي يسأل عنها المدقّقون.",
+    "k03": "وصول قابل للتتبع",
+    "k04": "يُسجَّل كل عرض وتنزيل.",
+    "k05": "تسجيل دخول بخطوتين",
+    "k06": "ويمكن للموظفين الدخول عبر نفاذ.",
+    "k07": "على خوادمكم",
+    "k08": "داخل المؤسسة أو على سحابة خاصة.",
+    "k09": "قواعد الاحتفاظ",
+    "k10": "تعمل وفق جدول زمني، مع سجل تدقيق كامل.",
+    "k11": "العربية والإنجليزية",
+    "k12": "تخطيطات من اليمين إلى اليسار في كل الشاشات."
+  },
+  "ask": {
+    "k01": "اسألوا ECM+",
+    "k02": "عرض موجَّه لمساعد الذكاء الاصطناعي",
+    "k03": "اختاروا سؤالًا نموذجيًا وشاهدوا المساعد يجيب انطلاقًا من وثائق نموذجية.",
+    "k04": "افتحوا العرض التجريبي للمساعد",
+    "k05": "تحدثوا إلى الفريق",
+    "k06": "إغلاق"
   }
 };
 

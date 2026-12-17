@@ -1,5 +1,6 @@
 import ReactDOM from "react-dom";
 import { srcSetWithBase, withBase, type Lang } from "@/lib/site";
+import AskLauncher from "../client/AskLauncher";
 import ContactPrefill from "../client/ContactPrefill";
 import DemoForm from "../client/DemoForm";
 import SectorScroller from "../client/SectorScroller";
@@ -16,9 +17,11 @@ import Hero from "./sections/Hero";
 import Lifecycle from "./sections/Lifecycle";
 import News from "./sections/News";
 import Sectors from "./sections/Sectors";
+import Standards from "./sections/Standards";
 import Start from "./sections/Start";
 import Suite from "./sections/Suite";
 import Support from "./sections/Support";
+import Tour from "./sections/Tour";
 import Why from "./sections/Why";
 
 const HERO_SET = [800, 1200, 1600].map((w) => `/assets/photos/portico/p01-suite-${w}.webp ${w}w`).join(", ");
@@ -44,10 +47,12 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <main id="main" tabIndex={-1}>
         <Hero t={t.hero} {...p} />
         <Suite t={t.suite} {...p} />
+        <Tour t={t.tour} {...p} />
         <Why t={t.why} {...p} />
         <Ai t={t.ai} {...p} />
         <Lifecycle t={t.lifecycle} {...p} />
         <Governance t={t.governance} {...p} />
+        <Standards t={t.standards} {...p} />
         <Deploy t={t.deploy} {...p} />
         <Sectors t={t.sectors} {...p} />
         <Start t={t.start} {...p} />
@@ -56,6 +61,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <Contact t={t.contact} {...p} />
       </main>
       <TraceEvidence />
+      <AskLauncher t={t.ask} chatHref={links.href("chat/")} contactHref={links.href("#contact")} />
       <SectorScroller />
       <ContactPrefill />
       <DemoForm lang={lang} />
