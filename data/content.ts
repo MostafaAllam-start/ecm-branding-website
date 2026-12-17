@@ -361,7 +361,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
       capabilities: [
         ["Planning", "Month, week and day calendars, rooms and buildings with clash detection, and a warning when the organizer is double-booked."],
         ["In person and online", "Microsoft Teams, Google Meet, Zoom, Beem or ECM+ Meet hosted by your organization, with Google Calendar synchronization."],
-        ["Bilingual invitations", "Invitations are sent in Arabic, English or both, or in each invitee’s language."],
+        ["Multi-language invitations", "Invitations are sent in any supported language, or in each invitee’s language."],
         ["During the session", "Attendance, agenda notes and chat are recorded during the meeting."],
         ["Voting", "Single or multiple choice per agenda item. Results stay hidden until a member votes or the vote closes, and a closed vote is final."],
         ["Minutes and digital signature", "Minutes are prepared from the meeting, presented to members for signature with progress tracking and reminders, then distributed and archived."],
@@ -394,7 +394,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
       capabilities: [
         ["التخطيط", "تقويم شهري وأسبوعي ويومي، وقاعات ومبانٍ مع كشف التعارض، وتنبيه عند تعارض مواعيد المنظِّم."],
         ["حضوريًا وعن بُعد", "<bdi>Microsoft Teams</bdi> و<bdi>Google Meet</bdi> و<bdi>Zoom</bdi> و<bdi>Beem</bdi> و<bdi>ECM+ Meet</bdi> المستضاف لدى مؤسستكم، إلى جانب المزامنة مع <bdi>Google Calendar</bdi>."],
-        ["دعوات ثنائية اللغة", "تُرسَل الدعوات بالعربية أو الإنجليزية أو باللغتين معًا، أو بلغة كل مدعوّ."],
+        ["دعوات متعددة اللغات", "تُرسَل الدعوات بأي لغة مدعومة، أو بلغة كل مدعوّ."],
         ["في أثناء الجلسة", "يُسجَّل الحضور وملاحظات جدول الأعمال والمحادثة في أثناء الاجتماع."],
         ["التصويت", "تصويت باختيار واحد أو متعدد على كل بند، وتبقى النتائج محجوبة حتى يصوّت العضو أو يُغلق التصويت، والتصويت المغلق نهائي."],
         ["المحاضر والتوقيع الرقمي", "يُعدّ المحضر من وقائع الاجتماع، ويُعرض على الأعضاء للتوقيع مع متابعة التقدم والتذكير، ثم يُوزَّع ويُؤرشف."],
@@ -504,7 +504,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
       whoTitle: "A Canadian company and the owner of the suite",
       who: [
         "ECM Plus is a Canadian company and the owner and publisher of the ECM+ Business Suite.",
-        "The suite brings document management, official correspondence, process automation and meeting management together in one bilingual environment.",
+        "The suite brings document management, official correspondence, process automation and meeting management together in one multi-language environment.",
       ],
       suiteLabel: "The suite",
       suiteTitle: "5 integrated modules",
@@ -539,7 +539,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
       whoTitle: "شركة كندية مالكة للمنظومة",
       who: [
         "<bdi>ECM Plus</bdi> شركة كندية، وهي المالكة لمنظومة <bdi>ECM+ Business Suite</bdi> والناشرة لها.",
-        "وتجمع المنظومة إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات وإدارة الاجتماعات في بيئة واحدة ثنائية اللغة.",
+        "وتجمع المنظومة إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات وإدارة الاجتماعات في بيئة واحدة متعددة اللغات.",
       ],
       suiteLabel: "المنظومة",
       suiteTitle: "5 أنظمة متكاملة",

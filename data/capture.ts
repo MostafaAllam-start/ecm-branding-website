@@ -253,7 +253,7 @@ export const SECTION_COPY = {
   channels: { label: b("Capture channels", "طرق الالتقاط"), title: b("One Platform. Multiple Ways to Capture", "منصة واحدة. طرق متعددة للالتقاط") },
   intel: { label: b("Document intelligence", "ذكاء الوثائق"), title: b("Beyond Digitization. Into Document Intelligence.", "ما بعد الرقمنة: نحو ذكاء الوثائق.") },
   benefits: { label: b("Benefits", "الفوائد"), title: b("Turn Document Processing into Business Efficiency", "حوّلوا معالجة الوثائق إلى كفاءة في العمل") },
-  adv: { label: b("Advanced capabilities", "قدرات متقدمة"), title: b("Built for high-volume, bilingual archives", "مصمّمة للأرشيفات ثنائية اللغة عالية الحجم") },
+  adv: { label: b("Advanced capabilities", "قدرات متقدمة"), title: b("Built for high-volume, multi-language archives", "مصمّمة للأرشيفات متعددة اللغات عالية الحجم") },
   dept: { label: b("By department", "حسب الإدارة"), title: b("The same capture, in every department", "الالتقاط نفسه في كل إدارة") },
 };
 

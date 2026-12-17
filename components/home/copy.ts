@@ -6,7 +6,7 @@ import type { Lang } from "@/lib/site";
 const EN = {
   "hero": {
     "k01": "From document to decision, in one suite.",
-    "k02": "ECM+ brings documents, correspondence, processes and meetings into one bilingual suite.",
+    "k02": "ECM+ brings documents, correspondence, processes and meetings into one multi-language suite.",
     "k03": "Request a demo",
     "k04": "Explore the suite",
     "k05": "The suite's modules",
@@ -370,7 +370,7 @@ export type HomeCopy = { [S in keyof typeof EN]: { [K in keyof (typeof EN)[S]]: 
 const AR: HomeCopy = {
   "hero": {
     "k01": "من الوثيقة إلى القرار، في منظومة واحدة.",
-    "k02": "تجمع منظومة <bdi>ECM+</bdi> الوثائق والمراسلات والإجراءات والاجتماعات في بيئة واحدة، بالعربية والإنجليزية.",
+    "k02": "تجمع منظومة <bdi>ECM+</bdi> الوثائق والمراسلات والإجراءات والاجتماعات في بيئة واحدة، بلغات متعددة.",
     "k03": "اطلب عرضًا تجريبيًا",
     "k04": "استكشف المنظومة",
     "k05": "أنظمة المنظومة",
