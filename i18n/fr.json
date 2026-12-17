@@ -1241,5 +1241,8 @@
  "Register, route, approve and dispatch official letters with a record of every step.": "Enregistrez, acheminez, approuvez et expédiez les courriers officiels avec la trace de chaque étape.",
  "Design processes and forms, run them, and watch every step.": "Concevez processus et formulaires, exécutez-les et suivez chaque étape.",
  "From agenda to signed minutes and tracked action items.": "De l’ordre du jour au procès-verbal signé et aux actions suivies.",
- "Open module": "Ouvrir le module"
+ "Open module": "Ouvrir le module",
+ "Multi-language": "Multilingue",
+ "Language support, with right-to-left layouts.": "Prise en charge de plusieurs langues, avec mises en page de droite à gauche.",
+ "language support, right-to-left included": "langues prises en charge, de droite à gauche incluses"
 }

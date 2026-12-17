@@ -7,7 +7,7 @@ type P = { x: X; links: Linker };
 
 /** Plain facts the page already states, as big numbers. */
 export function Glance({ x }: P) {
-  const items: [string, string][] = [["5", x.k07], ["7", x.k08], ["2", x.k09], ["1", x.k10]];
+  const items: [string, string][] = [["5", x.k07], ["7", x.k08], ["Multi", x.k09], ["1", x.k10]];
   return (
     <section className="hp-band glance" aria-labelledby="glance-title">
       <div className="wrap">

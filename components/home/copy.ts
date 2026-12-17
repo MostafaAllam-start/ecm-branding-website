@@ -301,8 +301,8 @@ const EN = {
     "k08": "On-premises or private cloud.",
     "k09": "Retention rules",
     "k10": "Run on schedule, with a complete audit trail.",
-    "k11": "Arabic and English",
-    "k12": "Right-to-left layouts throughout."
+    "k11": "Multi-language",
+    "k12": "Language support, with right-to-left layouts."
   },
   "ask": {
     "k01": "Ask ECM+",
@@ -315,13 +315,13 @@ const EN = {
   "extra": {
     "k01": "Try the tour",
     "k02": "5 integrated modules",
-    "k03": "Arabic and English",
+    "k03": "Multi-language",
     "k04": "On your servers",
     "k05": "At a glance",
     "k06": "One platform, from capture to committee.",
     "k07": "integrated modules",
     "k08": "capture stages, from preparation to archive",
-    "k09": "languages: Arabic and English",
+    "k09": "language support, right-to-left included",
     "k10": "environment for documents, letters, processes and meetings",
     "k11": "Example scenario",
     "k12": "A letter arrives. Here is what happens next.",
@@ -665,8 +665,8 @@ const AR: HomeCopy = {
     "k08": "داخل المؤسسة أو على سحابة خاصة.",
     "k09": "قواعد الاحتفاظ",
     "k10": "تعمل وفق جدول زمني، مع سجل تدقيق كامل.",
-    "k11": "العربية والإنجليزية",
-    "k12": "تخطيطات من اليمين إلى اليسار في كل الشاشات."
+    "k11": "متعدد اللغات",
+    "k12": "دعم لغات متعددة، مع تخطيطات من اليمين إلى اليسار."
   },
   "ask": {
     "k01": "اسألوا ECM+",
@@ -679,13 +679,13 @@ const AR: HomeCopy = {
   "extra": {
     "k01": "ابدؤوا الجولة",
     "k02": "5 أنظمة متكاملة",
-    "k03": "العربية والإنجليزية",
+    "k03": "متعدد اللغات",
     "k04": "على خوادمكم",
     "k05": "نظرة سريعة",
     "k06": "منصة واحدة، من الالتقاط إلى اللجنة.",
     "k07": "أنظمة متكاملة",
     "k08": "مراحل التقاط، من التحضير إلى الأرشفة",
-    "k09": "لغتان: العربية والإنجليزية",
+    "k09": "دعم اللغات، بما فيها الاتجاه من اليمين إلى اليسار",
     "k10": "بيئة واحدة للوثائق والمراسلات والإجراءات والاجتماعات",
     "k11": "سيناريو توضيحي",
     "k12": "تصل مراسلة. وهذا ما يحدث بعد ذلك.",
