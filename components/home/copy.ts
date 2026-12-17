@@ -288,7 +288,8 @@ const EN = {
     "k06": "Problem",
     "k07": "Remove the clip",
     "k08": "Flatten the sheet",
-    "k09": "Place on the ready stack"
+    "k09": "Place on the ready stack",
+    "k10": "Fixed"
   },
   "standards": {
     "k01": "Security and standards",
@@ -652,7 +653,8 @@ const AR: HomeCopy = {
     "k06": "مشكلة",
     "k07": "إزالة المشبك",
     "k08": "تسوية الورقة",
-    "k09": "وضعها على كومة الجاهز"
+    "k09": "وضعها على كومة الجاهز",
+    "k10": "تم الإصلاح"
   },
   "standards": {
     "k01": "الأمان والمعايير",

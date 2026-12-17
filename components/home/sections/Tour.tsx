@@ -14,7 +14,7 @@ export default function Tour({ t, links }: SectionProps<"tour">) {
               <div className="tour__sheet">
                 <b />
                 <i /><i /><i /><i />
-                <span className="tour__flag">{t.k06}</span>
+                <span className="tour__flag"><em>{t.k06}</em><em>{t.k10}</em></span>
               </div>
               <ol className="tour__steps">
                 {steps.map((s, i) => (

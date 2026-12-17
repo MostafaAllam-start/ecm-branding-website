@@ -4002,3 +4002,12 @@ h3:lang(ar),
 @keyframes tour-b2 { 0%, 30% { background: var(--surface-2); color: var(--ink); } 33%, 63% { background: var(--gold); color: var(--on-gold); } 66%, 96% { background: #2E7D4F; color: #fff; } 100% { background: var(--surface-2); color: var(--ink); } }
 @keyframes tour-b3 { 0%, 63% { background: var(--surface-2); color: var(--ink); } 66%, 90% { background: var(--gold); color: var(--on-gold); } 93%, 96% { background: #2E7D4F; color: #fff; } 100% { background: var(--surface-2); color: var(--ink); } }
 @media (prefers-reduced-motion: reduce) { .tour__sheet::after { display: none; } .tour__flag, .tour__steps li, .tour__steps li b { animation: none !important; } }
+
+/* The flag names the state: "Problem" while the sheet has one, "Fixed" once the steps are done. */
+.tour__flag { display: inline-grid; }
+.tour__flag em { grid-area: 1 / 1; font-style: normal; text-align: center; }
+.tour__flag em:first-child { animation: tour-t1 9s linear infinite; }
+.tour__flag em:last-child { opacity: 0; animation: tour-t2 9s linear infinite; }
+@keyframes tour-t1 { 0%, 86% { opacity: 1; } 89%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes tour-t2 { 0%, 86% { opacity: 0; } 89%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tour__flag em { animation: none !important; } .tour__flag em:last-child { display: none; } }
