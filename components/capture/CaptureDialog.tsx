@@ -24,6 +24,9 @@ export default function CaptureDialog({
     if (open && !d.open) {
       opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       d.showModal();
+      // showModal() would put focus on the first control, the close button, and light up its ring. The panel
+      // takes the focus instead (the dialog is named by its title); Tab still reaches the close button first.
+      d.querySelector<HTMLElement>(".cap-modal__box")?.focus({ preventScroll: true });
       d.querySelector(".cap-modal__body")?.scrollTo(0, 0);
       root.classList.add("cap-modal-open");
     } else if (!open && d.open) {
@@ -47,7 +50,7 @@ export default function CaptureDialog({
       }}
       onClick={(e) => { if (e.target === dlg.current) dlg.current?.close(); }}
     >
-      <div className="cap-modal__box">
+      <div className="cap-modal__box" tabIndex={-1}>
         <div className="cap-modal__bar">
           <h2 className="cap-modal__title" id={titleId}>{title}</h2>
           <button type="button" className="btn btn--ghost-gold cap-modal__btn cap-modal__x cap-ibtn" onClick={() => dlg.current?.close()} aria-label={closeLabel} data-tip={closeLabel}>
