@@ -10,6 +10,12 @@
 .csc__main > .cdk__h, .cdk__side > .cdk__h:first-child { margin-block-start: 0; }
 :lang(ar) .cdk__h { letter-spacing: 0; text-transform: none; font-size: .875rem; }
 .cdk__acts { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 16px; }
+/* The two actions are choices; the one picked is filled in until Execute plays it. */
+.cdk__acts .btn[aria-pressed="true"] { background: var(--gold-tint); border-color: var(--sp-accent); color: var(--sp-ink); box-shadow: 0 0 0 3px var(--gold-ring); }
+.cdk__exec { display: grid; gap: 6px; margin-block-start: 12px; animation: cdk-in .25s ease-out; }
+.cdk__exec .btn { inline-size: 100%; min-block-size: 46px; font-size: 1rem; }
+.cdk__hint { margin: 0; font-size: .8125rem; line-height: 1.45; color: var(--sp-ink-2); text-align: center; }
+@keyframes cdk-in { from { opacity: 0; transform: translateY(-6px); } }
 .cap-demo--thumb { display: block; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
 
 /* ---- Document check ---- */
@@ -143,7 +149,7 @@
   .dms__tree ul ul li { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cdk__steps li span, .cdk[data-working] .cdk__mark { animation: none; }
+  .cdk__steps li span, .cdk[data-working] .cdk__mark, .cdk__exec { animation: none; }
   .cdk__mark, .cdk__sheet, .csc__tile { transition: none; }
   .csc__tile:hover { translate: none; }
 }

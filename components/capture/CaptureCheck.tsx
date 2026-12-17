@@ -16,6 +16,8 @@ export default function CaptureCheck({ lang, start }: { lang: Lang; start: numbe
   const [fixed, setFixed] = useState<Record<number, boolean>>({});
   const [sent, setSent] = useState<Record<number, boolean>>({});
   const [step, setStep] = useState<Record<number, number>>({}); // 0 idle, 1..3 working, 4 done
+  const [plan, setPlan] = useState<Record<number, "fix" | "send" | undefined>>({}); // the action picked, waiting for Execute
+  const [sending, setSending] = useState<Record<number, boolean>>({});
   const [live, setLive] = useState("");
   const timers = useRef<number[]>([]);
   useEffect(() => { setI(start); }, [start]);
@@ -27,25 +29,46 @@ export default function CaptureCheck({ lang, start }: { lang: Lang; start: numbe
   const key = SAMPLE_KEYS[i % 5];
   const s = SAMPLES[key];
   const st = step[i] ?? 0;
-  const working = st > 0 && st < 4;
   const isFixed = !!fixed[i];
+  const fixing = st > 0 && st < 4;
+  const busy = fixing || !!sending[i];
+  const picked = plan[i];
+  const done = isFixed || !!sent[i]; // an action has been carried out on this sheet
   const manual = !!sent[i] || (cond.status === "manual" && !isFixed);
   const t = (b: Bi) => fmt(b, lang);
   const p = (b: Bi) => plain(b, lang);
 
-  const act = () => {
-    if (working || isFixed) return;
-    const n = i;
-    setSent((m) => ({ ...m, [n]: false }));
-    if (reduced()) { setStep((m) => ({ ...m, [n]: 4 })); setFixed((m) => ({ ...m, [n]: true })); setLive(p(CHECK.done)); return; }
-    [1, 2, 3].forEach((k) => timers.current.push(window.setTimeout(() => setStep((m) => ({ ...m, [n]: k })), (k - 1) * 900)));
-    timers.current.push(window.setTimeout(() => { setStep((m) => ({ ...m, [n]: 4 })); setFixed((m) => ({ ...m, [n]: true })); setLive(p(CHECK.done)); }, 2700));
+  // Choosing an action only marks the plan; Execute then plays it out.
+  const pick = (what: "fix" | "send") => {
+    if (busy) return;
+    setPlan((m) => ({ ...m, [i]: m[i] === what ? undefined : what }));
+    setLive(plan[i] === what ? "" : p(CHECK.picked));
   };
-  const send = () => { if (working) return; setSent((m) => ({ ...m, [i]: true })); setFixed((m) => ({ ...m, [i]: false })); setStep((m) => ({ ...m, [i]: 0 })); setLive(p(CHECK.sent)); };
+  const clearPlan = (n: number) => setPlan((m) => ({ ...m, [n]: undefined }));
+  const fix = (n: number) => {
+    setSent((m) => ({ ...m, [n]: false }));
+    const finish = () => { setStep((m) => ({ ...m, [n]: 4 })); setFixed((m) => ({ ...m, [n]: true })); clearPlan(n); setLive(p(CHECK.done)); };
+    if (reduced()) { finish(); return; }
+    [1, 2, 3].forEach((k) => timers.current.push(window.setTimeout(() => setStep((m) => ({ ...m, [n]: k })), (k - 1) * 900)));
+    timers.current.push(window.setTimeout(finish, 2700));
+  };
+  const sendAway = (n: number) => {
+    const finish = () => {
+      setSending((m) => ({ ...m, [n]: false })); setSent((m) => ({ ...m, [n]: true })); setFixed((m) => ({ ...m, [n]: false }));
+      setStep((m) => ({ ...m, [n]: 0 })); clearPlan(n); setLive(p(CHECK.sent));
+    };
+    if (reduced()) { finish(); return; }
+    setSending((m) => ({ ...m, [n]: true }));
+    timers.current.push(window.setTimeout(finish, 1400));
+  };
+  const execute = () => {
+    if (busy || !picked) return;
+    if (picked === "fix") fix(i); else sendAway(i);
+  };
   const go = (d: number) => setI((v) => (v + d + N) % N);
 
   return (
-    <div className="cdk" data-kind={kind} data-fixed={isFixed ? "" : undefined} data-working={working ? "" : undefined}>
+    <div className="cdk" data-kind={kind} data-fixed={isFixed ? "" : undefined} data-working={busy ? "" : undefined}>
       <div className="cdk__stage">
         <div className="cdk__paper">
           <div className="cdk__sheet">
@@ -78,10 +101,21 @@ export default function CaptureCheck({ lang, start }: { lang: Lang; start: numbe
         </ol>
         <h3 className="cdk__h">{t(CHECK.outcome)}</h3>
         <p className="cdk__out">{manual ? t(CHECK.outManual) : t(CHECK.outReady)}</p>
-        <div className="cdk__acts">
-          <button type="button" className="btn btn--gold" onClick={act} disabled={working || isFixed} aria-disabled={working || isFixed}>{working ? t(CHECK.working) : t(CHECK.doIt)}</button>
-          <button type="button" className="btn btn--ghost-gold" onClick={send} disabled={working || !!sent[i]}>{t(CHECK.send)}</button>
-        </div>
+        {/* Once an action has been carried out the sheet is settled, so the choices go away. */}
+        {!done && (
+          <div className="cdk__acts">
+            <button type="button" className="btn btn--ghost-gold" onClick={() => pick("fix")} aria-pressed={picked === "fix"} disabled={busy}>{t(CHECK.doIt)}</button>
+            <button type="button" className="btn btn--ghost-gold" onClick={() => pick("send")} aria-pressed={picked === "send"} disabled={busy}>{t(CHECK.send)}</button>
+          </div>
+        )}
+        {!done && (picked || busy) && (
+          <div className="cdk__exec">
+            <button type="button" className="btn btn--gold" onClick={execute} disabled={busy} aria-disabled={busy}>
+              {fixing ? t(CHECK.working) : sending[i] ? t(CHECK.sending) : t(CHECK.execute)}
+            </button>
+            {!busy && <p className="cdk__hint">{t(CHECK.executeHint)}</p>}
+          </div>
+        )}
         <p className="cap-sr" role="status" aria-live="polite">{live}</p>
       </div>
     </div>

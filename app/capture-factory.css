@@ -128,12 +128,19 @@
 .cf__caption-x svg { inline-size: 14px; block-size: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .2s; }
 .cf__caption[data-open="false"] .cf__caption-x svg { rotate: 180deg; }
 @media (pointer: coarse) { .cf__caption-x { inline-size: 44px; block-size: 44px; inset-block-start: -10px; inset-inline-end: -12px; } }
-.cf__caption-body { display: grid; grid-template-rows: 1fr; gap: 4px; transition: grid-template-rows .25s var(--ease), opacity .2s; }
-.cf__caption-body > div { overflow: hidden; display: grid; gap: 4px; min-block-size: 0; }
-.cf__caption[data-open="false"] .cf__caption-body { grid-template-rows: 0fr; opacity: 0; visibility: hidden; inline-size: 0; transition: grid-template-rows .25s var(--ease), opacity .2s, visibility 0s .25s, inline-size 0s .25s; }
+/* The description animates its own height (auto <-> 0) so the box never re-wraps into a tall column while it collapses. */
+.cf__caption-body { display: block; transition: opacity .2s; }
+.cf__caption-body > div { overflow: hidden; display: grid; gap: 4px; min-block-size: 0; block-size: auto; interpolate-size: allow-keywords; transition: block-size .25s var(--ease); }
+/* Closed: height and fade play first; display:none (and with it the narrower box) lands only when they are done. */
+.cf__caption[data-open="false"] .cf__caption-body { display: none; opacity: 0; transition: opacity .2s, display .25s allow-discrete; }
+.cf__caption[data-open="false"] .cf__caption-body > div { block-size: 0; }
+@starting-style {
+  .cf__caption[data-open="true"] .cf__caption-body { opacity: 0; }
+  .cf__caption[data-open="true"] .cf__caption-body > div { block-size: 0; }
+}
 .cf__caption { inline-size: fit-content; }
 .cf__caption[data-open="false"] .cf__caption-t .cap-tag { display: none; }
-@media (prefers-reduced-motion: reduce) { .cf__caption-body, .cf__caption-x svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cf__caption-body, .cf__caption-body > div, .cf__caption-x svg { transition: none; } }
 
 /* The "Open a category" row is not shown beside the factory: the bins and documents open the same views.
    It stays in the tab order for keyboard users and appears only while it has focus. */
