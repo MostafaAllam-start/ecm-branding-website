@@ -3969,3 +3969,9 @@ h3:lang(ar),
   main :where(h1, h2, h3, h4, p, li, a, span) { overflow-wrap: anywhere; }
   main :where(.btn) { max-inline-size: 100%; white-space: normal; text-align: center; }
 }
+
+/* Scenario cards: the title sits beside its icon. */
+.scn__steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; }
+.scn__steps h3 { margin: 0; padding-inline-end: 22px; }
+.scn__steps p { grid-column: 1 / -1; margin-block-start: 12px; }
+.scn__steps li { align-content: start; }
