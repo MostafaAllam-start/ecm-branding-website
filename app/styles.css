@@ -4011,3 +4011,41 @@ h3:lang(ar),
 @keyframes tour-t1 { 0%, 86% { opacity: 1; } 89%, 97% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes tour-t2 { 0%, 86% { opacity: 0; } 89%, 97% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tour__flag em { animation: none !important; } .tour__flag em:last-child { display: none; } }
+
+/* Tour card scene: a crumpled sheet loses its clip, is flattened, then lands on the ready stack. */
+.tour__stage { position: relative; display: grid; min-block-size: 128px; }
+.tour__sheet::after { display: none; }
+.tour__sheet { transform-origin: 50% 50%; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .5); animation: tour-sheet 9s ease-in-out infinite; }
+.tour__stack { position: absolute; inset-inline-end: 6%; inset-block-end: 8%; inline-size: 28%; block-size: 26%; }
+.tour__stack i { position: absolute; inset: 0; border: 1px solid var(--line-strong, var(--line)); border-radius: 4px; background: var(--surface); }
+.tour__stack i:nth-child(1) { transform: translateY(0); }
+.tour__stack i:nth-child(2) { transform: translateY(-3px); }
+.tour__stack i:nth-child(3) { transform: translateY(-6px); }
+.tour__stack i:nth-child(3)::after { content: "\2713"; position: absolute; inset: 0; display: grid; place-items: center; color: #2E7D4F; font: 800 .75rem/1 var(--font-body); opacity: 0; animation: tour-ok 9s linear infinite; }
+.tour__clip { position: absolute; inset-block-start: -5px; inset-inline-start: 16%; inline-size: 9px; block-size: 24px; border: 2px solid #9AA4B2; border-radius: 6px; animation: tour-clip 9s ease-in infinite; }
+@keyframes tour-sheet {
+  0%, 30% { transform: rotate(-3deg) skewX(-4deg); opacity: 1; }
+  40%, 63% { transform: rotate(0) skewX(0); opacity: 1; }
+  66% { transform: rotate(0) skewX(0); opacity: 1; }
+  87% { transform: translate(34%, 32%) scale(.35); opacity: 1; }
+  89%, 96.9% { transform: translate(34%, 32%) scale(.35); opacity: 0; }
+  97% { transform: rotate(-3deg) skewX(-4deg); opacity: 0; }
+  100% { transform: rotate(-3deg) skewX(-4deg); opacity: 1; }
+}
+@keyframes tour-clip {
+  0%, 16% { opacity: 1; transform: translateY(0) rotate(0); }
+  30%, 96.9% { opacity: 0; transform: translateY(-30px) rotate(24deg); }
+  97% { opacity: 0; transform: translateY(0) rotate(0); }
+  100% { opacity: 1; transform: translateY(0) rotate(0); }
+}
+@keyframes tour-ok { 0%, 87% { opacity: 0; } 90%, 96% { opacity: 1; } 98%, 100% { opacity: 0; } }
+[dir="rtl"] .tour__sheet { animation-name: tour-sheet-rtl; }
+@keyframes tour-sheet-rtl {
+  0%, 30% { transform: rotate(3deg) skewX(4deg); opacity: 1; }
+  40%, 66% { transform: rotate(0) skewX(0); opacity: 1; }
+  87% { transform: translate(-34%, 32%) scale(.35); opacity: 1; }
+  89%, 96.9% { transform: translate(-34%, 32%) scale(.35); opacity: 0; }
+  97% { transform: rotate(3deg) skewX(4deg); opacity: 0; }
+  100% { transform: rotate(3deg) skewX(4deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .tour__sheet, .tour__clip, .tour__stack i::after { animation: none !important; } .tour__clip { display: none; } .tour__stack { display: none; } }

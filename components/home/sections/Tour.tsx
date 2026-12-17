@@ -11,9 +11,13 @@ export default function Tour({ t, links }: SectionProps<"tour">) {
           <div className="tour__shot" aria-hidden="true">
             <div className="tour__bar"><i /><i /><i /><span>{t.k05}</span></div>
             <div className="tour__body">
-              <div className="tour__sheet">
-                <b />
-                <i /><i /><i /><i />
+              <div className="tour__stage">
+                <div className="tour__stack"><i /><i /><i /></div>
+                <div className="tour__sheet">
+                  <b />
+                  <i /><i /><i /><i />
+                  <span className="tour__clip" />
+                </div>
                 <span className="tour__flag"><em>{t.k06}</em><em>{t.k10}</em></span>
               </div>
               <ol className="tour__steps">
