@@ -3982,3 +3982,23 @@ h3:lang(ar),
 .xp__card p, .xp__go { grid-column: 1 / -1; }
 .xp__card p { margin-block-start: 6px; }
 .xp__icon { inline-size: 40px; block-size: 40px; }
+
+/* Tour card: the mock window plays through the three steps on a loop (a CSS animation, not a GIF,
+   so it stays sharp, follows the theme and language, and costs no download). */
+.tour__sheet { overflow: hidden; }
+.tour__sheet::after { content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 2px; background: var(--gold); box-shadow: 0 0 10px var(--gold); opacity: 0; animation: tour-scan 9s linear infinite; }
+.tour__flag { animation: tour-flag 9s linear infinite; }
+.tour__steps li { animation-duration: 9s; animation-iteration-count: infinite; animation-timing-function: linear; }
+.tour__steps li b { animation-duration: 9s; animation-iteration-count: infinite; animation-timing-function: linear; }
+.tour__steps li:nth-child(1) { animation-name: tour-s1; } .tour__steps li:nth-child(1) b { animation-name: tour-b1; }
+.tour__steps li:nth-child(2) { animation-name: tour-s2; } .tour__steps li:nth-child(2) b { animation-name: tour-b2; }
+.tour__steps li:nth-child(3) { animation-name: tour-s3; } .tour__steps li:nth-child(3) b { animation-name: tour-b3; }
+@keyframes tour-scan { 0% { opacity: 1; transform: translateY(0); } 30% { opacity: 1; transform: translateY(110px); } 33%, 100% { opacity: 0; transform: translateY(110px); } }
+@keyframes tour-flag { 0%, 86% { background: #B42318; } 90%, 96% { background: #2E7D4F; } 100% { background: #B42318; } }
+@keyframes tour-s1 { 0%, 30% { border-color: var(--gold); background: var(--gold-tint); } 33%, 96% { border-color: var(--line); background: var(--surface); } 100% { border-color: var(--gold); background: var(--gold-tint); } }
+@keyframes tour-s2 { 0%, 30% { border-color: var(--line); background: var(--surface); } 33%, 63% { border-color: var(--gold); background: var(--gold-tint); } 66%, 100% { border-color: var(--line); background: var(--surface); } }
+@keyframes tour-s3 { 0%, 63% { border-color: var(--line); background: var(--surface); } 66%, 90% { border-color: var(--gold); background: var(--gold-tint); } 93%, 100% { border-color: var(--line); background: var(--surface); } }
+@keyframes tour-b1 { 0%, 30% { background: var(--gold); color: var(--on-gold); } 33%, 96% { background: #2E7D4F; color: #fff; } 100% { background: var(--gold); color: var(--on-gold); } }
+@keyframes tour-b2 { 0%, 30% { background: var(--surface-2); color: var(--ink); } 33%, 63% { background: var(--gold); color: var(--on-gold); } 66%, 96% { background: #2E7D4F; color: #fff; } 100% { background: var(--surface-2); color: var(--ink); } }
+@keyframes tour-b3 { 0%, 63% { background: var(--surface-2); color: var(--ink); } 66%, 90% { background: var(--gold); color: var(--on-gold); } 93%, 96% { background: #2E7D4F; color: #fff; } 100% { background: var(--surface-2); color: var(--ink); } }
+@media (prefers-reduced-motion: reduce) { .tour__sheet::after { display: none; } .tour__flag, .tour__steps li, .tour__steps li b { animation: none !important; } }
