@@ -46,7 +46,7 @@ const EN = {
     "k27": "Minutes circulated for signature",
     "k28": "Tracking the tasks arising from the minutes, and their status",
     "k29": "Support · <span lang=\"ar\" dir=\"rtl\">دعم</span>",
-    "k30": "Support Portal for Clients and Partners",
+    "k30": "Support Portal for Customers and Partners",
     "k31": "Submit support tickets to the ECM+ support team and follow them until resolution.",
     "k32": "Tickets with attachments, escalation and SLA tracking",
     "k33": "An AI support assistant that suggests solutions",
@@ -190,7 +190,7 @@ const EN = {
   "sectors": {
     "k01": "Sectors",
     "k02": "How the suite applies to each sector.",
-    "k03": "The following example scenarios illustrate the capabilities of the suite. They are not client case studies.",
+    "k03": "The following example scenarios illustrate the capabilities of the suite. They are not customer case studies.",
     "k04": "Example scenarios by sector",
     "k05": "Government and municipalities",
     "k06": "Serial-numbered correspondence passes through review before external dispatch. Staff sign in with Nafath, and committees conclude with signed minutes.",
@@ -221,7 +221,7 @@ const EN = {
     "k10": "Connect your systems",
     "k11": "Teams, Outlook, Gmail, Google Drive, OneDrive and WhatsApp connect to the suite, and your own systems and databases connect through the REST API.",
     "k12": "Add modules as you grow",
-    "k13": "License the next module when you need it, under the same sign-in. Your teams reach ECM+ support through the client portal.",
+    "k13": "License the next module when you need it, under the same sign-in. Your teams reach ECM+ support through the customer portal.",
     "k14": "Where does your organization stand today?",
     "k15": "Tell us which step you have reached, and the demonstration starts from there.",
     "k16": "Please show us ECM+ starting from the step our organization has reached.",
@@ -229,8 +229,8 @@ const EN = {
   },
   "support": {
     "k01": "Customer portal",
-    "k02": "Support services for ECM+ clients.",
-    "k03": "Through the ECM+ client portal, your teams submit support tickets to the ECM+ support team and follow them until resolution.",
+    "k02": "Support services for ECM+ customers.",
+    "k03": "Through the ECM+ customer portal, your teams submit support tickets to the ECM+ support team and follow them until resolution.",
     "k04": "Ticket status",
     "k05": "<span class=\"status__icon\" aria-hidden=\"true\"></span>Open",
     "k06": "<span class=\"status__icon\" aria-hidden=\"true\"></span>In progress",
@@ -242,7 +242,7 @@ const EN = {
     "k15": "Submit a suggestion or complaint",
     "k16": "Suggestions and complaints are recorded and tracked like support tickets.",
     "k17": "/support/login",
-    "k18": "Sign in to the client portal",
+    "k18": "Sign in to the customer portal",
     "k19": "Accounts are created by the ECM+ support team for your organization. If you do not have an account, please contact your ECM+ administrator or the <a href=\"/support\">technical support team</a>."
   },
   "news": {
