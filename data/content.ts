@@ -361,7 +361,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
       capabilities: [
         ["Planning", "Month, week and day calendars, rooms and buildings with clash detection, and a warning when the organizer is double-booked."],
         ["In person and online", "Microsoft Teams, Google Meet, Zoom, Beem or ECM+ Meet hosted by your organization, with Google Calendar synchronization."],
-        ["Bilingual invitations", "Invitations are sent in Arabic, English or both, or in each invitee’s language."],
+        ["Multi-language invitations", "Invitations are sent in any supported language, or in each invitee’s language."],
         ["During the session", "Attendance, agenda notes and chat are recorded during the meeting."],
         ["Voting", "Single or multiple choice per agenda item. Results stay hidden until a member votes or the vote closes, and a closed vote is final."],
         ["Minutes and digital signature", "Minutes are prepared from the meeting, presented to members for signature with progress tracking and reminders, then distributed and archived."],
@@ -394,7 +394,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
       capabilities: [
         ["التخطيط", "تقويم شهري وأسبوعي ويومي، وقاعات ومبانٍ مع كشف التعارض، وتنبيه عند تعارض مواعيد المنظِّم."],
         ["حضوريًا وعن بُعد", "<bdi>Microsoft Teams</bdi> و<bdi>Google Meet</bdi> و<bdi>Zoom</bdi> و<bdi>Beem</bdi> و<bdi>ECM+ Meet</bdi> المستضاف لدى مؤسستكم، إلى جانب المزامنة مع <bdi>Google Calendar</bdi>."],
-        ["دعوات ثنائية اللغة", "تُرسَل الدعوات بالعربية أو الإنجليزية أو باللغتين معًا، أو بلغة كل مدعوّ."],
+        ["دعوات متعددة اللغات", "تُرسَل الدعوات بأي لغة مدعومة، أو بلغة كل مدعوّ."],
         ["في أثناء الجلسة", "يُسجَّل الحضور وملاحظات جدول الأعمال والمحادثة في أثناء الاجتماع."],
         ["التصويت", "تصويت باختيار واحد أو متعدد على كل بند، وتبقى النتائج محجوبة حتى يصوّت العضو أو يُغلق التصويت، والتصويت المغلق نهائي."],
         ["المحاضر والتوقيع الرقمي", "يُعدّ المحضر من وقائع الاجتماع، ويُعرض على الأعضاء للتوقيع مع متابعة التقدم والتذكير، ثم يُوزَّع ويُؤرشف."],
@@ -414,7 +414,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
 
   // The Support Portal: where ECM+ customers and partners reach the ECM+ team. Every line
   // comes from the portal's own feature lists (customer-features.ts, partner-features.ts) and
-  // the home page's Client portal section.
+  // the home page's Customer portal section.
   "support-portal": {
     code: "SP",
     photo: "p09-support",
@@ -424,11 +424,11 @@ const PAGE_SOURCES: Record<string, PageSource> = {
       short: "Support Portal",
       verb: "Support",
       line: "Open and track support tickets, and find licenses, updates and documentation in one place.",
-      metaTitle: "Support Portal for Clients and Partners — ECM Plus",
-      description: "Clients and partners open and track support tickets, get help from an AI support assistant, and find licenses, projects, updates and documentation in one portal.",
+      metaTitle: "Support Portal for Customers and Partners — ECM Plus",
+      description: "Customers and partners open and track support tickets, get help from an AI support assistant, and find licenses, projects, updates and documentation in one portal.",
       h1: "Every support request reaches your team and is followed to resolution.",
-      lead: "One portal that brings clients and partners together around your products and services.",
-      overviewTitle: "One portal that brings clients and partners together",
+      lead: "One portal that brings customers and partners together around your products and services.",
+      overviewTitle: "One portal that brings customers and partners together",
       overview: [
         "Your support team creates portal accounts for each organization, and everyone gets the tools that suit their role.",
         "Partners also find a Developer & Integration Center, with API documentation, SDKs and sandbox environments, as well as learning paths that lead to certification.",
@@ -438,12 +438,12 @@ const PAGE_SOURCES: Record<string, PageSource> = {
         ["AI-Powered Support Assistant", "Intelligent chatbot, guided and automated troubleshooting, semantic search, suggested solutions, ticket classification and escalation to technical support engineers."],
         ["Intelligent Dashboard", "One overview of support tickets, KPIs, projects, license status, pending requests, SLA compliance and important notifications."],
         ["Knowledge & Documentation Center", "Searchable user manuals, administration guides, installation guides, FAQs, troubleshooting articles and configuration documentation for your products."],
-        ["License & Subscription Management", "Clients view what they are licensed for, request renewals and upgrades, monitor expiration dates and check their support entitlements. Partners also request and activate licenses and manage demo licenses."],
-        ["Client & Project Management", "Clients follow their implementation project, while partners register clients and manage their projects: milestones, deployment environments, installed versions, activated modules and support cases."],
+        ["License & Subscription Management", "Customers view what they are licensed for, request renewals and upgrades, monitor expiration dates and check their support entitlements. Partners also request and activate licenses and manage demo licenses."],
+        ["Customer & Project Management", "Customers follow their implementation project, while partners register customers and manage their projects: milestones, deployment environments, installed versions, activated modules and support cases."],
         ["Software Downloads & Release Notes", "Product updates, security patches, hotfixes, release notes and version compatibility information, plus installation packages and product roadmaps for partners."],
         ["Developer & Integration Center", "Partners get API documentation, Swagger, SDKs, Postman collections, authentication guides, integration examples, sandbox environments and technical testing resources."],
         ["Training & Certification", "Online courses, recorded demonstrations, technical workshops and learning paths. Partners also take assessments and certification exams and track their competencies."],
-        ["Communication & Collaboration", "Clients and partners contact your team directly, use live chat, book remote support sessions, read announcements and send suggestions, complaints, feature requests and product feedback. Partners can also schedule meetings and join community forums."],
+        ["Communication & Collaboration", "Customers and partners contact your team directly, use live chat, book remote support sessions, read announcements and send suggestions, complaints, feature requests and product feedback. Partners can also schedule meetings and join community forums."],
       ],
       howTitle: "How a support request is handled",
       steps: [
@@ -504,7 +504,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
       whoTitle: "A Canadian company and the owner of the suite",
       who: [
         "ECM Plus is a Canadian company and the owner and publisher of the ECM+ Business Suite.",
-        "The suite brings document management, official correspondence, process automation and meeting management together in one bilingual environment.",
+        "The suite brings document management, official correspondence, process automation and meeting management together in one multi-language environment.",
       ],
       suiteLabel: "The suite",
       suiteTitle: "5 integrated modules",
@@ -523,9 +523,9 @@ const PAGE_SOURCES: Record<string, PageSource> = {
       partner: "CTC MENA is the exclusive agent of ECM Plus and is responsible for the Arabization of the suite.",
       supportLabel: "Support",
       supportTitle: "Support from the ECM+ team",
-      support: "The ECM+ support team creates client portal accounts for each organization. Teams open support tickets and follow them to resolution.",
+      support: "The ECM+ support team creates customer portal accounts for each organization. Teams open support tickets and follow them to resolution.",
       supportLinks: [
-        ["/support/login", "Sign in to the client portal"],
+        ["/support/login", "Sign in to the customer portal"],
       ],
     },
     ar: {
@@ -539,7 +539,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
       whoTitle: "شركة كندية مالكة للمنظومة",
       who: [
         "<bdi>ECM Plus</bdi> شركة كندية، وهي المالكة لمنظومة <bdi>ECM+ Business Suite</bdi> والناشرة لها.",
-        "وتجمع المنظومة إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات وإدارة الاجتماعات في بيئة واحدة ثنائية اللغة.",
+        "وتجمع المنظومة إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات وإدارة الاجتماعات في بيئة واحدة متعددة اللغات.",
       ],
       suiteLabel: "المنظومة",
       suiteTitle: "5 أنظمة متكاملة",
@@ -654,7 +654,7 @@ export const PORTICO_NAMES: Record<Lang, Record<string, Partial<PageCopy>>> = wi
     correspondence: { name: "Administrative Communications: Incoming and Outgoing", short: "Administrative Communications", metaTitle: "Administrative Communications: Incoming and Outgoing (CMS) — ECM Plus" },
     processes: { name: "Business Process Automation and Workflow", short: "Business Process Automation", metaTitle: "Business Process Automation and Workflow (BPM) — ECM Plus" },
     meetings: { name: "Board and Committee Management", short: "Board and Committee Management", metaTitle: "Board and Committee Management (MMS) — ECM Plus" },
-    "support-portal": { name: "Support Portal for Clients and Partners", short: "Support Portal" },
+    "support-portal": { name: "Support Portal for Customers and Partners", short: "Support Portal" },
   },
   ar: {
     documents: { name: "إدارة الوثائق والأرشفة الإلكترونية", short: "إدارة الوثائق", metaTitle: "إدارة الوثائق والأرشفة الإلكترونية (DMS) — ECM Plus" },

@@ -62,8 +62,25 @@ export default function Reveal() {
       });
     }
 
+    // Elements that appear later (hot reload in development, client-rendered content) still reveal.
+    let mo: MutationObserver | null = null;
+    if (io) {
+      const watch = io;
+      mo = new MutationObserver((records) => {
+        records.forEach((r) =>
+          r.addedNodes.forEach((n) => {
+            if (!(n instanceof HTMLElement)) return;
+            const els = [...(n.matches("[data-reveal]") ? [n] : []), ...Array.from(n.querySelectorAll<HTMLElement>("[data-reveal]"))];
+            els.forEach((el) => { if (!el.closest("[data-reveal-group]")) watch.observe(el); });
+          }),
+        );
+      });
+      const main = document.getElementById("main");
+      if (main) mo.observe(main, { childList: true, subtree: true });
+    }
+
     root.classList.add("reveal-ready");
-    return () => io?.disconnect();
+    return () => { io?.disconnect(); mo?.disconnect(); };
   }, [pathname]);
 
   return null;

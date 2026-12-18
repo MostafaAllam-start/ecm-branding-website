@@ -29,7 +29,7 @@ export function homeJsonLd(lang: Lang) {
         alternateName: "ECM Plus",
         url: absUrl(lang),
         image: LOGO,
-        description: bi("Document management, official correspondence, process automation and meeting management in one bilingual suite, hosted on the organization's own servers.", "إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات وإدارة الاجتماعات في منظومة واحدة ثنائية اللغة تعمل على خوادم المؤسسة.")[lang],
+        description: bi("Document management, official correspondence, process automation and meeting management in one multi-language suite, hosted on the organization's own servers.", "إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات وإدارة الاجتماعات في منظومة واحدة متعددة اللغات تعمل على خوادم المؤسسة.")[lang],
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web browser",
         inLanguage: [lang, ...LANGS.filter((l) => l !== lang)],

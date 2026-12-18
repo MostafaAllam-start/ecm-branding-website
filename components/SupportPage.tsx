@@ -1,5 +1,5 @@
 import { withLangs } from "@/i18n";
-import { homePath, withBase, type Lang } from "@/lib/site";
+import { homePath, pagePath, withBase, type Lang } from "@/lib/site";
 import { uiFor } from "./ModulePage";
 import Shell from "./shell/Shell";
 import { SHELL } from "./shell/dict";
@@ -8,7 +8,7 @@ const COPY = withLangs({
   en: {
     name: "Support Portal",
     title: "Support Portal",
-    lead: "Clients and partners sign in to the ECM+ support portal to open and follow tickets. If the portal is not reachable from this address yet, the ECM+ team can help directly.",
+    lead: "Customers and partners sign in to the ECM+ support portal to open and follow tickets. If the portal is not reachable from this address yet, the ECM+ team can help directly.",
     contact: "Contact the ECM+ team",
   },
   ar: {
@@ -38,7 +38,7 @@ export default function SupportPage({ lang }: { lang: Lang }) {
               <p className="sp-lead">{c.lead}</p>
               <div className="sp-actions">
                 <a className="btn btn--gold btn--lg" href={h.customerPortal.href}>{h.customerPortal.label}</a>
-                <a className="btn btn--ghost-gold btn--lg" href={`${home}#contact`}>{c.contact}</a>
+                <a className="btn btn--ghost-gold btn--lg" href={withBase(pagePath(lang, "contact-us"))}>{c.contact}</a>
               </div>
             </div>
           </div>

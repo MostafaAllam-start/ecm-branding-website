@@ -186,3 +186,7 @@
 .ch-chat__reset { border-color: var(--sp-line-strong); color: var(--sp-ink-2); background: var(--sp-surface); }
 .ch-chat__reset:hover:not(:disabled) { border-color: var(--sp-accent); background: var(--gold-tint); color: var(--sp-ink); }
 .ch-chat__reset:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 4px var(--gold-ring); }
+
+/* Let long answers and citations shrink inside narrow screens instead of widening the page. */
+.ch-ans, .ch-ans > *, .ch-cites > li { min-inline-size: 0; }
+.ch-cite > span, .ch-ans__text { min-inline-size: 0; overflow-wrap: anywhere; }

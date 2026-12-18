@@ -24,8 +24,9 @@ export default function News({ t, links }: SectionProps<"news">) {
             </div>
             <div className="story__plate">
               <p className="story__meta">{t.k04}</p>
-              <h3 className="story__title">{R(t.k05)}</h3>
+              <h3 className="story__title"><a href={links.href("news/#itex-pavilion")}>{R(t.k05)}</a></h3>
               <p className="story__detail">{t.k06}</p>
+              <p className="story__more"><a href={links.href("news/")}>{t.k07}</a></p>
             </div>
           </article>
         </div>

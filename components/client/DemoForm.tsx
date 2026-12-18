@@ -31,7 +31,7 @@ export default function DemoForm({ lang }: { lang: Lang }) {
       show(redirected);
     }
 
-    const form = document.getElementById("demo-form") as HTMLFormElement | null;
+    const form = document.querySelector("#demo-form, #contact-form") as HTMLFormElement | null;
     if (!form || !window.fetch || !window.FormData) return;
     const onSubmit = async (event: SubmitEvent) => {
       event.preventDefault();

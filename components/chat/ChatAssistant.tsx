@@ -42,6 +42,14 @@ export default function ChatAssistant({ lang }: { lang: Lang }) {
     return () => timers.current.forEach(clearTimeout);
   }, []);
 
+  // Arriving from the "Ask ECM+" launcher (?q=<id>) plays that question straight away.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("q");
+    const i = QAS.findIndex((x) => x.id === id);
+    if (i >= 0) ask(i);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
   const ask = (i: number) => {
     clear();

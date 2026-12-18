@@ -21,22 +21,22 @@ const HOME = withLangs({
   en: {
     title: "ECM Plus — Documents, correspondence, processes, meetings",
     description:
-      "ECM Plus (ECM+) unites document management, official correspondence, process automation and meetings in one bilingual suite on your own servers.",
+      "ECM Plus (ECM+) unites document management, official correspondence, process automation and meetings in one multi-language suite on your own servers.",
     ogTitle: "ECM Plus — From document to decision, in one suite",
     ogDescription:
-      "Document management, official correspondence, process automation and meetings in one bilingual suite, hosted on your organization's servers, with every view recorded.",
+      "Document management, official correspondence, process automation and meetings in one multi-language suite, hosted on your organization's servers, with every view recorded.",
     twDescription:
-      "Document management, official correspondence, process automation and meetings in one bilingual suite, hosted on your organization's servers.",
+      "Document management, official correspondence, process automation and meetings in one multi-language suite, hosted on your organization's servers.",
   },
   ar: {
     title: "ECM Plus — الوثائق والمراسلات والإجراءات والاجتماعات",
     description:
-      "تجمع ECM Plus إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات والاجتماعات في منظومة واحدة ثنائية اللغة تعمل على خوادم مؤسستكم.",
+      "تجمع ECM Plus إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات والاجتماعات في منظومة واحدة متعددة اللغات تعمل على خوادم مؤسستكم.",
     ogTitle: "ECM Plus — من الوثيقة إلى القرار، في منظومة واحدة",
     ogDescription:
-      "إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات والاجتماعات في منظومة واحدة ثنائية اللغة تعمل على خوادم مؤسستكم، مع تسجيل كل عرض.",
+      "إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات والاجتماعات في منظومة واحدة متعددة اللغات تعمل على خوادم مؤسستكم، مع تسجيل كل عرض.",
     twDescription:
-      "إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات والاجتماعات في منظومة واحدة ثنائية اللغة تعمل على خوادم مؤسستكم.",
+      "إدارة الوثائق والمراسلات الرسمية وأتمتة الإجراءات والاجتماعات في منظومة واحدة متعددة اللغات تعمل على خوادم مؤسستكم.",
   },
 });
 

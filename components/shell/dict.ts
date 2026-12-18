@@ -95,7 +95,7 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
       news: "News",
       supportPortal: "Support Portal",
       partnerPortal: { label: "Partner Portal", href: PARTNER_PORTAL || "/support/partner-login" },
-      customerPortal: { label: "Client Portal", href: CUSTOMER_PORTAL || "/support/login" },
+      customerPortal: { label: "Customer Portal", href: CUSTOMER_PORTAL || "/support/login" },
       cta: "Request a demo",
     },
     notFound: {
@@ -146,9 +146,9 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
           title: "Company",
           links: [
             { href: "about/", label: "About ECM Plus" },
-            { href: "#news", label: "News" },
+            { href: "news/", label: "News" },
             { href: "https://ctcmena.com", label: "CTC MENA, exclusive agent", rel: "noopener" },
-            { href: "#contact", label: "Contact" },
+            { href: "contact-us/", label: "Contact" },
           ],
         },
       ],
@@ -246,9 +246,9 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
           title: "الشركة",
           links: [
             { href: "about/", label: "عن <bdi>ECM Plus</bdi>" },
-            { href: "#news", label: "الأخبار" },
+            { href: "news/", label: "الأخبار" },
             { href: "https://ctcmena.com", label: "<bdi>CTC MENA</bdi> الوكيل الحصري", rel: "noopener" },
-            { href: "#contact", label: "تواصل معنا" },
+            { href: "contact-us/", label: "تواصل معنا" },
           ],
         },
       ],

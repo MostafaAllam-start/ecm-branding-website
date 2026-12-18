@@ -5,6 +5,7 @@ import { GLYPHS, MODULES, PAGES, PORTICO_NAMES, PORTICO_UI, SERVICES, UI, WORKS,
 import { MIRROR_IN_RTL, STEP_ART } from "@/data/steps-art";
 import { rich, strip } from "@/lib/rich";
 import { absUrl, homePath, pagePath, withBase, type Lang } from "@/lib/site";
+import { SHELL } from "./shell/dict";
 import Shell from "./shell/Shell";
 
 /** Sprite icon per Support Portal capability, in the order of that list in data/content.ts. */
@@ -122,6 +123,55 @@ const PORTAL_CTA: Record<Lang, { title: string; text: string }> = {
   fr: { title: "Découvrez le portail d’assistance à travers les scénarios de votre organisation.", text: "Notre équipe organise une démo, centrée sur la façon dont votre organisation gère l’assistance." },
   de: { title: "Erleben Sie das Supportportal anhand der Szenarien Ihrer Organisation.", text: "Unser Team organisiert eine Demo, ausgerichtet darauf, wie Ihre Organisation Support leistet." },
 };
+
+/** "Are you a customer or a partner?": two doors to the matching sign-in. */
+const PORTAL_CHOICE: Record<Lang, { eyebrow: string; title: string; lead: string; customer: [string, string, string]; partner: [string, string, string] }> = {
+  en: { eyebrow: "Sign in", title: "Are you a customer or a partner?", lead: "Choose your portal to sign in.",
+    customer: ["I’m a customer", "For organizations that use ECM+. Sign in to open and follow your tickets.", "Go to the Customer Portal"],
+    partner: ["I’m a partner", "For ECM+ partners. Sign in to open and follow tickets.", "Go to the Partner Portal"] },
+  ar: { eyebrow: "تسجيل الدخول", title: "هل أنتم عميل أم شريك؟", lead: "اختاروا بوابتكم لتسجيل الدخول.",
+    customer: ["أنا عميل", "للمؤسسات التي تستخدم ECM+. سجّلوا الدخول لفتح تذاكركم ومتابعتها.", "الدخول إلى بوابة العملاء"],
+    partner: ["أنا شريك", "لشركاء ECM+. سجّلوا الدخول لفتح التذاكر ومتابعتها.", "الدخول إلى بوابة الشركاء"] },
+  fr: { eyebrow: "Connexion", title: "Êtes-vous client ou partenaire ?", lead: "Choisissez votre portail pour vous connecter.",
+    customer: ["Je suis client", "Pour les organisations qui utilisent ECM+. Connectez-vous pour ouvrir et suivre vos tickets.", "Accéder au portail client"],
+    partner: ["Je suis partenaire", "Pour les partenaires d’ECM+. Connectez-vous pour ouvrir et suivre les tickets.", "Accéder au portail partenaires"] },
+  de: { eyebrow: "Anmeldung", title: "Sind Sie Kunde oder Partner?", lead: "Wählen Sie Ihr Portal, um sich anzumelden.",
+    customer: ["Ich bin Kunde", "Für Organisationen, die ECM+ nutzen. Melden Sie sich an, um Tickets zu eröffnen und zu verfolgen.", "Zum Kundenportal"],
+    partner: ["Ich bin Partner", "Für ECM+-Partner. Melden Sie sich an, um Tickets zu eröffnen und zu verfolgen.", "Zum Partnerportal"] },
+};
+
+function PortalChoice({ lang }: { lang: Lang }) {
+  const c = PORTAL_CHOICE[lang];
+  const h = SHELL[lang].header;
+  const go = (href: string) => (href.startsWith("/") ? withBase(href) : href);
+  const cards: [string, [string, string, string], string][] = [
+    ["i-people", c.customer, go(h.customerPortal.href)],
+    ["i-handshake", c.partner, go(h.partnerPortal.href)],
+  ];
+  return (
+    <section className="section sp-section sp-choice" aria-labelledby="choice-title">
+      <div className="wrap">
+        <div className="section-head" data-reveal="">
+          <p className="eyebrow"><svg className="icon eyebrow__icon" aria-hidden="true" focusable="false"><use href="#i-key" /></svg>{c.eyebrow}</p>
+          <h2 id="choice-title">{c.title}</h2>
+          <p className="section-lead">{c.lead}</p>
+        </div>
+        <ul className="xp__grid sp-choice__grid">
+          {cards.map(([icon, [title, text, cta], href]) => (
+            <li key={title} data-reveal="">
+              <a className="xp__card" href={href}>
+                <span className="xp__icon" aria-hidden="true"><svg className="icon" focusable="false"><use href={`#${icon}`} /></svg></span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <span className="xp__go">{cta}<svg className="icon" aria-hidden="true" focusable="false"><use href="#i-arrow" /></svg></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 /** JSON-LD for the breadcrumb trail (Home > Suite > page, or Home > page for About). */
 export function breadcrumbJsonLd(lang: Lang, slug: string) {
@@ -314,6 +364,7 @@ export default function ModulePage({ lang, slug }: { lang: Lang; slug: string })
     const works = page.services?.length ? page.services : null;
     sections = (
       <>
+        {slug === "support-portal" ? <PortalChoice lang={lang} /> : null}
         <Section no="01" label={ui.overview} id="overview-title" title={c.overviewTitle!}>{prose(overview)}</Section>
         <Section no="02" label={ui.capabilities} id="capabilities-title" title={ui.capabilitiesTitle} alt>{grid(c.capabilities!, slug === "support-portal" ? PORTAL_ICONS : undefined)}</Section>
         <Section no="03" label={ui.how} id="how-title" title={c.howTitle!}>{steps(c.steps!)}</Section>

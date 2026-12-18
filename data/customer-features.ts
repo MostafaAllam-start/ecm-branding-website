@@ -1,4 +1,4 @@
-// The Client Portal's features, shown under its sign-in card (the counterpart of partner-features.ts,
+// The Customer Portal's features, shown under its sign-in card (the counterpart of partner-features.ts,
 // without the partner-only items). All four languages are written here.
 import type { Lang } from "@/lib/site";
 
@@ -6,9 +6,11 @@ import type { Lang } from "@/lib/site";
 export const CUSTOMER_FEATURE_ICONS = ["i-suite", "i-ticket", "i-spark", "i-search", "i-key", "i-building", "i-archive", "i-idea", "i-mail"];
 
 // ECM+ is followed by a left-to-right mark (‎) in Arabic, so the + stays after the name.
-export const CUSTOMER_FEATURES: Record<Lang, { title: string; items: [title: string, text: string][] }> = {
+export const CUSTOMER_FEATURES: Record<Lang, { title: string; imageAlt: string; imageOpen: string; items: [title: string, text: string][] }> = {
   en: {
-    title: "Client Portal features",
+    title: "Customer Portal features",
+    imageAlt: "ECM+ Customer Portal overview: a dashboard on a laptop, with the portal\u2019s main features",
+    imageOpen: "Open the overview picture full size",
     items: [
       ["Intelligent Dashboard", "One overview of your support tickets, projects, license status, pending requests, SLA status and important notifications."],
       ["Support Ticket Management", "Create, track, prioritize, escalate and reopen support tickets, with attachments, technical logs, communication history and SLA tracking."],
@@ -23,6 +25,8 @@ export const CUSTOMER_FEATURES: Record<Lang, { title: string; items: [title: str
   },
   ar: {
     title: "مزايا بوابة العملاء",
+    imageAlt: "نظرة عامة على بوابة عملاء ECM+‎: لوحة معلومات على حاسوب محمول مع أبرز مزايا البوابة",
+    imageOpen: "فتح صورة النظرة العامة بالحجم الكامل",
     items: [
       ["لوحة المعلومات الذكية", "نظرة موحّدة على تذاكر الدعم والمشاريع وحالة التراخيص والطلبات المعلّقة وحالة اتفاقيات مستوى الخدمة والإشعارات المهمة."],
       ["إدارة تذاكر الدعم", "إنشاء تذاكر الدعم ومتابعتها وتحديد أولوياتها وتصعيدها وإعادة فتحها، مع المرفقات والسجلات التقنية وسجل المراسلات وتتبّع اتفاقيات مستوى الخدمة."],
@@ -37,6 +41,8 @@ export const CUSTOMER_FEATURES: Record<Lang, { title: string; items: [title: str
   },
   fr: {
     title: "Fonctionnalités du portail clients",
+    imageAlt: "Aperçu du portail client ECM+ : un tableau de bord sur un ordinateur portable et les principales fonctionnalités du portail",
+    imageOpen: "Ouvrir l’image d’aperçu en taille réelle",
     items: [
       ["Tableau de bord intelligent", "Une vue d’ensemble de vos tickets, projets, licences, demandes en attente, de l’état des SLA et des notifications importantes."],
       ["Gestion des tickets d’assistance", "Créez, suivez, priorisez, escaladez et rouvrez des tickets, avec pièces jointes, journaux techniques, historique des échanges et suivi des SLA."],
@@ -51,6 +57,8 @@ export const CUSTOMER_FEATURES: Record<Lang, { title: string; items: [title: str
   },
   de: {
     title: "Funktionen des Kundenportals",
+    imageAlt: "Überblick über das ECM+ Kundenportal: ein Dashboard auf einem Laptop mit den wichtigsten Funktionen des Portals",
+    imageOpen: "Übersichtsbild in voller Größe öffnen",
     items: [
       ["Intelligentes Dashboard", "Überblick über Ihre Support-Tickets, Projekte, den Lizenzstatus, offene Anfragen, den SLA-Status und wichtige Benachrichtigungen."],
       ["Verwaltung von Support-Tickets", "Tickets erstellen, verfolgen, priorisieren, eskalieren und wieder öffnen – mit Anhängen, technischen Protokollen, Kommunikationsverlauf und SLA-Überwachung."],
