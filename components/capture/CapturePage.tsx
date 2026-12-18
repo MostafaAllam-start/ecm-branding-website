@@ -116,7 +116,7 @@ export default function CapturePage({ lang }: { lang: Lang }) {
                 <p className="sp-cta__text">{f(CTA.text)}</p>
                 <div className="sp-actions sp-cta__actions">
                   <a className={BTN1} href={`${home}#contact`}>{f(CTA.request)}</a>
-                  <a className={`${BTN2} sp-cta__ghost`} href={`${home}#contact`} data-prefill={plain(CTA.prefill, lang)}>{f(CTA.contact)}</a>
+                  <a className={`${BTN2} sp-cta__ghost`} href={withBase(pagePath(lang, "contact-us"))}>{f(CTA.contact)}</a>
                 </div>
               </div>
               <CtaWindow ui={ui} />

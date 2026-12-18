@@ -1,5 +1,5 @@
 import { withLangs } from "@/i18n";
-import { homePath, withBase, type Lang } from "@/lib/site";
+import { homePath, pagePath, withBase, type Lang } from "@/lib/site";
 import { uiFor } from "./ModulePage";
 import Shell from "./shell/Shell";
 import { SHELL } from "./shell/dict";
@@ -38,7 +38,7 @@ export default function SupportPage({ lang }: { lang: Lang }) {
               <p className="sp-lead">{c.lead}</p>
               <div className="sp-actions">
                 <a className="btn btn--gold btn--lg" href={h.customerPortal.href}>{h.customerPortal.label}</a>
-                <a className="btn btn--ghost-gold btn--lg" href={`${home}#contact`}>{c.contact}</a>
+                <a className="btn btn--ghost-gold btn--lg" href={withBase(pagePath(lang, "contact-us"))}>{c.contact}</a>
               </div>
             </div>
           </div>

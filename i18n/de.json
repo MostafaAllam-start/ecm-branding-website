@@ -1267,5 +1267,13 @@
  "Multi-language": "Mehrsprachig",
  "Language support, with right-to-left layouts.": "Mehrsprachige Unterstützung, auch mit Layouts von rechts nach links.",
  "languages, right-to-left included": "Sprachen, einschließlich rechts-nach-links",
- "Fixed": "Behoben"
+ "Fixed": "Behoben",
+ "Send us a question or a message. For a product demo, use the demo request instead.": "Senden Sie uns eine Frage oder Nachricht. Für eine Produktdemo nutzen Sie bitte stattdessen die Demo-Anfrage.",
+ "Your name": "Ihr Name",
+ "Work email": "Geschäftliche E-Mail",
+ "We reply to this address.": "Wir antworten an diese Adresse.",
+ "Organization (optional)": "Organisation (optional)",
+ "Your message": "Ihre Nachricht",
+ "Send message": "Nachricht senden",
+ "Other ways to reach us": "Weitere Wege, uns zu erreichen"
 }

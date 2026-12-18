@@ -67,7 +67,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <Contact t={t.contact} {...p} />
       </main>
       <TraceEvidence />
-      <AskLauncher t={t.ask} chatHref={links.href("chat/")} contactHref={links.href("#contact")} />
+      <AskLauncher t={t.ask} chatHref={links.href("chat/")} contactHref={links.href("contact-us/")} />
       <SectorScroller />
       <ContactPrefill />
       <DemoForm lang={lang} />

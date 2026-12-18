@@ -1,7 +1,7 @@
 import { CUSTOMER_FEATURES, CUSTOMER_FEATURE_ICONS } from "@/data/customer-features";
 import { PARTNER_FEATURES, PARTNER_FEATURE_ICONS } from "@/data/partner-features";
 import { withLangs } from "@/i18n";
-import { homePath, srcSetWithBase, withBase, type Lang } from "@/lib/site";
+import { homePath, pagePath, srcSetWithBase, withBase, type Lang } from "@/lib/site";
 import LoginForm from "./client/LoginForm";
 import PasswordInput from "./client/PasswordInput";
 import Shell from "./shell/Shell";
@@ -98,7 +98,7 @@ export default function LoginPage({ lang, kind }: { lang: Lang; kind: Kind }) {
                     <PasswordInput id="login-password" showLabel={c.showPassword} hideLabel={c.hidePassword} />
                   </div>
                   <button className="btn btn--gold btn--lg login__submit" type="submit">{c.submit}</button>
-                  <p className="field__hint">{c.note} <a href={`${home}#contact`}>{c.contact}</a></p>
+                  <p className="field__hint">{c.note} <a href={withBase(pagePath(lang, "contact-us"))}>{c.contact}</a></p>
                 </LoginForm>
               </div>
               {/* The overview picture is full of text, so it is shown whole and opens full size. */}

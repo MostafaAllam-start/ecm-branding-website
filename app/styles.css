@@ -4051,3 +4051,6 @@ h3:lang(ar),
 @media (prefers-reduced-motion: reduce) { .tour__sheet, .tour__clip, .tour__stack i::after { animation: none !important; } .tour__clip { display: none; } .tour__stack { display: none; } }
 
 .sp-choice__grid { grid-template-columns: repeat(auto-fit, minmax(260px, 420px)); }
+
+.login__panel a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.login__panel a:hover { text-decoration-thickness: 2px; }
