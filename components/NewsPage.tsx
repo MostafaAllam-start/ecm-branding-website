@@ -9,7 +9,6 @@ const COPY = withLangs({
   en: {
     crumb: "News",
     title: "News",
-    lead: "Events, meetings and announcements from the CTC MENA team behind ECM+.",
     back: "Back to the home page",
     items: [
       {
@@ -30,7 +29,6 @@ const COPY = withLangs({
   ar: {
     crumb: "الأخبار",
     title: "الأخبار",
-    lead: "فعاليات ولقاءات وإعلانات من فريق CTC MENA المطوّر لمنظومة ECM+‎.",
     back: "العودة إلى الصفحة الرئيسية",
     items: [
       {
@@ -59,7 +57,6 @@ export default function NewsPage({ lang }: { lang: Lang }) {
         <section className="sp-hero" aria-labelledby="page-title">
           <div className="wrap">
             <h1 id="page-title">{c.title}</h1>
-            <p className="sp-lead">{c.lead}</p>
           </div>
         </section>
         <section className="nw" aria-label={c.title}>
