@@ -33,13 +33,13 @@ const COPY = withLangs({
     items: [
       {
         id: "itex-pavilion", date: "أكتوبر 2026", photo: "/assets/photos/portico/p11-itex-800.webp", photoAlt: "فريق CTC MENA في معرض ITEX Iraq 2026",
-        title: "‎ECM+‎ في الجناح المصري بمعرض ITEX Iraq 2026 ببغداد",
+        title: "⁦ECM+⁩ في الجناح المصري بمعرض ITEX Iraq 2026 ببغداد",
         lead: "شارك فريق CTC MENA في معرض ITEX Iraq 2026 ضمن الجناح المصري الرسمي بأرض بغداد الدولية للمعارض، من 30 سبتمبر إلى 3 أكتوبر 2026.",
         listTitle: "ما يمكن للزوار استكشافه",
         points: [
           "التحول الرقمي: تحديث سير العمل المؤسسي.",
           "تخطيط موارد المؤسسات: أنظمة مثل SAP وOdoo للمالية وسلاسل الإمداد والعمليات.",
-          "‎ECM+‎: الأرشفة الإلكترونية الآمنة وتتبع المراسلات وحوكمة دورة حياة الوثائق.",
+          "⁦ECM+⁩: الأرشفة الإلكترونية الآمنة وتتبع المراسلات وحوكمة دورة حياة الوثائق.",
           "الأتمتة بالذكاء الاصطناعي: استخراج البيانات والفهرسة الذكية.",
           "تكامل الأنظمة: تدفق آمن للبيانات عبر المؤسسة.",
         ],
@@ -64,18 +64,20 @@ export default function NewsPage({ lang }: { lang: Lang }) {
             <ol className="nw__list">
               {c.items.map((n) => (
                 <li key={n.id}>
-                  <article className="nw__item" id={n.id} aria-labelledby={`${n.id}-t`}>
+                  <article className={`nw__item${n.photo ? " nw__item--photo" : ""}`} id={n.id} aria-labelledby={`${n.id}-t`}>
                     {n.photo ? <img className="nw__photo" src={withBase(n.photo)} width="800" height="600" alt={n.photoAlt} loading="lazy" decoding="async" /> : null}
-                    <p className="nw__date">{n.date}</p>
-                    <h2 id={`${n.id}-t`}>{n.title}</h2>
-                    <p>{n.lead}</p>
-                    {n.points ? (
-                      <>
-                        <h3>{n.listTitle}</h3>
-                        <ul>{n.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                      </>
-                    ) : null}
-                    {n.note ? <p>{n.note}</p> : null}
+                    <div className="nw__body">
+                      <p className="nw__date">{n.date}</p>
+                      <h2 id={`${n.id}-t`}>{n.title}</h2>
+                      <p className="nw__lead">{n.lead}</p>
+                      {n.points ? (
+                        <>
+                          <h3>{n.listTitle}</h3>
+                          <ul>{n.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                        </>
+                      ) : null}
+                      {n.note ? <p>{n.note}</p> : null}
+                    </div>
                   </article>
                 </li>
               ))}

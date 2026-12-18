@@ -4090,3 +4090,17 @@ h3:lang(ar),
 .story__more { margin: 12px 0 0; }
 .story__more a { color: var(--gold-text); font-weight: 600; text-underline-offset: 3px; }
 .nw__photo { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 38%; margin: 0 0 18px; border-radius: 10px; }
+
+/* News page layout: wider list, the photograph beside the text on wide screens. */
+.nw__wrap { max-inline-size: 1080px; }
+.nw__item { padding: 0; overflow: hidden; }
+.nw__body { padding: 24px 28px 28px; min-inline-size: 0; }
+.nw__photo { margin: 0; border-radius: 0; aspect-ratio: 16 / 9; }
+.nw__lead { font-size: 1.0625rem; }
+@media (min-width: 900px) {
+  .nw__item--photo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: stretch; }
+  .nw__item--photo .nw__photo { block-size: 100%; aspect-ratio: auto; min-block-size: 360px; object-position: 50% 35%; }
+  .nw__item--photo .nw__body { padding: 34px 38px 38px; align-self: center; }
+  .nw__item h2 { font-size: 1.625rem; }
+}
+@media (max-width: 640px) { .nw__body { padding: 18px 18px 22px; } }
