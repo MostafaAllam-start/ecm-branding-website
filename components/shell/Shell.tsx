@@ -18,7 +18,7 @@ export default function Shell({ lang, current, children }: { lang: Lang; current
     <>
       <a className="skip-link" href="#main">{SHELL[lang].skip}</a>
       <SpriteSheet />
-      <Notice lang={lang} links={links} />
+      {current !== "news" ? <Notice lang={lang} links={links} /> : null}
       <Header lang={lang} current={current} links={links} />
       {children}
       <Footer lang={lang} links={links} />
