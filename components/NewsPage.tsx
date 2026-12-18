@@ -54,7 +54,7 @@ export default function NewsPage({ lang }: { lang: Lang }) {
   return (
     <Shell lang={lang} current="news">
       <main id="main" className="sp">
-        <section className="sp-hero" aria-labelledby="page-title">
+        <section className="sp-hero sp-hero--slim" aria-labelledby="page-title">
           <div className="wrap">
             <h1 id="page-title">{c.title}</h1>
           </div>
