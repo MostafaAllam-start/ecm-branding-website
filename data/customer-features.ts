@@ -9,7 +9,7 @@ export const CUSTOMER_FEATURE_ICONS = ["i-suite", "i-ticket", "i-spark", "i-sear
 export const CUSTOMER_FEATURES: Record<Lang, { title: string; imageAlt: string; imageOpen: string; items: [title: string, text: string][] }> = {
   en: {
     title: "Customer Portal features",
-    imageAlt: "ECM+ Customer Portal overview: the portal\u2019s main features",
+    imageAlt: "ECM+ Customer Portal overview: a dashboard on a laptop, with the portal\u2019s main features",
     imageOpen: "Open the overview picture full size",
     items: [
       ["Intelligent Dashboard", "One overview of your support tickets, projects, license status, pending requests, SLA status and important notifications."],
@@ -25,7 +25,7 @@ export const CUSTOMER_FEATURES: Record<Lang, { title: string; imageAlt: string; 
   },
   ar: {
     title: "مزايا بوابة العملاء",
-    imageAlt: "نظرة عامة على بوابة عملاء ECM+‎: أبرز مزايا البوابة",
+    imageAlt: "نظرة عامة على بوابة عملاء ECM+‎: لوحة معلومات على حاسوب محمول مع أبرز مزايا البوابة",
     imageOpen: "فتح صورة النظرة العامة بالحجم الكامل",
     items: [
       ["لوحة المعلومات الذكية", "نظرة موحّدة على تذاكر الدعم والمشاريع وحالة التراخيص والطلبات المعلّقة وحالة اتفاقيات مستوى الخدمة والإشعارات المهمة."],
@@ -41,7 +41,7 @@ export const CUSTOMER_FEATURES: Record<Lang, { title: string; imageAlt: string; 
   },
   fr: {
     title: "Fonctionnalités du portail clients",
-    imageAlt: "Aperçu du portail client ECM+ : les principales fonctionnalités du portail",
+    imageAlt: "Aperçu du portail client ECM+ : un tableau de bord sur un ordinateur portable et les principales fonctionnalités du portail",
     imageOpen: "Ouvrir l’image d’aperçu en taille réelle",
     items: [
       ["Tableau de bord intelligent", "Une vue d’ensemble de vos tickets, projets, licences, demandes en attente, de l’état des SLA et des notifications importantes."],
@@ -57,7 +57,7 @@ export const CUSTOMER_FEATURES: Record<Lang, { title: string; imageAlt: string; 
   },
   de: {
     title: "Funktionen des Kundenportals",
-    imageAlt: "Überblick über das ECM+ Kundenportal: die wichtigsten Funktionen des Portals",
+    imageAlt: "Überblick über das ECM+ Kundenportal: ein Dashboard auf einem Laptop mit den wichtigsten Funktionen des Portals",
     imageOpen: "Übersichtsbild in voller Größe öffnen",
     items: [
       ["Intelligentes Dashboard", "Überblick über Ihre Support-Tickets, Projekte, den Lizenzstatus, offene Anfragen, den SLA-Status und wichtige Benachrichtigungen."],

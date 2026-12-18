@@ -16,6 +16,7 @@ const PARTNER_IMAGE: Record<Lang, string> = {
   de: "/assets/photos/partner-portal-de.webp",
 };
 
+/** Built from the partner pictures by scripts/customer-images.cjs. */
 const CUSTOMER_IMAGE: Record<Lang, string> = {
   en: "/assets/photos/customer-portal.webp",
   ar: "/assets/photos/customer-portal-ar.webp",
