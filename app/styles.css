@@ -4054,3 +4054,13 @@ h3:lang(ar),
 
 .login__panel a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .login__panel a:hover { text-decoration-thickness: 2px; }
+
+/* Ask ECM+ panel: sample questions that open the assistant demo already playing. */
+.ask__body { max-block-size: min(70vh, 520px); overflow-y: auto; }
+.ask__qh { font: 700 .75rem/1.2 var(--font-body) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--muted) !important; }
+.ask__qs { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ask__qs a { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--ink); font: 500 .875rem/1.4 var(--font-body); text-decoration: none; transition: border-color .15s, background-color .15s; }
+.ask__qs a:hover { border-color: var(--gold); background: var(--gold-tint); }
+.ask__qs a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ask__qs svg { flex: none; inline-size: 16px; block-size: 16px; margin-block-start: 2px; fill: none; stroke: var(--gold-text); stroke-width: 2; stroke-linecap: round; }
+@media (prefers-reduced-motion: reduce) { .ask__qs a { transition: none; } }

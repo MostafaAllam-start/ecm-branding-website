@@ -7,6 +7,7 @@ import SectorScroller from "../client/SectorScroller";
 import TraceEvidence from "../client/TraceEvidence";
 import { createLinker } from "../shell/links";
 import Shell from "../shell/Shell";
+import { ASSISTANT, QAS, plain } from "@/data/chat";
 import { COPY } from "./copy";
 import { homeJsonLd } from "./jsonld";
 import Ai from "./sections/Ai";
@@ -67,7 +68,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <Contact t={t.contact} {...p} />
       </main>
       <TraceEvidence />
-      <AskLauncher t={t.ask} chatHref={links.href("chat/")} contactHref={links.href("contact-us/")} />
+      <AskLauncher
+        t={t.ask}
+        chatHref={links.href("chat/")}
+        contactHref={links.href("contact-us/")}
+        questionsLabel={plain(ASSISTANT.suggested, lang)}
+        questions={QAS.map((q) => ({ id: q.id, text: plain(q.q, lang) }))}
+      />
       <SectorScroller />
       <ContactPrefill />
       <DemoForm lang={lang} />
