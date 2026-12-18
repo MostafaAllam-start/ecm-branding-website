@@ -4089,3 +4089,4 @@ h3:lang(ar),
 .story__title a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .story__more { margin: 12px 0 0; }
 .story__more a { color: var(--gold-text); font-weight: 600; text-underline-offset: 3px; }
+.nw__photo { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 38%; margin: 0 0 18px; border-radius: 10px; }
