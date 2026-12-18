@@ -251,7 +251,8 @@ const EN = {
     "k03": "The CTC MENA team at ITEX Iraq 2026",
     "k04": "News · October 2026",
     "k05": "ECM+ at the Egyptian pavilion, ITEX Iraq 2026, Baghdad",
-    "k06": "Egyptian pavilion, 30 September – 3 October 2026"
+    "k06": "Egyptian pavilion, 30 September – 3 October 2026",
+    "k07": "All news"
   },
   "contact": {
     "k01": "Request a demo",
@@ -616,7 +617,8 @@ const AR: HomeCopy = {
     "k03": "فريق CTC MENA في معرض ITEX Iraq 2026",
     "k04": "خبر · أكتوبر 2026",
     "k05": "<bdi>ECM+</bdi> في الجناح المصري بمعرض <bdi>ITEX Iraq 2026</bdi> ببغداد",
-    "k06": "الجناح المصري، 30 سبتمبر – 3 أكتوبر 2026"
+    "k06": "الجناح المصري، 30 سبتمبر – 3 أكتوبر 2026",
+    "k07": "كل الأخبار"
   },
   "contact": {
     "k01": "اطلب عرضًا تجريبيًا",

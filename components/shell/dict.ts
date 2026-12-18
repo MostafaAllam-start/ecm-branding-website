@@ -146,7 +146,7 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
           title: "Company",
           links: [
             { href: "about/", label: "About ECM Plus" },
-            { href: "#news", label: "News" },
+            { href: "news/", label: "News" },
             { href: "https://ctcmena.com", label: "CTC MENA, exclusive agent", rel: "noopener" },
             { href: "contact-us/", label: "Contact" },
           ],
@@ -246,7 +246,7 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
           title: "الشركة",
           links: [
             { href: "about/", label: "عن <bdi>ECM Plus</bdi>" },
-            { href: "#news", label: "الأخبار" },
+            { href: "news/", label: "الأخبار" },
             { href: "https://ctcmena.com", label: "<bdi>CTC MENA</bdi> الوكيل الحصري", rel: "noopener" },
             { href: "contact-us/", label: "تواصل معنا" },
           ],
