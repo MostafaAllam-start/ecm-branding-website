@@ -16,7 +16,7 @@ interface FeatureCopy {
 export const PARTNER_FEATURES: Record<Lang, FeatureCopy> = {
   en: {
     title: "Partner Portal features",
-    imageAlt: "ECM+ Partner Portal overview: the portal’s main features",
+    imageAlt: "ECM+ Partner Portal overview: a dashboard on a laptop, with the portal's main features",
     imageOpen: "Open the overview picture full size",
     items: [
       ["Intelligent Dashboard", "Centralized overview of support tickets, KPIs, customer projects, license status, pending requests, SLA compliance and important notifications."],
@@ -33,7 +33,7 @@ export const PARTNER_FEATURES: Record<Lang, FeatureCopy> = {
   },
   ar: {
     title: "مزايا بوابة الشركاء",
-    imageAlt: "نظرة عامة على بوابة شركاء ECM+‎: أبرز مزايا البوابة",
+    imageAlt: "نظرة عامة على بوابة شركاء ECM+‎: لوحة معلومات على حاسوب محمول مع أبرز مزايا البوابة",
     imageOpen: "فتح صورة النظرة العامة بالحجم الكامل",
     items: [
       ["لوحة المعلومات الذكية", "نظرة مركزية على تذاكر الدعم ومؤشرات الأداء ومشاريع العملاء وحالة التراخيص والطلبات المعلّقة والالتزام باتفاقيات مستوى الخدمة والإشعارات المهمة."],
@@ -50,7 +50,7 @@ export const PARTNER_FEATURES: Record<Lang, FeatureCopy> = {
   },
   fr: {
     title: "Fonctionnalités du portail partenaires",
-    imageAlt: "Aperçu du portail partenaires ECM+ : les principales fonctionnalités du portail",
+    imageAlt: "Aperçu du portail partenaires ECM+ : un tableau de bord sur un ordinateur portable et les principales fonctionnalités du portail",
     imageOpen: "Ouvrir l’image d’aperçu en taille réelle",
     items: [
       ["Tableau de bord intelligent", "Vue centralisée des tickets d’assistance, des indicateurs clés, des projets clients, de l’état des licences, des demandes en attente, du respect des SLA et des notifications importantes."],
@@ -67,7 +67,7 @@ export const PARTNER_FEATURES: Record<Lang, FeatureCopy> = {
   },
   de: {
     title: "Funktionen des Partnerportals",
-    imageAlt: "Überblick über das ECM+ Partnerportal: die wichtigsten Funktionen des Portals",
+    imageAlt: "Überblick über das ECM+ Partnerportal: ein Dashboard auf einem Laptop mit den wichtigsten Funktionen des Portals",
     imageOpen: "Übersichtsbild in voller Größe öffnen",
     items: [
       ["Intelligentes Dashboard", "Zentrale Übersicht über Support-Tickets, KPIs, Kundenprojekte, Lizenzstatus, offene Anfragen, SLA-Einhaltung und wichtige Benachrichtigungen."],

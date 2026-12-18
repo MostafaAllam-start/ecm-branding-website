@@ -8,7 +8,7 @@ import Shell from "./shell/Shell";
 
 type Kind = "customer" | "partner";
 
-/** The overview picture in each language. */
+/** The overview picture in each language (the translated ones come from scripts/partner-images.cjs). */
 const PARTNER_IMAGE: Record<Lang, string> = {
   en: "/assets/photos/partner-portal.webp",
   ar: "/assets/photos/partner-portal-ar.webp",
