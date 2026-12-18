@@ -303,7 +303,7 @@ const EN = {
     "k09": "Retention rules",
     "k10": "Run on schedule, with a complete audit trail.",
     "k11": "Multi-language",
-    "k12": "Language support, with right-to-left layouts."
+    "k12": "Available in multiple languages."
   },
   "ask": {
     "k01": "Ask ECM+",
@@ -668,7 +668,7 @@ const AR: HomeCopy = {
     "k09": "قواعد الاحتفاظ",
     "k10": "تعمل وفق جدول زمني، مع سجل تدقيق كامل.",
     "k11": "متعدد اللغات",
-    "k12": "دعم لغات متعددة، مع تخطيطات من اليمين إلى اليسار."
+    "k12": "متاح بلغات متعددة."
   },
   "ask": {
     "k01": "اسألوا ECM+",
