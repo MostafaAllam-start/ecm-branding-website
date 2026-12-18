@@ -4049,3 +4049,5 @@ h3:lang(ar),
   100% { transform: rotate(3deg) skewX(4deg); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .tour__sheet, .tour__clip, .tour__stack i::after { animation: none !important; } .tour__clip { display: none; } .tour__stack { display: none; } }
+
+.sp-choice__grid { grid-template-columns: repeat(auto-fit, minmax(260px, 420px)); }
