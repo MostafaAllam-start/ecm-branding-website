@@ -414,7 +414,7 @@ const PAGE_SOURCES: Record<string, PageSource> = {
 
   // The Support Portal: where ECM+ customers and partners reach the ECM+ team. Every line
   // comes from the portal's own feature lists (customer-features.ts, partner-features.ts) and
-  // the home page's Client portal section.
+  // the home page's Customer portal section.
   "support-portal": {
     code: "SP",
     photo: "p09-support",

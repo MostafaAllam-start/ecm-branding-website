@@ -16,11 +16,18 @@ const PARTNER_IMAGE: Record<Lang, string> = {
   de: "/assets/photos/partner-portal-de.webp",
 };
 
+const CUSTOMER_IMAGE: Record<Lang, string> = {
+  en: "/assets/photos/customer-portal.webp",
+  ar: "/assets/photos/customer-portal-ar.webp",
+  fr: "/assets/photos/customer-portal-fr.webp",
+  de: "/assets/photos/customer-portal-de.webp",
+};
+
 const COPY = withLangs({
   en: {
     crumb: "Support Portal",
     customer: {
-      title: "Client Portal",
+      title: "Customer Portal",
       lead: "Sign in to open and follow your support tickets.",
       panelTitle: "Support, in one place",
       points: ["Open and track tickets", "Share suggestions and feedback", "Reach the ECM+ team directly"],
@@ -65,10 +72,11 @@ const COPY = withLangs({
 export default function LoginPage({ lang, kind }: { lang: Lang; kind: Kind }) {
   const c = COPY[lang];
   const k = c[kind];
-  // The partner screen also has the overview picture; each portal lists its own features below the card.
+  // Both screens show an overview picture beside the card; each portal lists its own features below it.
   const partner = kind === "partner" ? PARTNER_FEATURES[lang] : null;
   const features = partner ?? CUSTOMER_FEATURES[lang];
   const icons = partner ? PARTNER_FEATURE_ICONS : CUSTOMER_FEATURE_ICONS;
+  const image = withBase((partner ? PARTNER_IMAGE : CUSTOMER_IMAGE)[lang]);
   const home = withBase(homePath(lang));
   // The full path, so the language menu opens this same sign-in screen in the other language.
   return (
@@ -76,7 +84,7 @@ export default function LoginPage({ lang, kind }: { lang: Lang; kind: Kind }) {
       <main id="main" className="sp sp--support">
         <section className="sp-hero" aria-labelledby="page-title">
           <div className="wrap">
-            <div className={partner ? "login login--partner" : "login"}>
+            <div className="login login--partner">
               <div className="login__form">
                 <h1 id="page-title">{k.title}</h1>
                 <p className="sp-lead">{k.lead}</p>
@@ -93,26 +101,10 @@ export default function LoginPage({ lang, kind }: { lang: Lang; kind: Kind }) {
                   <p className="field__hint">{c.note} <a href={`${home}#contact`}>{c.contact}</a></p>
                 </LoginForm>
               </div>
-              {partner ? (
-                // The overview picture is full of text, so it is shown whole and opens full size.
-                <a className="login__poster" href={withBase(PARTNER_IMAGE[lang])} target="_blank" rel="noopener" title={partner.imageOpen}>
-                  <img src={withBase(PARTNER_IMAGE[lang])} width="1672" height="941" alt={partner.imageAlt} decoding="async" />
-                </a>
-              ) : (
-                <aside className="login__panel" aria-label={c.customer.panelTitle}>
-                  <img
-                    className="login__photo"
-                    src={withBase("/assets/photos/portico/p09-support-1200.webp")}
-                    srcSet={srcSetWithBase("/assets/photos/portico/p09-support-800.webp 800w, /assets/photos/portico/p09-support-1200.webp 1200w")}
-                    sizes="(max-width: 800px) 100vw, 50vw"
-                    width="1200" height="800" alt="" decoding="async"
-                  />
-                  <h2>{c.customer.panelTitle}</h2>
-                  <ul>
-                    {c.customer.points.map((p) => <li key={p}>{p}</li>)}
-                  </ul>
-                </aside>
-              )}
+              {/* The overview picture is full of text, so it is shown whole and opens full size. */}
+              <a className="login__poster" href={image} target="_blank" rel="noopener" title={features.imageOpen}>
+                <img src={image} width="1672" height="941" alt={features.imageAlt} decoding="async" />
+              </a>
             </div>
             <section className="pf" aria-labelledby="portal-features-title">
               <h2 id="portal-features-title">{features.title}</h2>

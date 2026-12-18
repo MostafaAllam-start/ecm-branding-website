@@ -95,7 +95,7 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
       news: "News",
       supportPortal: "Support Portal",
       partnerPortal: { label: "Partner Portal", href: PARTNER_PORTAL || "/support/partner-login" },
-      customerPortal: { label: "Client Portal", href: CUSTOMER_PORTAL || "/support/login" },
+      customerPortal: { label: "Customer Portal", href: CUSTOMER_PORTAL || "/support/login" },
       cta: "Request a demo",
     },
     notFound: {

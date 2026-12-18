@@ -228,7 +228,7 @@ const EN = {
     "k17": "Request a demo"
   },
   "support": {
-    "k01": "Client portal",
+    "k01": "Customer portal",
     "k02": "Support services for ECM+ clients.",
     "k03": "Through the ECM+ client portal, your teams submit support tickets to the ECM+ support team and follow them until resolution.",
     "k04": "Ticket status",

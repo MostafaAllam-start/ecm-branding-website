@@ -127,7 +127,7 @@ const PORTAL_CTA: Record<Lang, { title: string; text: string }> = {
 /** "Are you a customer or a partner?": two doors to the matching sign-in. */
 const PORTAL_CHOICE: Record<Lang, { eyebrow: string; title: string; lead: string; customer: [string, string, string]; partner: [string, string, string] }> = {
   en: { eyebrow: "Sign in", title: "Are you a customer or a partner?", lead: "Choose your portal to sign in.",
-    customer: ["I’m a customer", "For organizations that use ECM+. Sign in to open and follow your tickets.", "Go to the Client Portal"],
+    customer: ["I’m a customer", "For organizations that use ECM+. Sign in to open and follow your tickets.", "Go to the Customer Portal"],
     partner: ["I’m a partner", "For ECM+ partners. Sign in to open and follow tickets.", "Go to the Partner Portal"] },
   ar: { eyebrow: "تسجيل الدخول", title: "هل أنتم عميل أم شريك؟", lead: "اختاروا بوابتكم لتسجيل الدخول.",
     customer: ["أنا عميل", "للمؤسسات التي تستخدم ECM+. سجّلوا الدخول لفتح تذاكركم ومتابعتها.", "الدخول إلى بوابة العملاء"],
