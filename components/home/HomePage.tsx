@@ -26,6 +26,9 @@ import Support from "./sections/Support";
 import Tour from "./sections/Tour";
 import Why from "./sections/Why";
 
+/** The floating "Ask ECM+" button is hidden for now; set this to true to show it again. */
+const SHOW_ASK = false;
+
 const HERO_SET = [800, 1200, 1600].map((w) => `/assets/photos/portico/p01-suite-${w}.webp ${w}w`).join(", ");
 
 /** The Portico home page, one component for both languages (copy in ./copy.ts). */
@@ -68,6 +71,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <Contact t={t.contact} {...p} />
       </main>
       <TraceEvidence />
+      {SHOW_ASK ? (
       <AskLauncher
         t={t.ask}
         chatHref={links.href("chat/")}
@@ -75,6 +79,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         questionsLabel={plain(ASSISTANT.suggested, lang)}
         questions={QAS.map((q) => ({ id: q.id, text: plain(q.q, lang) }))}
       />
+      ) : null}
       <SectorScroller />
       <ContactPrefill />
       <DemoForm lang={lang} />
