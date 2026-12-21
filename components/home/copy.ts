@@ -284,7 +284,7 @@ const EN = {
     "k01": "Self-guided tour",
     "k02": "See a document go from paper to archive in two minutes.",
     "k03": "Pick a sample, fix what is wrong with it, and follow it through scanning, extraction and archiving. Nothing to install, and nothing is uploaded.",
-    "k04": "Try the tour",
+    "k04": "See how it works",
     "k05": "Document Capture · demo",
     "k06": "Problem",
     "k07": "Remove the clip",
@@ -315,7 +315,7 @@ const EN = {
     "k06": "Close"
   },
   "extra": {
-    "k01": "Try the tour",
+    "k01": "See how it works",
     "k02": "5 integrated modules",
     "k03": "Multi-language",
     "k04": "On your servers",
@@ -650,7 +650,7 @@ const AR: HomeCopy = {
     "k01": "جولة ذاتية",
     "k02": "شاهدوا وثيقة تنتقل من الورق إلى الأرشيف في دقيقتين.",
     "k03": "اختاروا نموذجًا، وعالجوا ما فيه من خلل، ثم تابعوه عبر المسح والاستخراج والأرشفة. لا حاجة إلى تثبيت أي شيء، ولا يُرفع أي ملف.",
-    "k04": "ابدؤوا الجولة",
+    "k04": "شاهدوا كيف يعمل",
     "k05": "التقاط الوثائق · عرض تجريبي",
     "k06": "مشكلة",
     "k07": "إزالة المشبك",
@@ -681,7 +681,7 @@ const AR: HomeCopy = {
     "k06": "إغلاق"
   },
   "extra": {
-    "k01": "ابدؤوا الجولة",
+    "k01": "شاهدوا كيف يعمل",
     "k02": "5 أنظمة متكاملة",
     "k03": "متعدد اللغات",
     "k04": "على خوادمكم",
