@@ -243,7 +243,7 @@ const EN = {
     "k16": "Suggestions and complaints are recorded and tracked like support tickets.",
     "k17": "/support/login",
     "k18": "Sign in to the customer portal",
-    "k19": "Accounts are created by the ECM+ support team for your organization. If you do not have an account, please contact your ECM+ administrator or the <a href=\"/support\">technical support team</a>."
+    "k19": "Accounts are created by the ECM+ support team for your organization. If you do not have an account, please contact your ECM+ administrator or the <a href=\"contact-us/\">technical support team</a>."
   },
   "news": {
     "k01": "News",
@@ -609,7 +609,7 @@ const AR: HomeCopy = {
     "k16": "تُسجَّل الاقتراحات والشكاوى وتُتابَع كتذاكر الدعم.",
     "k17": "/support/login?lang=ar",
     "k18": "الدخول إلى بوابة العملاء",
-    "k19": "يُنشئ فريق دعم <bdi>ECM+</bdi> حسابات مؤسستكم. وفي حال عدم توفر حساب، يُرجى التواصل مع مسؤول <bdi>ECM+</bdi> في مؤسستكم أو مع <a href=\"/support?lang=ar\">فريق الدعم الفني</a>."
+    "k19": "يُنشئ فريق دعم <bdi>ECM+</bdi> حسابات مؤسستكم. وفي حال عدم توفر حساب، يُرجى التواصل مع مسؤول <bdi>ECM+</bdi> في مؤسستكم أو مع <a href=\"contact-us/\">فريق الدعم الفني</a>."
   },
   "news": {
     "k01": "الأخبار",

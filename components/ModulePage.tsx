@@ -376,7 +376,7 @@ export default function ModulePage({ lang, slug }: { lang: Lang; slug: string })
   }
 
   const ctaSecond = isAbout ? (
-    <a className={`${BTN2} sp-cta__ghost`} href={`/support${lang === "en" ? "" : `?lang=${lang}`}`}>{ui.supportCentre}</a>
+    <a className={`${BTN2} sp-cta__ghost`} href={withBase(pagePath(lang, "support-portal"))}>{ui.supportCentre}</a>
   ) : (
     <a className={`${BTN2} sp-cta__ghost`} href={`${home}#suite`}>{ui.explore}</a>
   );
