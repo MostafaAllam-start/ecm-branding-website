@@ -87,7 +87,7 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
         desc: "Ask questions across your documents and get answers with sources.",
       },
       about: "About us",
-      support: { label: "Support", href: "/support" },
+      support: { label: "Support", href: "/support-portal/" },
       products: "Products",
       productsSolutions: "Solutions",
       partners: "Partners",
@@ -187,7 +187,7 @@ const SOURCE: Record<"en" | "ar", ShellDict> = {
         desc: "اطرحوا أسئلتكم على وثائقكم واحصلوا على إجابات بمصادرها.",
       },
       about: "من نحن",
-      support: { label: "الدعم", href: "/support?lang=ar" },
+      support: { label: "الدعم", href: "/ar/support-portal/" },
       products: "المنتجات",
       productsSolutions: "الحلول",
       partners: "الشركاء",
@@ -265,14 +265,14 @@ const inLang = (url: string, lang: Lang) => `${url}${url.includes("?") ? "&" : "
 function translated(lang: Extra): ShellDict {
   const d = localize(SOURCE.en, lang);
   // Pages this site has in every language; the rest of /support belongs to the support app.
-  const OWN = new Set(["/support", "/support/login"]);
+  const OWN = new Set(["/support/login"]);
   const link = (href: string) => (OWN.has(href) ? `/${lang}${href}` : href.startsWith("/") ? inLang(href, lang) : href);
   return {
     ...d,
     lang,
     header: {
       ...d.header,
-      support: { ...d.header.support, href: `/${lang}/support` },
+      support: { ...d.header.support, href: `/${lang}/support-portal/` },
       partnerPortal: { ...d.header.partnerPortal, href: PARTNER_PORTAL ? inLang(PARTNER_PORTAL, lang) : `/${lang}/support/partner-login` },
       customerPortal: { ...d.header.customerPortal, href: CUSTOMER_PORTAL ? inLang(CUSTOMER_PORTAL, lang) : `/${lang}/support/login` },
     },

@@ -104,9 +104,10 @@ function CaptureLink({ lang }: { lang: Lang }) {
   );
 }
 
-/** Support Portal overview: where existing accounts sign in (the /support page of each language). */
+/** Support Portal overview: where existing accounts sign in (the Customer Portal sign-in). */
 function SignInLink({ lang }: { lang: Lang }) {
-  const href = withBase(pagePath(lang, "support"));
+  const to = SHELL[lang].header.customerPortal.href;
+  const href = to.startsWith("/") ? withBase(to) : to;
   if (lang === "fr") return <p>Vous avez déjà un compte ? <a href={href}>Connectez-vous au portail d’assistance</a>.</p>;
   if (lang === "de") return <p>Sie haben bereits ein Konto? <a href={href}>Melden Sie sich im Supportportal an</a>.</p>;
   return lang === "en" ? (
