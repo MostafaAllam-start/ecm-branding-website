@@ -48,9 +48,9 @@ export default function ContactPage({ lang }: { lang: Lang }) {
   return (
     <Shell lang={lang} current="contact-us">
       <main id="main" className="sp sp--support">
-        <section className="sp-hero" aria-labelledby="page-title">
+        <section className="sp-hero sp-hero--slim" aria-labelledby="page-title">
           <div className="wrap">
-            <div className="login">
+            <div className="login login--contact">
               <div className="login__form">
                 <h1 id="page-title">{c.title}</h1>
                 <p className="sp-lead">{c.lead}</p>
@@ -74,11 +74,11 @@ export default function ContactPage({ lang }: { lang: Lang }) {
                     <label htmlFor="contact-subject">{c.subject}</label>
                     <input id="contact-subject" name="subject" type="text" autoComplete="off" required />
                   </div>
-                  <div className="field">
+                  <div className="field field--full">
                     <label htmlFor="contact-message">{c.message}</label>
-                    <textarea id="contact-message" name="message" rows={5} autoComplete="off" required />
+                    <textarea id="contact-message" name="message" rows={3} autoComplete="off" required />
                   </div>
-                  <button className="btn btn--gold btn--lg login__submit" type="submit">{c.submit}</button>
+                  <button className="btn btn--gold btn--lg login__submit field--full" type="submit">{c.submit}</button>
                 </form>
               </div>
               <aside className="login__panel" aria-label={c.panelTitle}>
